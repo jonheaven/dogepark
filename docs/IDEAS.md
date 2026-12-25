@@ -67,6 +67,15 @@ wells in Kenya · the race car that finished twentieth · the couch that was sol
 
 An episode in one of these needs no code at all.
 
+## Ways of telling we have not tried
+
+- **As told by Bork.** He explains how he saved everybody. The picture disagrees with every single sentence.
+- **The Couch.** Shibes tell a patient old dog why it was not their fault. One chair, one question, a new patient each time. Good for one minute.
+- **The Best Day.** A real, famous day for Dogecoin, seen from the park by somebody who is sure tomorrow will be even better. We know. He does not. Facts first.
+- **Eleven Jobs.** Toby works off the rent. One line for each job.
+- **Last time in the park.** Twenty seconds that open a season episode, told by somebody who remembers it wrong.
+- **Park news.** Headlines that run along the bottom: "toby asked for the wifi again", "ice cream machine still broken". Needs a small pack.
+
 ## Characters we would like to meet
 
 - **Dave,** the bagholder. Stubborn and hopeful, never dirty or mad. "i'm not down. i'm pre-rich."
@@ -79,12 +88,13 @@ An episode in one of these needs no code at all.
 | What | How far |
 | --- | --- |
 | **Good Boy.** One doge on a page who wakes when you pet him and says something kind | Works. Source in `show/goodboy/`. Wanted: more kind lines for `biscuit.txt`, written by people. Never about price, no advice about health |
-| **Save a clip for X** from an episode, tall and wide | Not started. The player cannot save video |
+| **Save a clip for X,** fifteen seconds around one line, tall and wide, with the words in the picture | Not started, and **the most useful thing on this list.** Short clips with one good line keep a show alive between episodes |
+| **Which shibe are you?** Six questions, one honest answer, a picture to share | Idea. Never a wallet, never a prize |
+| **Subtitles in more languages** beside the English voices | Idea. A script is 5 KB, so a translation is an evening |
 | **A story that stops and asks you** what happens next | Idea |
 | **Bedtime stories** told slowly by the paper dogs, with soft music | Idea. The voices are there |
 | **A letter that reads itself,** with a doge who brings it | Idea. Postie would like this job |
 | **Block caller:** a doge who announces new blocks like a sports reporter | Idea |
-| **Other languages** | Subtitles work today, in any language. The voices only read English |
 | **Real voices in `play.mjs`** | Not started. It needs the word lists from the site |
 | **The engine on phones** | Not measured on old ones. Tell us what you see |
 

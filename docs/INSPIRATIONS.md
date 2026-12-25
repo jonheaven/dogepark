@@ -33,6 +33,23 @@ The proof that one ordinary life, told calmly while it falls apart, can be funni
 
 **Where we are different:** those stories can end at the bottom. Ours stop falling, because somebody pays the bus fare.
 
+## PTSD (Post-Trench Stress Disorder)
+
+An animated comedy about life as a crypto trader, at [ptsdshow.com](https://www.ptsdshow.com). Six episodes of five to eight minutes in 2026. Our neighbour: the same
+audience, another town. We read four of its scripts and looked at how it reaches people.
+
+| What it does | What we can do with it |
+| --- | --- |
+| **The teller is wrong, and we see it.** He tells his story on a therapist's couch and still defends everybody who robbed him | Let somebody tell it proudly while the picture shows what really happened. Our narrator is always right. Try one episode told by Bork |
+| **One calm person asks the question he will not answer.** "Were you taking profits?" People quoted exactly that line back | Gary's "did you sell?" is ours. Give it a silence before the answer, and let the answer be longer and worse each time |
+| **You know before he does.** It uses dates and events that traders remember, so a happy scene hurts | Set a story on a real day of Dogecoin, with checked facts, and never tell people what is coming |
+| **It is about somebody he loves,** not about the coin | Every season story needs one person who can be let down. Granny works because of that |
+| **It runs on.** Each episode ends with the next problem and opens with a short look back | Season episodes should leave one thing open. Twenty seconds of "last time in the park" is enough |
+| **Quick strings of tiny scenes:** four silly jobs in half a minute | Our places cost one line each. Nobody can do this cheaper than we can |
+
+**Where we are different:** theirs is for adults, names real people and gets darker each time. Ours has no swearing, no real people, and somebody is kind in the end. They sell tickets for a
+coin. This show never has a coin.
+
 ## And the rest
 
 - **The doge meme itself.** Two words that do not fit, bright Comic Sans, a dog who thinks more than he says. He is the reason only one dog in this show talks like that.
