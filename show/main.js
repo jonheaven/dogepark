@@ -1,0 +1,134 @@
+// The show: reads the script on the page, then paints whatever the timeline says is true right now.
+import { story, clamp, ease, mix } from './story.js';
+import { sing } from './sound.js';
+import * as paper from './paper.js';
+import { X, use, at, words, cut, box, hash, FONT, sin, min, max, PI, TAU } from './paper.js';
+import { doll, look, stranger, who, read } from './cast.js';
+import * as sets from './sets.js';
+import { KIT, known, add, packs } from './kit.js';
+
+const el = document.createElement('canvas'), ctx = el.getContext('2d', { alpha: false }), D = document;
+el.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation'; D.body.style.cssText = 'margin:0;background:#14121c;overflow:hidden'; D.body.append(el);
+let st, W, H, stage, grain, sound, audio, t0 = 0, now = 0, mode = 'poster', loading = 1;
+
+function size() {
+  const d = min(devicePixelRatio || 1, 2), k = min(1, 2560 / (innerWidth * d)); W = el.width = max(2, innerWidth * d * k | 0); H = el.height = max(2, innerHeight * d * k | 0);
+  const a = clamp(W / H, 1.15, 2.1), w = min(W, H * a), h = min(H, w / a); stage = { x: (W - w) / 2, y: h < H * .8 ? (H - h) * .32 : (H - h) / 2, w, h };
+}
+function paperGrain() { const c = D.createElement('canvas'), n = c.width = c.height = 256, x = c.getContext('2d'), im = x.createImageData(n, n); for (let i = 0; i < n * n; i++) { const v = hash(i * .731), w = hash((i >> 2) * 1.37 + 9); im.data.set(v > .5 ? [255, 255, 255, w * 17] : [40, 20, 30, w * 19], i * 4); } x.putImageData(im, 0, 0); grain = ctx.createPattern(c, 'repeat'); }
+
+// Someone else's drawing can go wrong. Then it is left out and named on screen, and the show goes on.
+function attempt(name, f) { const m = X.getTransform(); X.save(); try { f(); } catch (e) { const why = `${name} could not be drawn: ${e.message}`; if (!st.problems.includes(why)) st.problems.push(why); while (X.getTransform().a !== m.a && attempt.deep++ < 40) X.restore(); attempt.deep = 0; X.setTransform(m); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; } X.restore(); }
+attempt.deep = 0;
+// Draws only within a window cut in a thing, which may be turned
+function inside(p, hole, f) { const m = X.getTransform(); X.save(); X.translate(p.x, p.y + 720); X.rotate(p.turn); X.scale(p.size, p.size); X.translate(0, -720); X.clip(hole()); X.setTransform(m); f(); X.restore(); }
+// A whole other place in a small frame, for a TV, a window or a split screen
+function mini(name, flags, x, y, w, h, t) { const set = KIT.scenes[name], k = w / 1600; if (!set) return; X.save(); X.beginPath(); X.rect(x, y, w, h); X.clip(); X.translate(x, y); X.scale(k, k); const s = { name, flags, t: 0 }; set.draw({ t, hand: Math.floor(t * 12) / 12, s, st, flags, has: (f) => flags.includes(f), age: t, view: { x: 800, y: 450, w: 1600 }, prop: () => 0 }); X.restore(); }
+
+// Two places at once, puppets stand in either half: scene split park store
+const half = (part) => (v) => { v.flags.slice(0, 2).forEach((name, i) => { X.save(); X.beginPath(); X.rect(i ? 804 : -800, -900, i ? 1600 : 1596, 2700); X.clip(); X.translate(i ? 400 : -400, 0); KIT.scenes[name]?.[part]?.({ ...v, s: { ...v.s, name, flags: [] }, flags: [], has: () => false }); X.restore(); }); if (part === 'front') sets.flat('#fffaf0', -900, 2700, 796, 8); };
+add({ scenes: { split: { draw: half('draw'), front: half('front'), light: half('light') } } });
+
+export function draw(t) {
+  const s = st.last('scene', t)?.v || { name: 'title', flags: [], t: 0 }, set = KIT.scenes[s.name], hand = Math.floor(t * 12) / 12;
+  use(ctx, 1); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#14121c'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.beginPath(); ctx.rect(stage.x, stage.y, stage.w, stage.h); ctx.clip();
+  let x = st.at('cam.x', t, 800), y = st.at('cam.y', t, 450), w = st.at('cam.w', t, 1600); const led = st.at('follow', t, ''), far = led && st.where(led, t);
+  if (led) { x = far.x; if (far.y) y = 450 + far.y; }
+  if (led || w < 1600) { const half = w / 2; x = clamp(x, half + (set?.left ?? -60), (set?.right ?? 1660) - half); y = clamp(y, w * .28 + (set?.top ?? -40), 900 - w * .28); }
+  const age = t - st.at('shaken', t, -9), amp = st.at('shake', t, 0) * 15 * max(0, 1 - age / 1.5); x += sin(hand * 71) * amp; y += sin(hand * 93 + 2) * amp;
+  const S = min(stage.w / w, stage.h / (w * .5625)); use(ctx, S);
+  ctx.translate(stage.x + stage.w / 2, stage.y + stage.h / 2); ctx.scale(S, S); ctx.translate(-x, -y);
+  const v = { t, hand, s, st, flags: s.flags, has: (f) => s.flags.includes(f), age: t - s.t, view: { x, y, w }, prop: (n, k) => st.at('#' + n + (k ? '.' + k : ''), t) };
+  if (set) attempt(s.name, () => set.draw(v)); else sets.flat('#ffcf5c', -600, 2100);
+  // Everything on stage, back to front. A rider goes just behind what it rides, or shows through its window.
+  const show = [], people = st.cast.filter((n) => st.at(n + '.on', t)).map((n) => [n, look(st, n, hand, t)]);
+  for (const k of st.things) if (st.at(k, t)) {
+    const n = k.slice(1), spec = known('props', n); if (!spec) continue; const p = { ...st.where(k, t), mini, t, hand, st, v, used: people.some(([, q]) => q.z === .5), age: t - st.at(k + '.since', t), get: (q, none = 0) => st.at(k + '.' + q, t, none) }, put = (f) => attempt(n, () => at(p.x, p.y, () => at(0, 720, () => { X.translate(0, -720); f(p); }, p.turn, p.size))), z = p.host ? 2.1 : spec.z ?? 1;
+    if (spec.back) show.push([.4, () => put(spec.back)]); show.push([z, () => put(spec.draw)]);
+    for (const [r, q] of people) if (q.host === k) { q.done = 1; const hole = spec.seat?.window; show.push([z + (hole ? .01 : -.01), () => hole ? inside(p, hole, () => doll(who(r), q)) : doll(who(r), q)]); }
+  }
+  for (const [n, p] of people) if (!p.done) show.push([p.z, () => attempt(n, () => doll(who(n), p))]);
+  if (set?.front) show.push([4, () => attempt(s.name, () => set.front(v))]);
+  show.sort((a, b) => a[0] - b[0]).forEach(([, f]) => f());
+  if (set?.light) attempt(s.name, () => set.light(v));
+  for (const e of st.effects) if (e.t <= t && t < e.end) attempt(e.name, () => known('effects', e.name)?.draw({ ...e, t, age: t - e.t, k: e.end > 1e8 ? 0 : (t - e.t) / (e.end - e.t), v }));
+  // Doge thoughts
+  st.memes.forEach((m, i) => { if (m.t > t || t > m.end) return; const k = ease((t - m.t) / .18), x = m.x < 0 ? 300 + hash(i) * 1000 : m.x, y = m.x < 0 ? 140 + hash(i + 4) * 260 : m.y; at(x, y, () => words(m.text, 0, 0, 92, ['#ffe14d', '#ff6ad5', '#5df2ff', '#8dff6a'][i % 4], { edge: 14, high: 2, turn: (hash(i + 2) - .5) * .16 }), 0, .5 + k * .5); });
+  // Where we are in the story, and the names of two halves
+  const k = stage.w / 1600, tag = st.at('label', t, ''), sides = st.at('sides', t, ''); ctx.setTransform(1, 0, 0, 1, 0, 0); use(ctx, k); ctx.translate(stage.x, stage.y); ctx.scale(k, k);
+  if (tag) { const [text, more] = tag.split('|').map((q) => q.trim()), pop = 1 + .25 * (1 - clamp((t - st.last('label', t).t) / .2)), w = 60 + text.length * 25; at(34, 62, () => { cut(paper.box(0, -38, w, 76, 3), '#ffd75e', 2); words(text, w / 2, 2, 44, '#33222b', { high: 0 }); if (more) { const q = 50 + more.length * 19; at(16, 70, () => { cut(paper.box(0, -26, q, 52, 3), '#33222b', 1.5); words(more, q / 2, 2, 32, '#fffbe8', { high: 0 }); }); } }, 0, pop); }
+  let row = 0; for (const m in st.meters) { const n = st.at(m, t, -1), to = st.last(m, t)?.v; if (!(to >= 0)) continue; const f = clamp(n / 100), low = f < .25 && t % .5 < .25; at(1566, 60 + row++ * 74, () => { cut(paper.box(-330, -30, 330, 60, 3), '#33222b', 2); words(st.meters[m], -314, 2, 32, '#fffbe8', { high: 0, align: 'left' }); X.fillStyle = '#5a4450'; X.fillRect(-160, -14, 144, 28); X.fillStyle = low ? '#fff' : f < .25 ? '#e5484d' : f < .6 ? '#ffc53d' : '#5fcf6a'; X.fillRect(-160, -14, 144 * f, 28); }); }
+  if (sides) sides.split('|').forEach((q, i) => words(q.trim(), 400 + i * 800, 74, 62, i ? '#ff9a8a' : '#9fe8a0', { edge: 14 }));
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const card = st.cards.find((c) => c.t <= t && t < c.end);
+  if (card) { const k = stage.w / 1600; use(ctx, k); ctx.translate(stage.x, stage.y); ctx.scale(k, k); const mid = stage.h / k / 2; ctx.fillStyle = '#3b7fb8'; ctx.fillRect(0, 0, 1600, 1600); for (let i = 0; i < 9; i++) at(120 + i * 170, mid + (i % 2 ? 260 : -250), () => cut(paper.blob([[-70, 0], [-30, -60], [40, -50], [80, 10], [30, 60], [-50, 50]]), ['#5a9fd4', '#ffd23f', '#ff8ad4'][i % 3], 1), i); words(card.text, 800, mid, 128, '#fffbe8', { edge: 18, high: 3, turn: -.04 }); ctx.setTransform(1, 0, 0, 1, 0, 0); }
+  ctx.fillStyle = grain; ctx.fillRect(stage.x, stage.y, stage.w, stage.h);
+  const f = st.at('fade', t); if (f > 0) { ctx.fillStyle = `rgba(10,8,16,${f})`; ctx.fillRect(stage.x, stage.y, stage.w, stage.h); }
+  ctx.restore();
+  const line = st.lines.findLast((l) => l.t <= t && t < l.end); if (line) subtitle(line, t);
+}
+
+// Subtitles arrive with the barks, in the colour of whoever is barking
+function subtitle(l, t) {
+  const below = H - stage.y - stage.h > H * .16, px = below ? min(W * .075, H * .05) : min(stage.w * .042, stage.h * .077), wide = stage.w * .9; use(ctx, px / 46);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `700 ${px}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const gap = px * .3, rows = [[]]; let long = 0;
+  l.list.forEach((w, i) => { const n = ctx.measureText(w).width; if (long + n > wide && long) { rows.push([]); long = 0; } rows.at(-1).push([w, i, long, n]); long += n + gap; });
+  const y = below ? stage.y + stage.h + px * 1.5 : stage.y + stage.h - px * (.95 + (rows.length - 1) * 1.25);
+  rows.forEach((r, q) => { const all = r.at(-1)[2] + r.at(-1)[3]; for (const [w, i, x, n] of r) { const k = clamp((t - l.when[i] + .03) / .09); if (!k) continue; ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2 - all / 2 + x + n / 2, y + q * px * 1.25 + (1 - k) * px * .3); if (/(.)\1{3,}/i.test(w)) { ctx.translate(sin(t * 83 + i) * px * .09, sin(t * 71) * px * .09); ctx.scale(1.3, 1.3); } ctx.scale(1.18 - .18 * k, 1.18 - .18 * k); ctx.textAlign = 'center'; ctx.strokeStyle = '#1b121b'; ctx.lineWidth = px * .27; ctx.strokeText(w, 0, 0); ctx.fillStyle = known('cast', l.who)?.say || '#fff'; ctx.fillText(w, 0, 0); ctx.restore(); } });
+}
+function invite() { const k = stage.w / 1600, x = stage.x + stage.w * .5 + 330 * k, y = stage.y + stage.h - 190 * k; ctx.setTransform(1, 0, 0, 1, 0, 0); use(ctx, k); at(x, y, () => { cut(paper.oval(0, 0, 74), '#ffd75e', 3); ctx.fillStyle = '#2a1a26'; ctx.fill(paper.poly([[-22, -36], [-22, 36], [40, 0]])); }, 0, k); }
+function button(text) { const k = min(W, H) / 900, x = W / 2, y = stage.y + stage.h * .5; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#14121c88'; ctx.fillRect(0, 0, W, H); use(ctx, k); at(x, y, () => { cut(paper.oval(0, 0, 104), '#ffd75e', 3); ctx.fillStyle = '#2a1a26'; ctx.fill(paper.poly([[-32, -50], [-32, 50], [54, 0]])); words(text, 0, 176, 58, '#fffbe8', { edge: 12 }); }, 0, k); }
+function troubles() { if (!st.problems.length || window.park.quiet) return; // a page that lists them itself is quiet
+  ctx.setTransform(1, 0, 0, 1, 0, 0); const px = max(14, H / 40); ctx.fillStyle = '#c0282dee'; ctx.fillRect(0, 0, W, px * (st.problems.length + 1.4) * 1.3); ctx.font = `600 ${px}px sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#fff'; ['I did not understand:', ...st.problems].forEach((p, i) => ctx.fillText(p, px, px * (.4 + i) * 1.3)); }
+
+const clock = () => (audio ? audio.currentTime - (audio.outputLatency || 0) : performance.now() / 1000);
+function play(from = 0) {
+  sound?.stop(); sound = null;
+  try { audio ??= new AudioContext(); audio.resume(); } catch { audio = 0; }
+  t0 = clock() + .12; if (audio) sound = sing(audio, st, audio.currentTime + .12, from); t0 -= from; mode = 'play'; now = from;
+}
+function pause() { if (mode === 'play') { mode = 'pause'; if (audio) audio.suspend(); else t0 = clock() - t0; } else if (mode === 'pause') { mode = 'play'; if (audio) audio.resume(); else t0 = clock() - t0; } else play(mode === 'still' ? now : 0); paint(); }
+function paint() { if (loading) return; draw(mode === 'poster' ? min(st.poster, st.end) : now); if (mode === 'poster') invite(); if (mode === 'pause' && !window.park.hold) button('paused'); if (mode === 'over') button('again'); troubles(); }
+function frame() { if (mode === 'play') { now = clamp(clock() - t0, 0, st.end); if (now >= st.end) { mode = 'over'; now = st.end - .02; } paint(); } requestAnimationFrame(frame); }
+
+el.onclick = () => (mode === 'over' ? play() : pause());
+addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); el.onclick(); } const d = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (d && !loading) play(clamp(now + d, 0, st.end - .1)); });
+addEventListener('resize', () => { size(); paint(); }); D.addEventListener('visibilitychange', () => { if (D.hidden && mode === 'play') pause(); });
+
+// Packs and pictures come from the chain, by inscription id, before the story starts
+const ID = /^[0-9a-f]{64}i\d+$/i, failed = [];
+const get = async (id, as = 'text') => { const r = await fetch('/content/' + id); if (!r.ok) throw new Error('not found'); return r[as](); };
+async function plug(text, name) {
+  try {
+    if (text.startsWith('deflate:')) text = await new Response(new Blob([Uint8Array.from(atob(text.slice(8).trim()), (c) => c.charCodeAt())]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    await new Function('park', text)(window.park);
+  } catch (e) { failed.push(`the pack ${name} did not load: ${e.message}`); }
+}
+const had = {}, borrow = (id) => had[id] ??= get(id).then((text) => plug(text, id.slice(0, 8))); // a pack may build on another pack
+async function load(text) {
+  for (const s of D.querySelectorAll('script[type="text/doge-pack"]')) await plug(s.textContent, s.id || 'on this page');
+  const want = [...new Set([...text.matchAll(/^\s*use\s+(\S+)/gm)].map((m) => m[1]).filter((id) => ID.test(id)))], got = await Promise.allSettled(want.map((id) => get(id)));
+  for (const [i, r] of got.entries()) r.value !== undefined ? await plug(r.value, want[i].slice(0, 8)) : failed.push(`the pack ${want[i].slice(0, 8)} could not be found`);
+  await Promise.all([...text.matchAll(/^\s*image\s+(\w+)\s+(\S+)(?:\s+(\d+))?/gm)].map(async ([, name, id, w = 300]) => {
+    try { if (!ID.test(id)) throw new Error('that is not an inscription id'); const i = new Image(); i.src = URL.createObjectURL(await get(id, 'blob')); await i.decode(); picture(name, i, +w); } catch (e) { failed.push(`the picture ${name} did not load: ${e.message}`); add({ props: { [name]: { draw() {} } } }); }
+  }));
+}
+// Any picture inscription as a thing on stage, on a paper card, standing on the ground unless it is given a height
+function picture(name, i, w) { const h = w * i.height / i.width, small = i.width < 200; add({ props: { [name]: { z: 1.5, draw: () => { cut(box(-w / 2 - 10, 720 - h - 20, w + 20, h + 20, 2), '#fffaf0', 2); X.imageSmoothingEnabled = !small; X.drawImage(i, -w / 2, 720 - h - 10, w, h); X.imageSmoothingEnabled = true; } } } }); }
+
+// Another script on the same stage, for a page where you write one: the packs stay, the story starts over
+const dress = () => { st.credit = 'every bark, note and drawing is code on Dogecoin'; const by = packs.map((p) => p.name + (p.by && ' by ' + p.by)); if (by.length) st.thanks = 'packs: ' + by.join(', '); };
+function tell(text) { if (mode === 'play') sound?.stop(); sound = null; st = story(text); st.failed = failed; dress(); return st; }
+
+async function start() {
+  const id = location.hash.slice(1), on = (t) => t.match(/<script type="?text\/dogepark"?>([^]*?)<\/script>/)?.[1] ?? t; let text = D.querySelector('script[type="text/dogepark"]')?.textContent || 'title Doge Park\nscene title\nwait 6';
+  if (ID.test(id)) try { text = on(await get(id)); } catch { /* keep the script on the page */ }
+  use(ctx, 1); size(); await load(text); st = story(text); st.problems.unshift(...failed);
+  st.failed = failed; dress();
+  loading = 0; paperGrain(); paint(); frame(); window.park.up = 1; window.park.ready?.(); D.fonts?.ready.then(paint);
+}
+// What a page can ask the show, and everything a pack may draw and play with
+window.park = Object.assign({ get length() { return st.end; }, get story() { return st; }, show: (t) => { mode = 'still'; now = t; draw(t); troubles(); }, play, pause, sing, get mode() { return mode; }, get now() { return now; } },
+  { version: 1, tell, packs, add, use: borrow, kit: KIT, X: ctx, clamp, ease, mix, doll, who, stranger, read, mini, get }, sets, Object.fromEntries(Object.entries(paper).filter(([k]) => !['X', 'S', 'use'].includes(k))));
+D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', start) : start();

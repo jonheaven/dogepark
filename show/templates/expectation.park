@@ -1,0 +1,52 @@
+# EXPECTATION VS REALITY : show the dream first, then take it apart one piece at a time.
+title ______ (Expectation vs Reality)
+
+scene split street store
+sides EXPECTATION | REALITY
+music party
+doge at 400
+doge wears tophat
+doge rich
+doge2 at 1200
+doge2 wears apron
+doge2 deadpan
+narrator: (what everybody says it is like)
+doge: (the dream, bragging)
+wait .3
+doge2 sleepy
+doge2: (the same thing, truthfully)
+
+scene split park bus
+sides EXPECTATION | REALITY
+doge at 400
+doge dances
+doge2 at 1200
+doge2 worried
+narrator: (one more promise)
+doge2: (one more invoice)
+
+# Inside his head: two bad advisers and a runner
+scene brain street
+music off
+prop wheel at 800
+doge2 at 800
+doge2 size .6
+doge2 rises 20 over .01
+doge2 walks to 801 over 8
+rug at 480 right
+bork at 1120 left
+rug: (bad advice)
+bork: (worse advice)
+effect fight at 800 420 over 1.5
+wait 1.5
+
+scene room
+music cozy
+doge at 800
+doge glad
+doge: (what was worth it after all)
+wait .8
+
+scene end
+music theme
+wait 5

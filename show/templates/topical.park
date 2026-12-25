@@ -1,0 +1,51 @@
+# THIS WEEK : one real thing from the news, taken completely seriously by one small street.
+# Somebody wants something, THEREFORE they do something silly, BUT it gets worse. Never "and then".
+title ______
+
+scene street birds
+music stroll
+bork at 500 right
+floof at 900 left
+bork scream
+bork: (the news, in six words)
+floof: (the honest question)
+bork: (nobody knows, so he shouts)
+
+scene office
+music gloom
+rug at 800
+rug smug
+rug: (how to make money from the panic)
+prop sign at 1200
+prop sign says (HIS PRODUCT)
+
+scene park
+music party
+effect rain
+bork at 400
+bork wears tophat
+floof at 700
+rug at 1200 left
+prop sign at 1000
+prop sign says (HIS PRODUCT)
+bork: (he bought eleven)
+floof: (it does not do anything)
+effect rain off
+wait .4
+
+# Doge has not said a word until now
+music off
+doge at 100 right
+doge walks to 900
+wait doge
+camera close doge over .3
+doge: (three words that fix it)
+wait .6
+camera wide over .3
+bork shock
+rug twitch
+wait .8
+
+scene end
+music theme
+wait 5

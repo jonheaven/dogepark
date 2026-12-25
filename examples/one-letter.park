@@ -1,0 +1,99 @@
+title One Letter
+credit postage not included.
+
+scene street birds
+music sad
+toby at 620
+postie at 980 left
+camera two toby postie
+toby hollow
+postie worried
+postie: i only read the first page.
+toby: there are nine pages.
+postie gulp
+poster
+wait .8
+card six minutes earlier
+
+scene title
+music theme
+wait 4.3
+
+scene street birds
+music stroll
+prop mailbox at 1180
+postie at 1500 left
+postie walks to 1020
+wait postie
+camera medium postie
+postie proud
+postie: one letter. for toby.
+narrator: he had delivered eleven thousand letters.
+narrator: nobody had ever smiled at one.
+camera wide over .6
+toby at 200 right
+toby walks to 640
+wait toby
+toby hopeful
+toby: is it the airdrop?
+postie side
+postie: it is a window. bills have a window.
+toby cope
+toby: maybe it is a good window.
+camera close toby
+toby worried
+wait .6
+toby: it says i owe four doge.
+postie: page two says why.
+toby deadpan
+wait .5
+toby: how do you know page two?
+camera close postie
+postie gulp
+wait .6
+
+scene room
+music gloom
+prop couch at 700
+toby on couch
+doge at 1080 left
+toby sad
+toby: i have three.
+doge side
+wait .8
+doge: such close.
+narrator: doge had never been good at sums. he was good at the other thing.
+doge holds coin
+camera close doge
+doge glad
+doge: very four. wow.
+wait 1.6
+camera close toby
+toby teary
+wait 1.4
+
+scene street
+effect night
+music hope
+prop mailbox at 1180
+postie at 1000 right
+toby at 600
+camera two toby postie
+toby glad
+toby: paid. all nine pages.
+postie shock
+postie: that is a smile.
+toby: do not read into it.
+postie teary
+postie: i read into everything.
+camera wide over 1
+prop mailbox full 1
+wait .6
+postie gulp
+postie: these are also for you.
+toby deadpan
+wait 1.2
+
+scene end
+music theme
+wait 5

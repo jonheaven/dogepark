@@ -1,0 +1,230 @@
+title No Chart On Mars
+credit not flight advice.
+
+scene title
+music theme
+sound pop
+wait 3.9
+sound boing
+wait 1.2
+
+# ---- 1. The moon is priced in, therefore Mars
+scene street birds
+music stroll
+prop rocket at 1080
+doge at 600 right
+floof at 820 left
+doge proud
+floof starry
+camera two doge floof
+floof: to the MOON??
+doge side
+doge: moon is priced in.
+floof confused
+floof: then where?
+doge proud
+doge: mars. no chart there.
+floof shock
+camera wide over .6
+doge wears helmet
+doge enters rocket
+doge rides rocket
+doge starry
+camera 1080 420 520
+music off
+countdown 3
+bork at -100 right
+bork scream
+camera wide
++bork: NOT FLIGHT ADVICE!!
+bork runs to 420
+sound launch
+prop rocket fire 1 over .3
+shake 1.2
+wait .8
+effect poof at 1080 700 over 1.2
+prop rocket y -1700 over 2.4
+floof hype
+floof paws wave
+floof jumps 4
+wait 2.4
+
+# ---- 2. But somebody has been waiting
+scene space
+music hush
+moon at 640
+moon hopeful
+moon looks us
+wait .6
+moon starry
+moon: he's coming!!
+prop rocket at -400 -590
+prop rocket turns 90
+prop rocket size .55
+prop rocket fire .8
+doge rides rocket
+doge calm
+prop rocket to 2200 -590 over 3.2
+sound zoom
+moon hopeful
+wait 1.4
+moon confused
+wait 1.2
+moon looks right
+moon blank
+wait .7
+music off
+moon: ...hello?
+moon cry
+sound whimper
+wait .9
+
+# ---- 3. First on Mars
+scene mars
+music mars
+prop rocket at 420 -1100
+prop rocket fire 1
+prop rocket y 0 over 1.7
+sound launch
+wait 1.7
+prop rocket fire 0 over .2
+sound thud
+shake .6
+effect poof at 420 700 over .8
+wait .5
+doge exits rocket
+doge walks to 760
+wait doge
+camera medium doge
+doge happy
+doge: so red. no chart.
+doge jumps 2
+camera wide over .4
+wait 2
+doge plants flag
+wait .3
+camera medium doge over .3
+doge: first shibe on mars. wow.
+sound airlock
+doge suspicious
+wait .4
+prop base at 1720
+camera 1330 450 1500 over 1
+wait 1
+rug wears helmet
+rug exits base
+rug smug
+rug walks to 1330
+wait rug
+rug faces left
+rug: you're early.
+doge glad
+doge faces right
+doge: how early?
+rug side
+camera close rug over .2
+rug: insiders were earlier.
+camera close doge
+doge twitch
+wait .9
+
+# ---- 4. Air has a price, too
+scene marsbase
+music gloom
+chart 60
+prop vent at 1230
+prop grass at 1450
+prop grass says do not touch
+doge at 560 right
+doge wears nothing
+rug at 1010 left
+rug wears nothing
+zorb at 1330 left
+zorb sad
+doge confused
+camera two doge rug
+rug smug
+rug: air is 1,000 doge.
+doge worried
+doge: per month?
+rug: per breath.
+doge gulp
+sound gulp
+camera close doge over .3
+wait .9
+doge dizzy
+sound squeak
+wait 1.1
+camera wide over .4
+zorb: i can't afford it either.
+doge teary
+doge looks zorb
+wait .5
+doge walks to 1180
+rug walks to 820
+wait doge
+rug faces right
+doge holds coin
+sound coin
+camera two doge zorb over .3
+music cozy
+doge: one doge. for you.
+zorb shock
+zorb: what's it worth?
+doge happy
+doge: one doge.
+zorb love
+wait .8
+zorb looks us
+zorb smug
+zorb: air comes from the grass. it's FREE.
+camera close rug
+music off
+sound scratch
+rug scream
+wait .8
+rug: ...delete that.
+
+# ---- 5. So everybody breathes
+scene mars
+music party
+prop base at 1120
+prop base says AIR: FREE
+prop flag at 420
+prop grass at 700
+prop grass says please touch
+prop rover at 1900
+prop rover to -500 over 4.5
+rug rides rover
+rug faces left
+rug cry
+doge at 560 right
+doge wears nothing
+doge holds nothing
+doge sits
+doge paws pat
+zorb at 830 left
+zorb hype
+zorb holds coin
+zorb jumps 6
+doge happy
+effect confetti
+wait 3.4
+camera two doge zorb over .5
+doge: touch grass. on MARS.
+zorb: wow.
+wait .6
+scene space
+music off
+moon at 640
+moon hopeful
+moon looks up
+sound crickets
+wait 1.4
+moon: ...so, monday?
+moon sad
+wait 1.2
+
+scene end
+music theme
+wait 5

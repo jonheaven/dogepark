@@ -1,0 +1,91 @@
+# LIFE OF A ... : the mirror. Pick one small thing people do and never admit.
+# Change the words after each name. Keep the order, it is what makes it work.
+title Life of a ______
+
+# 1. Cold open: the most embarrassing moment, no explanation
+scene burger night
+prop counter at 960
+doge at 940 left
+doge stays behind
+doge rises 40 over .01
+doge wears uniform visor headset
+floof at 300 right
+camera two floof doge
+floof: (a simple question)
+doge proud
+doge: (a lie)
+wait .4
+snap doge
+doge twitch
+sound error
+wait .8
+card six hours earlier
+
+scene title
+doge wears nothing
+music theme
+wait 4.5
+
+# 2. Level 1: it is going well. Give an exact number
+scene room
+music stroll
+level Level 1: The ______ | (a thing you count): 1
+meter sanity 100
+doge at 700
+doge hype
+narrator: this is doge.
+narrator: doge has (exact number) of (something small).
+
+# 3. Level 2: it goes wrong. The room shows how he is doing
+level Level 2: The ______ | (a thing you count): 0
+music gloom
+meter sanity 40
+prop clutter at 800
+prop clutter much 0
+prop clutter much 8 over 1.5
+snap doge
+doge scream
+wait .8
+narrator: (say something terrible, calmly.)
+
+# 4. Rule of three: normal, normal, unhinged
+scene office
+level Level 3: The ______ | (a thing you count): 0
+doge at 1000 left
+doge wears headset
+doge deadpan
+bork at 500 right
+bork: (a normal request)
+bork leaves
+rug at 500 right
+rug: (a normal request)
+rug leaves
+moon at 500
+moon: (what no one should ask)
+wait .6
+snap doge
+wait .8
+
+# 5. The turn: somebody is kind. Mean it
+scene bus night
+music hush
+doge at 900 left
+doge wears nothing
+doge sad
+floof at 500 right
+floof hopeful
+floof: (one kind thing)
+doge teary
+meter sanity 100 over 1
+wait 1
+
+# 6. Callback: the thing from the cold open comes back
+scene park birds
+music cozy
+doge at 800
+doge glad
+narrator: (the line from the start, but now it is true.)
+
+scene end
+music theme
+wait 5

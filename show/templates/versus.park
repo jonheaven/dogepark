@@ -1,0 +1,48 @@
+# ... VS ... : the contrast. Two shibes, the same problem. People pick a side.
+title ______ VS ______
+
+scene split park room
+sides (THE FIRST KIND) | (THE SECOND KIND)
+music stroll
+doge at 400
+bork at 1200
+doge happy
+bork smug
+
+# Round 1: the same news reaches both
+narrator: the coin goes up.
+doge glad
+doge: (what the calm one says)
+bork rich
+bork: (what the loud one says)
+wait .4
+
+# Round 2
+narrator: the coin goes down.
+doge glad
+doge: (exactly the same as before)
+bork scream
+bork: (the opposite of before)
+wait .4
+
+# Round 3: the one nobody expected
+narrator: the coin does nothing.
+bork twitch
+sound crickets
+wait 1.4
+doge starry
+wait .8
+
+# They meet, and like each other anyway
+scene park birds
+music cozy
+prop couch at 800
+doge on couch -70
+bork on couch 80
+bork: (admits it)
+doge proud
+wait .8
+
+scene end
+music theme
+wait 5

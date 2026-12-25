@@ -1,0 +1,394 @@
+# Doge Park: how to write an episode (for AI assistants)
+
+You are writing a script for Doge Park, a paper-puppet cartoon on Dogecoin. **An episode is plain text, one line per thing that
+happens.** The show draws, animates, plays music and does the voices by itself. You do not write code, make pictures or
+make sound files. This one file is everything you need: do not search the web, read the site's code or guess.
+
+**If you were only told "make me an episode":** do not ask questions first. Take a story from "Ideas" below or, better, invent
+one, and write it. Offer changes after.
+
+## Your job, in order
+
+1. Decide the story first, in four short answers: the worst moment, how he got there, what he says about it, who is kind to him.
+   Then write **a whole episode: 20 to 40 spoken lines, 3 to 5 scenes, an opening before the title.** Six lines is a sketch, not an episode.
+2. Use **only the commands, names and faces in this file**. One that is not here does not exist, however likely it sounds. What people
+   say, the title, the credit, cards and signs are your own words.
+3. Check it, and fix what it says, also under "Worth a look". With a terminal: save it as `my.park`, then
+   `curl -sO https://doginals.lol/dogepark-check.mjs` and `node dogepark-check.mjs my.park` (Node 20 or newer, one file, no
+   install, it sends nothing). It lists every line that would not play and prints a link that opens the episode ready to watch.
+   Without a terminal: go through the checklist at the end instead, and say you could not run the checker.
+4. Give the person **the whole script in one code block** (and the link, if you have it), then tell them: *paste it at
+   https://doginals.lol/library/park, press play, and send me back any red lines.*
+
+Never say you watched it: you cannot see it. Never put it on Dogecoin yourself or ask for a wallet, key or payment. The person
+does that with the Inscribe button on that page, if they want to. Watching and editing are free.
+
+## A small whole episode
+
+Everything here plays. It shows the rhythm: a line, a face, a pause. **Do not retell it.** An episode where somebody trades, crashes and
+sells his couch is this one again, and the checker will say so. Yours has its own title, people, places and jokes, and is about twice as long.
+
+```text
+title The Healthy Dip
+credit the couch is fine. one doge is still one doge.
+pace 1.1
+
+# Open at the worst moment
+scene street
+music off
+prop couch at 700
+doge on couch
+doge hollow
+floof at 1050 left
+floof confused
+camera two doge floof
+wait .8
+floof: why is your couch outside?
+doge cope
+doge: open floor plan.
+wait .4
+snap doge
+doge twitch
+poster
+wait .9
+card two hours earlier
+
+scene title
+music theme
+wait 4.3
+
+# He has a plan
+scene monitor night
+music stroll
+chart 60
+doge at desk
+doge proud
+narrator: doge has made four doge today.
+chart +14
+doge starry
+doge: am genius.
+chart -20
+doge cope
+doge: healthy dip.
+chart -25
+doge gulp
+music tense
+wait .4
+music off
+sound heartbeat
+wait .8
+crash
+doge hollow
+wait 1.2
+doge screams
+
+# Therefore, a cat with an offer
+scene room night
+music hush
+prop couch at 1130
+doge at 560 right
+doge sad
+rug at 860 left
+rug smug
+camera two doge rug
+rug: nice couch.
+doge worried
+doge: is family couch.
+rug: it is four doge.
+wait .5
+snap doge
+doge side
+wait .8
+
+# But a friend sits down
+scene street
+effect sunset
+music cozy
+prop couch at 700
+doge on couch -70
+doge teary
+floof at 1200 left
+floof hopeful
+camera wide
+floof walks to 960
+wait floof
+floof on couch 70
+floof happy
+camera two doge floof over 1
+floof: best seat on the street.
+doge glad
+wait .8
+doge: open floor plan. wow.
+wait 1.2
+
+scene end
+music theme
+wait 5
+```
+
+## The rules of a script
+
+- The stage is 1600 wide: 0 is left, 800 the middle, 1600 right. Two talkers stand well at 600 and 950.
+- **`scene` empties the stage.** After every `scene`, bring everybody back with `NAME at X`, and every thing with `prop NAME at X`.
+  Clothes, what they hold and their last face stay with them until you change them.
+- Lines run top to bottom. **Talking, `wait`, `card`, `chart`, `crash`, `fade out`, `countdown` and going
+  through a door take time. Nothing else does:** three faces in a row with
+  no wait between them show only the last one. Walking goes on while the next lines happen: `wait doge` waits until he is there.
+- `over 2` at the end of a camera, prop, meter, chart, size, turns or rises line makes it take 2 seconds.
+- Start with `title`, then `credit` (the small joke on the end card). End with `scene end`, `music theme`, `wait 5`.
+- `#` starts a note. Everything in lower case except a SHOUT.
+- One spoken line is about 3 seconds. 20 to 40 spoken lines make 1 to 2 minutes.
+
+## Talking
+
+- `doge: such small. wow.` They say it and the subtitle appears. `+doge: hey` does not wait for them to finish.
+- Keep lines under about 9 words. `!` is loud, `?` goes up, `...` is slow. Four of the same letter is a scream: `NOOOOOO!!`
+- `narrator: words` is never on stage. Anybody else must have come in, unless you want a voice from outside.
+- Do not write `aloud`, `use` or `image` lines. On the page the person taps "Give everybody a voice" and every line is said out loud, and packs load by themselves.
+
+## Who
+
+- `doge`: patience. Calm, puzzled, kind. The only one who talks doge ("such small. wow.")
+- `bork`: hype. HODL cap and sunglasses, knows everything, is always wrong
+- `floof`: honesty. A small excited pup who asks the plain question
+- `rug`: a cat in a tie. Sells you things
+- `narrator`: a calm voice, never seen. Never explains the joke
+- `moon`: the Moon, still waiting. Only in scene space
+- `zorb`: lives on Mars, broke
+- `toby`: our loveable loser: hoodie, tired eyes, always one coin away from rich
+- `gary`: the successful relative with glasses, a lake house and a safe job
+- `granny`: kind, sharper than everybody
+- `cheems`: says m in words ("hemlo", "cheemsburger"). Sits in profile, always means well
+- `elong`: Elong Mutt, a human, always long. An obvious parody, never real quotes
+- `brrr`: a penguin computer. Only a voice, and the picture in scene live
+- `parrot`: a jungle bird. Small, loud, repeats the last bad idea
+
+Any new name becomes a new shibe with its own colours: `barry at 700`. A number makes a twin: `doge2 at 1200`.
+
+## Faces: `doge smug`
+
+`calm` `happy` `glad` `sad` `cry` `shock` `blank` `smug` `angry` `worried` `sleepy` `hype` `asleep` `side` `suspicious` `confused` `deadpan` `gulp` `scream` `twitch` `hopeful` `teary` `proud` `love` `starry` `rich` `dizzy` `seething` `furious` `rage` `sobbing` `hollow` `cope` `mad` `crying` `scared` `shocked` `excited` `confident` `pissed` `raging` `despair` `dead` `bawling` `coping`
+
+When it hurts, from holding on to the end: `cope`, `seething`, `furious`, `rage`, `hollow`, `sobbing`. `doge takes` is a double take, `doge peeks` a
+side look, `doge screams` a scream with the face.
+
+## What they do
+
+| Line | What happens |
+| --- | --- |
+| `doge at 600 left` | is standing here |
+| `doge walks 900` | walks there |
+| `doge runs 900` | runs there |
+| `doge leaves` | is gone |
+| `doge looks up` | moves the eyes |
+| `doge faces left` | turns around |
+| `doge paws up` | moves the paws |
+| `doge holds phone` | has it in his paw |
+| `doge wears nothing` | puts it on |
+| `doge screams` | AAAAAA!! |
+| `doge takes` | a double take |
+| `doge peeks` | looks out of the corner of his eye |
+| `doge jumps 2` | how many times? |
+| `doge slams 3` | both paws on the desk |
+| `doge dances` | until he stops |
+| `doge stops` | stops dancing |
+| `doge sits` | on the ground |
+| `doge stands` | gets up |
+| `doge on couch` | is sitting on this |
+| `rug rides doge` | gets in, or on a shoulder |
+| `rug gets off` | gets off |
+| `doge enters rocket` | goes in by the door |
+| `doge exits rocket` | comes out of the door |
+| `doge tilts 8` | leans over |
+| `doge size 2` | 1 is normal |
+| `doge turns 90` | in degrees |
+| `doge rises 200 over 1` | off the ground |
+| `doge stays behind` | behind or in front of things |
+
+Paws: `down` `up` `wave` `type` `pat` `shrug` `hold`. Can hold: `phone` `coin` `fries` `burger` `coffee` `broom` `eggnog` `potatoes` `ketchup` `leash` `ball` `treat` `flower`. Can wear: `tie` `tag` `shades` `cap` `beanie` `helmet` `antennae` `apron` `uniform` `visor` `headset` `tophat` `hoodie` `tired` `hoodies` `blazer` `argyle` `glasses` `shawl` `bun` `scarf` `santa` `firstday` `bow` `dress` `cone` `rounds` (or `nothing`). `looks` takes a name, or left, right, up, down, away, us.
+`plants flag` puts a flag down. Doors: only rocket and base.
+
+## Places: `scene room night`
+
+Only the words listed behind a place work there. Anywhere else, use an effect on the next line: `effect night`, `effect sunset`,
+`effect rain`, `effect snow`. `rain` and `birds` can follow any place, but only as a sound.
+
+- `room` (can add `night`): Doge's living room: rug, window, calendar, SOON poster. Empty floor, so add a couch or desk
+- `screen`: only the chart, full size
+- `monitor` (can add `night`): somebody at a computer, his face and a big chart together. Put him there with `at desk`
+- `space`: stars, the edge of Earth. `moon at 640` makes the Moon a character
+- `street` (can add `party`): houses, road, Shibe St
+- `park` (can add `party`): the dog park: gate, stone bench at the left, pond at the right
+- `title`: the opening with the logo. It shows the `title`. Wait 4.2 to 4.5 here, nobody needs to be in it
+- `end`: the closing card with the `credit` joke. Always the last scene, `wait 5`
+- `split`: two places side by side: `scene split park room`. Characters at 400 and 1200
+- `mars`: red desert, low gravity
+- `marsbase`: inside the base, with a small chart on the wall
+- `store` (can add `night`): night shop with shelves and a cold drinks door
+- `burger` (can add `night`): Much Burger, our own burger place. Add `prop counter`
+- `office`: desks, a chart that says SYNERGY
+- `bathroom`: sinks, a stall that is out of order
+- `brain`: inside a head. `scene brain bus` shows the bus through the eyes
+- `bus` (can add `night`): inside a moving bus
+- `basement` (can add `dark`): a cold, dark basement flat: bed, icy radiator
+- `dinner`: a long christmas dinner table, fireplace, tree. Characters sit behind the table by themselves
+- `snowpark` (can add `night`): the dog park in snow
+- `cabin`: inside a spaceship, rubber ducks floating
+- `live`: a livestream of the penguin computer Brrr, no puppets needed
+- `bedroom` (can add `night`): his room: bed, clock, a poster that says SOON. The chart lives on the phone
+- `kitchen`: fridge, counter, one bowl. Where apologies happen
+- `backyard` (can add `night`): fence, grass, the back of the house
+- `laundromat`: washers that never finish
+- `rooftop` (can add `night`): the city from above, good for a bad idea
+- `beach`: sand, water, one umbrella
+- `jungle`: trees, vines, a river, bad signal
+- `airport` (can add `night`): VERY WAIT. The board never says on time
+- `vet`: SUCH SHOT. A table and a red cross
+- `school`: MUCH LEARN. Desks in rows
+- `highway`: a long road. The lines keep moving
+- `mall` (can add `night`): three shops and a sign that says still open
+
+## Things: `prop NAME at X`
+
+`prop sign at 900` · `prop sign at 900 -200` (second number is height, minus is up) · `prop couch to 2100 over 1.6` (slides) ·
+`prop sign on floof` (he carries it) · `prop pizza flies to bork` · `prop couch turns 45` · `prop couch size .5` · `prop couch gone`.
+Settings go the same way: `prop sign says HODL`. A second one gets a number: `sign2`.
+
+- `desk`: desk with a laptop. `doge at desk` sits behind it, so put the desk at 560
+- `couch`: `doge on couch` sits on it. `doge on couch -70` leaves room for one more
+- `sign`: wooden sign. Settings: `says TEXT`
+- `tv`: hangs high. Shows any place. Settings: `shows PLACE`
+- `car`: race car on the road (scene street). Somebody can ride it
+- `rocket`: SUCH SHIP. Has a door and a window seat. Settings: `fire 0-1` · `y -1700 over 2.4` (lifts off)
+- `base`: the Mars base from outside. Has a door. Settings: `says TEXT`
+- `rover`: Mars car. Somebody can ride it
+- `flag`: yellow Ð flag
+- `rock`: small red rock
+- `grass`: the last grass on Mars, under glass. Settings: `says TEXT`
+- `vent`: sells air. Settings: `says TEXT`
+- `burgersign`: the tall Much Burger sign by the road. Settings: `says TEXT`
+- `clutter`: mess on the floor, more of it means a worse life. Settings: `much 0-9 over 2`
+- `wheel`: hamster wheel, for scene brain
+- `counter`: shop counter with a till. For somebody behind it: `doge stays behind` and `doge rises 40 over .01`. Settings: `says $4.20`
+- `fare`: bus ticket machine. Settings: `says TEXT` · `paid 1`
+- `bucket`: mop bucket
+- `pizza`: one slice in a box
+- `bigphone`: a giant phone with a price chart. Settings: `says $4,100` · `up 1 over 1` (green candle out of the top) · `down 1 over 1` (red one through the bottom) · `low 1` (screen turns red) · `msg LINE|LINE` · `from LANDLORD`
+- `pupfun`: the PUP FUN website: a new coin every second
+- `kiosk`: a machine to bet on anything. Settings: `says QUESTION?|ANSWER|small line`
+- `bench`: stone bench, like a couch: `doge on bench`
+- `snowdoge`: a snowman, but a doge
+- `snowheap`: a heap of snow
+- `hole`: cracks in the ground where something fell
+- `plate`: a plate with one bread roll, for dinner. Settings: `potatoes 1`
+- `onedoge`: one shining dogecoin
+- `ball`: tennis ball
+- `cheemsburger`: a burger for Cheems. Settings: `half 1`
+- `mistletoe`: hangs from the ceiling
+- `wizardcat`: a bad drawing of a cat in a wizard hat
+- `emptyplan`: a document with only a title. Settings: `says TITLE`
+- `coinform`: the last step of launching a coin. Settings: `says NAME|small line` · `asks QUESTION?`
+- `padlock`: a giant padlock. Settings: `says LINE|LINE` · `opens 1 over 1`
+- `pigeon`: a pigeon who does not know what a coin is
+- `suitcase`: a travel bag
+- `flowers`: a bunch of flowers, for an apology
+- `bowl`: a dog bowl
+- `crate`: a dog crate. Somebody can sit in it
+- `cart`: a shopping cart. Somebody can ride it
+- `bike`: a bicycle. Somebody can ride it
+- `boat`: a small boat. Somebody can ride it
+- `plane`: a small plane. Somebody can ride it
+- `citrus`: one green citrus on the ground, a quiet nod
+- `umbrella`: an umbrella
+- `ring`: a ring
+
+## The rest
+
+| Line | What happens |
+| --- | --- |
+| `wait 1` | nothing happens for a moment |
+| `sound boing` | a noise |
+| `music theme` | a tune that keeps going |
+| `card one couch later` | words on a full screen |
+| `level Level 1: The Dip \| couches: 1` | a sign that stays in the corner |
+| `crash` | a giant red candle through the screen |
+| `candle 1500 over 1.6` | the green one that never stops |
+| `effect rain` | weather and magic |
+| `snap doge` | sudden zoom on a face |
+| `shake 2` | the whole picture shakes |
+| `meter sanity 80` | a bar in the corner |
+| `meme SO WOW at 900 300` | big words, doge style |
+| `fade out over 1` | to black, or back |
+| `title The Dip` | the name of the episode |
+| `credit no couches were harmed` | the small joke at the end |
+| `poster` | use this moment as the picture before play |
+| `pace 1.2` | how fast it all goes |
+| `crowd blank` | how the crowd looks |
+| `sides THE PLAN \| THE TUESDAY` | names for the halves of scene split |
+| `countdown 3` | 3, 2, 1 in big numbers, with beeps |
+
+Camera: `camera wide`, `camera close doge`, `camera medium doge`, `camera two doge rug`, `camera follow doge 900`.
+Chart: `chart 60` sets it, `chart -20` is a red candle, `chart +14` a green one (write the plus). For scenes monitor, screen and marsbase. `crash` only in monitor or screen.
+
+- **Music:** `theme` `gloom` `stroll` `hush` `godcandle` `party` `cozy` `tense` `sad` `hope` `night` `mars` `muzak` `carol` `silent`, `off`
+- **Sounds:** `boing` `pop` `thud` `slam` `whoosh` `coin` `rumble` `boom` `crickets` `scratch` `whimper` `sparkle` `drag` `typing` `squeak` `gulp` `gasp` `zoom` `horn` `door` `whistle` `smash` `glass` `heartbeat` `alarm` `sob` `launch` `airlock` `beep` `fryer` `error` `bell` `register` `sigh` `flush` `slot` `kaching` `buzz` `tick` `collar` `boof` `jingle` `kazoo`
+- **Effects:** `night` `sunset` `memory` `fight` `confetti` `rain` `snow` `poof` `flash` `speed`. `effect rain` stays until `effect rain off`. `effect poof at 800 600` and `effect fight at 800 450 over 2` happen in one spot.
+
+## Making it good
+
+1. **Open at the worst moment**, unexplained, about 10 seconds. Then `card three hours earlier`, then `scene title`.
+   Everything in the opening must really happen later, and mean something else by then.
+2. **"Therefore" or "but", never "and then".** Every scene happens because of the last one, or in spite of it.
+3. **Exact numbers.** "He made money" is nothing. "He had made four doge" is a joke.
+4. **New face every line or two.** After an insult: `doge deadpan`, `wait .5`, `snap doge`, `doge twitch`. The silence is the joke.
+5. **Rule of three:** normal, normal, unhinged.
+6. **Somebody is kind once.** Mean it, and do not joke for two seconds.
+7. **Bring back** a detail from the first minute as the last line.
+8. Never explain the joke. Never teach. It must be funny with the sound off.
+
+Use 3 to 5 places, close shots for faces, `camera wide` when somebody moves, and other music when the mood turns. Put `poster` right after the
+best face: that moment is the picture before play.
+
+## Ideas
+
+When the person has no idea of their own, take one from the middle of this list, not the first, or mix two.
+
+- Bork calls the bottom four times, and the bottom has started to take it personally
+- Granny finds out she has been holding doge since 2014, and the whole family is suddenly very nice
+- Everybody in the office secretly checks the same chart in the bathroom
+- Rug opens a school. The first lesson is free, the exit is not
+- Floof asks what a coin does, and the whole park goes quiet
+- The park votes to protect a very old bone from thieves, by taking it
+- Doge works one night at Much Burger, and a customer only wants air
+- Gary tries to spend one evening without saying "lake house"
+- Two shibes read the same news: one packs for the moon, one for the basement
+- The Moon gets a date at last, and nobody shows up
+- Cheems is told a secret, and tells it in a way nobody understands
+- Zorb rents out the last grass on Mars by the minute
+- She wanted a walk. He opened the chart. She saw the phone
+- He promised one walk. Then the candle moved
+- First date. The phone had other plans
+- The dog is gone. The group chat is not helping
+- He fled the chart. The jungle has worse Wi-Fi
+
+## House rules
+
+- Clean enough for a kid, funny for grown-ups. Trader jokes are fine if the story works without them.
+- The joke is on greed and on all of us, never on people who lost money. Hodling doge is the happy ending, a new coin is the trouble.
+- No price promises, no financial advice, no real coin to buy, nothing against tokens on Dogecoin.
+- No real brands: Much Burger and Pup Fun are ours. No real people, except as an obvious parody under a made-up name. Never a made-up quote from
+  somebody real.
+- Kabosu, the real doge, died in 2024. Honour her, never joke about it.
+- Our own jokes and characters. Do not copy lines or characters from South Park or any other show.
+- Something real in the news? Use it only if the person gave it to you or you checked it. Do not invent facts, dates or prices.
+
+## Checklist
+
+- [ ] Every place, thing, face, sound, outfit and verb is in this file, spelled the same
+- [ ] After every `scene`, everybody who acts has `NAME at X` first (or comes in with `on couch`, `rides car`, `exits base`)
+- [ ] Every `prop` has `at` before anything else is done to it
+- [ ] Every number is a number, not a blank or a word
+- [ ] Starts with `title` and `credit`, has a `poster`, ends with `scene end`, `music theme`, `wait 5`
+
+Something the show does not have? Use the closest thing here and tell the person. New places and characters are possible, but they
+are a pack: a small JavaScript file, a different job from an episode.

@@ -1,0 +1,352 @@
+title God Candle
+credit not financial advice. he sold his couch.
+
+pace 1
+scene title
+music theme
+sound pop
+wait 3.9
+sound boing
+wait 1.2
+
+# ---- 1. The dip. Bork has advice.
+scene room night rain
+music gloom
+prop desk at 560
+prop couch at 1130
+doge at desk
+doge hopeful
+chart 82
+camera medium doge
+camera close doge over 2.6
+sound typing
+wait .8
+doge: such dip. is fine.
+doge gulp
+sound gulp
+wait .4
+scene screen
+chart -18
+wait .2
+
+scene room night rain
+prop desk at 560
+prop couch at 1130
+doge at desk
+doge worried
+bork at 850 left
+bork proud
+bork holds phone
+camera two doge bork
+bork: that's the bottom.
+bork smug
+scene screen
+chart -20 over .4
+wait .3
+scene room night rain
+prop desk at 560
+prop couch at 1130
+doge at desk
+bork at 850 left
+bork holds phone
+camera two doge bork
+doge shock
+bork smug
+wait .4
+bork: THAT'S the bottom.
+doge suspicious
+doge looks bork
+doge: many bottoms.
+bork looks us
+bork proud
+bork: just zoom out.
+doge hopeful
+# so the camera does
+camera 640 420 5200 over 1.5
+sound whoosh
+wait 1.9
+doge deadpan
+doge looks us
+doge: now poor AND small.
+wait .5
+
+# ---- 2. Buying it needs money, so the couch goes
+camera two doge bork over .3
+sound boing
+bork smug
+bork: real shibes BUY the dip.
+doge sad
+doge: with what?
+music off
+camera wide over .6
+bork peeks
+wait .5
+bork looks couch
+doge looks couch
+sound squeak
+bork faces right
+doge gulp
+wait .4
+sound gulp
+wait .8
+
+card one couch later
+scene room night rain
+prop desk at 560
+prop couch at 1330
+rug on couch
+rug smug
+rug faces left
+doge at 820 right
+doge teary
+camera two doge rug
+rug: 1,000 doge. pleasure.
+rug rich
+sound drag
+prop couch to 2100 over 1.5
+rug walks to 2100 over 1.5
+wait 1
+doge starry
+camera close doge over .3
+doge: such diamond paws.
+music off
+scene screen
+chart 44
+wait .25
+chart -42 over .25
+shake 1
+sound thud
+wait .6
+scene room night rain
+prop desk at 560
+doge at 800 right
+doge sits
+doge scream
+bork at 1060 left
+bork scream
+camera two doge bork
+sound scratch
+wait .5
+bork: QUANTUM!!
+doge confused
+doge: what quantum?
+bork gulp
+wait .5
+bork: ...the scary one.
+doge blank
+wait .3
+bork: i sold.
+doge side
+wait .5
+bork proud
+bork: not financial advice.
+bork walks to 1800 over 1.6
+doge twitch
+camera close doge over 1.6
+sound crickets
+wait 1.8
+sound whimper
+doge cry
+wait .8
+
+# ---- 3. He stops looking, so of course
+scene street birds
+music stroll
+doge at 610 right
+doge proud
+sound door
+camera medium doge
+doge: no more chart. very touch grass.
+doge calm
+camera wide over .8
+doge walks to 1720 over 2.8
+wait doge
+music off
+wait .6
+sound rumble
+shake .6
+wait 1.4
+music godcandle
+sound boom
+candle 1500 over 1.6
+shake 2
+meme GOD CANDLE at 1080 300
+wait .7
+prop car at 2000
+prop car to -500 over 1.5
+sound zoom
+wait 1.7
+scene space
+candle 0
+moon at 640
+moon sleepy
+candle 1250 over 1.6
+wait .5
+moon side
+wait .7
+moon shock
+moon: finally. since 2013.
+moon teary
+wait .6
+
+# ---- 4. Everybody knew
+scene park birds
+music hush
+candle 0
+doge at 620 right
+doge sits
+doge happy
+doge paws pat
+camera medium doge
+doge: so grass. much quiet.
+music party
+scene park party
+candle 900 over .1
+doge at 620 right
+doge calm
+floof at 1300 left
+floof starry
+floof runs to 860
+sound horn
+wait 1.3
+camera two 620 900 over .4
+doge suspicious
+floof jumps 4
+floof hype
+floof: WE'RE SO BACK!!
+doge confused
+doge: many cake. who birthday?
+floof starry
+bork at 1330 left
+bork walks to 1090 over 1
+camera 850 500 1000 over .6
+wait .7
+bork proud
+bork: i CALLED it.
+doge side
+doge looks bork
+wait .5
+floof love
+floof looks bork
+floof: why is it up?
+bork smug
+bork: fundamentals.
+doge confused
+doge: which fundamentals?
+# nobody has ever asked this before
+music off
+crowd blank
+floof blank
+bork gulp
+sound crickets
+camera close bork over 1.6
+wait 1.7
+bork: ...the number.
+crowd party
+floof hype
+music party
+camera 850 500 1000 over .3
+floof: THE NUMBER!!
+floof jumps 2
+doge deadpan
+wait .4
+floof holds phone
+sound pop
+wait .3
+music off
+doge looks left
+camera close doge over .2
+wait .3
+doge takes
+wait 1
+doge: wow.
+
+# ---- 5. One couch
+scene street party
+music godcandle
+candle 1500
+doge at -120 right
+doge rich
+camera follow doge 1000
+doge runs to 560
+wait doge
+sound door
+
+scene room day
+music party
+prop desk at 560
+doge at 800 right
+doge rich
+doge paws up
+doge jumps 4
+camera medium doge
+doge: so rich! buy EVERYTHING!
+music off
+camera wide over .4
+doge paws down
+doge proud
+wait .5
+doge looks 1130
+doge confused
+sound crickets
+wait 1
+doge sad
+doge: ...miss couch.
+sound drag
+prop couch at 2000
+prop couch to 1230 over 1
+rug on couch
+rug smug
+rug faces left
+rug walks to 1230 over 1
+doge love
+wait 1.1
+camera two doge rug over .3
+rug: 1,000 doge. quantum proof.
+doge angry
+doge: is what you PAID me!
+rug side
+camera close rug over .25
+rug: 1 doge = 1 doge.
+rug smug
+wait .4
+camera close doge
+doge twitch
+wait .8
+doge deadpan
+doge looks us
+doge: ...cannot argue.
+sound coin
+wait .4
+
+scene room night
+music cozy
+prop couch at 800
+doge on couch -70
+doge faces right
+doge calm
+floof on couch 90
+floof faces left
+floof calm
+floof holds nothing
+camera 800 520 760
+floof confused
+floof: so nothing changed?
+doge: is hole now.
+# pull back to the hole in the roof
+camera 740 375 1280 over 2
+doge looks up
+floof looks up
+floof shock
+wait 1.6
+doge happy
+doge: wow.
+floof holds phone
+floof worried
+floof: it's dipping.
+doge asleep
+doge: is fine.
+wait 1.2
+
+scene end
+wait 5

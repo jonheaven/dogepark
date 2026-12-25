@@ -1,0 +1,11 @@
+{
+  "name": "dogepark",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Doge Park: a paper-puppet cartoon on Dogecoin that anybody can write for",
+  "license": "MIT AND CC0-1.0",
+  "scripts": { "build": "node build.mjs", "check": "node check.mjs", "play": "node play.mjs" },
+  "devDependencies": { "esbuild": "0.27.7" },
+  "engines": { "node": ">=20" }
+}

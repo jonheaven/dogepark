@@ -1,0 +1,42 @@
+# EVERY TYPE OF ... : eight jokes that are not one story. Everybody waits for themselves.
+# Copy a block for each type. Keep every type under ten seconds. End on the viewer.
+title Every Type of ______
+
+scene street
+music stroll
+level Type 1: The ______ | will be ok: 90%
+doge at 800
+doge hype
+camera medium doge
+doge: (how this one talks)
+wait .4
+
+scene office
+level Type 2: The ______ | will be ok: 50%
+rug at 800
+rug smug
+camera medium rug
+rug: (how this one talks)
+wait .4
+
+scene bathroom
+level Type 3: The ______ | will be ok: 4%
+bork at 800
+camera medium bork
+bork: (how this one talks)
+snap bork
+bork cry
+wait .8
+
+scene room night
+music hush
+level Last type: you | will be ok: yes
+floof at 800
+floof looks us
+floof: (the one the viewer hoped you missed)
+floof love
+wait 1
+
+scene end
+music theme
+wait 5
