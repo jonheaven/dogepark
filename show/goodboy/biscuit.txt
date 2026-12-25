@@ -1,0 +1,75 @@
+# One good boy. Everything that makes him this one and not another is in this text.
+name biscuit
+voice adam 1.04
+coat #e2a552 #fff1d8 #c98a3c
+collar #c23b3b
+wall #e9b872
+
+# The first thing he says, by the hour of your own day
+morning: good morning. i saved you a spot in the sun.
+morning: you're up. this is already a good day for me.
+morning: morning. drink some water first. then we do the world.
+day: hey. it's you. i was hoping it would be you.
+day: you came by. best part of my day.
+day: hi. sit with me a minute. no rush.
+evening: good evening. whatever today was, it's done now.
+evening: you're here. my tail knew before i did.
+evening: hey. you made it through all of today. such wow.
+night: it's late. let's be quiet together for a bit.
+night: can't sleep? me neither. well. i slept all day.
+night: the moon is up. nothing has to be fixed tonight.
+
+# On some days he says this instead
+12-25: merry christmas. you are the present.
+01-01: happy new year. you don't need a new you. i like this one.
+05-24: today we remember kabosu. a good dog, for all of us.
+11-02: today is kabosu's birthday. let's be kind to somebody for her.
+12-06: it's dogecoin's birthday. a joke that made people kind.
+monday: it's monday. we'll take it one sniff at a time.
+weekend: it's the weekend. let's do something useless and fun.
+
+# Then one of these, another one every time
+say: you don't have to earn this. sitting here is enough.
+say: i don't know what you do all day. i bet you're good at it.
+say: you are somebody's favorite person. i checked. it's me.
+say: small steps still count. i have very short legs. i know.
+say: if today was hard, you can put it down here. i'll guard it.
+say: you got through every bad day so far. that's all of them.
+say: nobody has it all figured out. the cat is pretending.
+say: it's okay to do nothing for a minute. i'm a professional.
+say: you can start again at any time. even at four in the afternoon.
+say: i like your face. it's my favorite thing to look at.
+say: did you eat something? i ask because i care. also, is there more?
+say: be nice to yourself. that's my friend you're talking about.
+say: you were kind to someone once, and they still remember it.
+say: be proud of small things. i found a stick today.
+say: one thing at a time. sniff it. then the next thing.
+say: a mistake is a hole you dug in the wrong place. we can dig another one.
+say: you don't have to be great today. you can just be here.
+say: much effort. i noticed.
+say: text somebody you like. i would, but, paws.
+say: this room got better when you came in. dogs can't lie.
+say: rest is not lazy. rest is how i do everything.
+say: somebody smiled because of you. you just didn't see it.
+say: go outside for a bit. smell one thing. then tell me about it.
+say: i'm not going anywhere. i live on dogecoin now.
+say: good things are slow sometimes. so am i, on the stairs.
+say: you can be a mess and still be loved. look at this rug.
+say: do only good every day. that's the whole trick.
+say: my tail does that on its own. it's because of you.
+say: one doge is one doge. and there is only one you.
+say: if your head is loud, borrow mine. it's very empty in here.
+say: thank you for stopping by. i don't say that to the mailman.
+say: ask for help if it's heavy. i do. i can't even open a door.
+say: today's plan. be good to one person. it can be you.
+
+# When you pet him
+pet: oh. that's the spot.
+pet: yes. the ears. thank you.
+pet: a little to the left. there. you're a natural.
+
+# When you breathe with him
+in: breathe in with me.
+out: and out. slowly.
+again: one more time.
+good: good. that was a good one.

@@ -2,6 +2,9 @@
 
 You do not need to ask, and you do not need to code.
 
+**Look at [the board](docs/IDEAS.md) first.** It has what is done, what we started and what is waiting. Open an issue "I'm on: ..." so nobody makes the same
+thing twice.
+
 **An episode:** write it at [doginals.lol/library/park](https://doginals.lol/library/park), or let your AI write it (give it `AGENTS.md`). Save it as
 `community/episodes/your-title.park`.
 **A character, place or thing:** copy `examples/postie.js` to `community/packs/`, and make it yours. **An idea:** open an issue with the five answers from

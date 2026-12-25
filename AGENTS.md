@@ -1,13 +1,19 @@
 # For AI assistants working on Doge Park
 
 Doge Park is a paper-puppet cartoon. An episode is plain text. New characters, places and things are small JavaScript packs. Somebody has asked you to
-make one of these. **Read only what the job needs:**
+make one of these.
+
+**First, always:** [docs/CONTEXT.md](docs/CONTEXT.md) is the whole story: what this is, what was decided and why, how it fits together. Then
+[docs/IDEAS.md](docs/IDEAS.md): what is done, started and waiting. If the person's idea is already there, tell them, and offer to finish that one.
+
+**Then what the job needs:**
 
 | Job | Read | Make |
 | --- | --- | --- |
-| A story, an episode | [docs/EPISODES.md](docs/EPISODES.md), [docs/STYLE.md](docs/STYLE.md), [docs/STORIES.md](docs/STORIES.md) | `community/episodes/<name>.park` |
+| A story, an episode | [docs/THE-PARK.md](docs/THE-PARK.md), [docs/EPISODES.md](docs/EPISODES.md), [docs/STYLE.md](docs/STYLE.md), [docs/STORIES.md](docs/STORIES.md), [docs/INSPIRATIONS.md](docs/INSPIRATIONS.md) | `community/episodes/<name>.park` |
 | A character, place, thing, outfit | [docs/STYLE.md](docs/STYLE.md), [docs/PACKS.md](docs/PACKS.md), [examples/postie.js](examples/postie.js) | `community/packs/<name>.js` |
-| A storyline over several episodes | the first row, and [docs/LORE.md](docs/LORE.md) | `community/storylines/<name>.md`, one short paragraph an episode |
+| Finishing something we started | [docs/SEASON.md](docs/SEASON.md), then the rows above | the same |
+| A storyline over several episodes | the first row, [docs/SEASON.md](docs/SEASON.md) and [docs/LORE.md](docs/LORE.md) | `community/storylines/<name>.md`, one short paragraph an episode |
 
 ## How to work
 

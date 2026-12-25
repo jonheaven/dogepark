@@ -33,8 +33,12 @@ node check.mjs examples/one-letter.park examples/postie.js    says what would no
 
 ## What is where
 
+- **[docs/IDEAS.md](docs/IDEAS.md)** the board: what is done, what we started and you could finish, and ideas nobody has taken
+- **[docs/CONTEXT.md](docs/CONTEXT.md)** the whole story: how it came about, every decision and why, how the parts fit
+- **[docs/THE-PARK.md](docs/THE-PARK.md)** the lore of the show: the town, what has happened so far, and what nobody has told yet
+- **[docs/INSPIRATIONS.md](docs/INSPIRATIONS.md)** what we learned from South Park, Low Budget Stories and others, and where we differ
 - **[docs/STYLE.md](docs/STYLE.md)** what keeps it one show: how it looks, who lives here, how to make somebody new
-- [docs/EPISODES.md](docs/EPISODES.md) every word a script can use · [docs/STORIES.md](docs/STORIES.md) how our stories are built · [docs/LORE.md](docs/LORE.md) doge history, with sources
+- [docs/EPISODES.md](docs/EPISODES.md) every word a script can use · [docs/STORIES.md](docs/STORIES.md) how our stories are built · [docs/SEASON.md](docs/SEASON.md) season one, scene ideas and all · [docs/LORE.md](docs/LORE.md) doge history, with sources
 - [docs/PACKS.md](docs/PACKS.md) making characters, places and things
 - `community/` what people made: `episodes/`, `packs/`, `storylines/`
 - `examples/` one of each · `show/` the engine, our packs, episodes and fill-in templates, and how lines are spoken (`voice/`)
