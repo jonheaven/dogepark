@@ -37,7 +37,7 @@ node check.mjs examples/one-letter.park examples/postie.js    says what would no
 - [docs/EPISODES.md](docs/EPISODES.md) every word a script can use · [docs/STORIES.md](docs/STORIES.md) how our stories are built · [docs/LORE.md](docs/LORE.md) doge history, with sources
 - [docs/PACKS.md](docs/PACKS.md) making characters, places and things
 - `community/` what people made: `episodes/`, `packs/`, `storylines/`
-- `examples/` one of each · `show/` the engine, our packs, episodes and fill-in templates
+- `examples/` one of each · `show/` the engine, our packs, episodes and fill-in templates, and how lines are spoken (`voice/`)
 
 Want to join in? [CONTRIBUTING.md](CONTRIBUTING.md).
 
