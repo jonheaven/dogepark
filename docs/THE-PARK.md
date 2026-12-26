@@ -7,7 +7,7 @@ Everything here is taken from the finished episodes. If a script and this page d
 
 A small town of paper around a dog park. It is always some ordinary day there, usually late, and somebody is usually looking at a phone.
 
-- **The park.** A wooden gate, a pond, and a grey stone bench that says "best seat". The bench is for Kabosu, the real doge, who has one in
+- **The park.** A wooden gate, a pond with one duck, and a grey stone bench that says "best seat". The bench is for Kabosu, the real doge, who has one in
   Japan. Nobody in the show explains it. On holidays the park is full of snow and there is a machine where you can bet on anything.
 - **Shibe St.** Coloured houses and a manhole cover with a face on it, also hers. Doge lives at number 371337, which is a Dogecoin block that old shibes remember.
 - **Doge's room.** A couch, a rug, a window. The calendar says 6 December 2013 and has never been turned. A poster of the moon says SOON.

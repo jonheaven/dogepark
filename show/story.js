@@ -100,6 +100,7 @@ export function story(text) {
     pace: (r) => { pace = num(r) || 1; }, // 1 is quick, 1.2 is normal, 1.5 is slow
     // The candle that ends everything: falls through the screen, and the desk
     crash: () => { sounds.push({ t, k: 'fx', name: 'whistle' }); t += .3; smashes.push(t); candles.push({ t, dur: .16, from: price, to: price = 3 }); t += .16; sounds.push({ t, k: 'fx', name: 'smash' }); set('shake', 2.4); set('shaken', t); t += .3; },
+    paper: (r) => { const n = { flat: 0, normal: 1, old: 2 }[r]; if (n === undefined) return trouble('paper is flat, normal or old.'); set('paper', n); }, // old is for things that happened long ago
     fade: (r, long = .5) => { set('fade', r === 'out' ? 1 : 0, long); if (r === 'out') t += long; },
     chart: (r, long = .7) => { // chart 50 starts there, chart -20 draws a candle
       if (!/^[-+]/.test(r)) { price = num(r); candles.push({ t, dur: 0, from: price, to: price, start: 1 }); return; }
@@ -143,9 +144,9 @@ export function story(text) {
   const NEEDS = /^(rides|wears|at|on|walks|runs|faces|looks|paws|holds|enters|exits|size|turns|rises|stays|scene|prop|camera|sound|music|effect|card|meme|wait|chart|candle|level|crowd|snap|title|pace|sides)$/;
   const read = (raw, i = row - 1) => {
     row = i + 1; const line = raw.replace(/(^|\s)#.*/, '').trim(); if (!line) return;
-    const said = line.match(/^(\+?)([\w/]+):\s*(.+)$/);
+    const said = line.match(/^(\+?)([\w/]+)( +thinks)?:\s*(.+)$/i); // toby thinks: only we hear this
     if (said) seen.push({ row, who: said[2].toLowerCase(), t, voice: 1, on: at(said[2].toLowerCase() + '.on'), scene: at('scene') }); // a voice from outside is fine, a page may still ask
-    if (said) return speak(said[2].toLowerCase(), said[3], said[1]);
+    if (said) return speak(said[2].toLowerCase(), said[4], said[1], said[3] ? 1 : 0);
     let long; const rest = line.replace(/\s+over\s+([\d.]+)$/, (_, n) => { long = +n; return ''; }), [first, ...words] = rest.split(/\s+/), key = first.toLowerCase();
     if (commands[key]) { if (!words.length && NEEDS.test(key)) return trouble(`${key} needs something after it.`); return commands[key](words.join(' '), long); }
     if (KIT.commands[key]) return KIT.commands[key](words, api, long);
@@ -162,8 +163,8 @@ export function story(text) {
   text.split('\n').forEach((l, i) => { rows[i] = t; try { read(l, i); } catch (e) { trouble(`could not be read: ${e.message}`); } });
 
   // A line lasts as long as its barks, and never less than it takes to read
-  function speak(who, words, over) {
-    cast.add(who);
+  function speak(who, words, over, mind = 0) {
+    cast.add(who); const first = sounds.length;
     const start = t, list = words.split(/\s+/), when = [], loud = /!/.test(words), slow = /\.\.\.$/.test(words) ? 1.35 : 1; let at_ = t + .06;
     for (const w of list) {
       when.push(at_);
@@ -173,7 +174,8 @@ export function story(text) {
       at_ += (/[.?!]$/.test(w) ? .22 : /,$/.test(w) ? .14 : .035) * pace;
     }
     const end = max(at_ + .35 + (pace - 1) * 1.4, start + (.7 + words.length * .043) * pace); // time to read it, and to see the face after
-    lines.push({ t: start, end, who, list, when, done: at_ });
+    lines.push({ t: start, end, who, list, when, done: at_, mind });
+    if (mind) for (let i = first; i < sounds.length; i++) sounds[i].mind = 1; // no mouth moves and nobody turns around
     if (!over) t = end;
   }
   // Every new scene starts empty, so it is easy to give a face to somebody who has not come in

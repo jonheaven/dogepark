@@ -143,6 +143,8 @@ wait 5
 
 - `doge: such small. wow.` They say it and the subtitle appears. `+doge: hey` does not wait for them to finish.
 - Keep lines under about 9 words. `!` is loud, `?` goes up, `...` is slow. Four of the same letter is a scream: `NOOOOOO!!`
+- `toby thinks: i should not press that.` is a thought. It hangs over his head in a cloud, his mouth stays shut and nobody else hears it. Best when it is the
+  opposite of what he says next: `toby thinks: i am broke.` then `toby: dinner is on me.` Two or three in an episode, no more. He has to be on stage.
 - `narrator: words` is never on stage. Anybody else must have come in, unless you want a voice from outside.
 - Do not write `aloud`, `use` or `image` lines. On the page the person taps "Give everybody a voice" and every line is said out loud, and packs load by themselves.
 
@@ -319,6 +321,7 @@ Settings go the same way: `prop sign says HODL`. A second one gets a number: `si
 | `meter sanity 80` | a bar in the corner |
 | `meme SO WOW at 900 300` | big words, doge style |
 | `fade out over 1` | to black, or back |
+| `paper old` | how much like cut paper it looks |
 | `title The Dip` | the name of the episode |
 | `credit no couches were harmed` | the small joke at the end |
 | `poster` | use this moment as the picture before play |
@@ -332,6 +335,8 @@ Chart: `chart 60` sets it, `chart -20` is a red candle, `chart +14` a green one 
 
 - **Music:** `theme` `gloom` `stroll` `hush` `godcandle` `party` `cozy` `tense` `sad` `hope` `night` `mars` `muzak` `carol` `silent`, `off`
 - **Sounds:** `boing` `pop` `thud` `slam` `whoosh` `coin` `rumble` `boom` `crickets` `scratch` `whimper` `sparkle` `drag` `typing` `squeak` `gulp` `gasp` `zoom` `horn` `door` `whistle` `smash` `glass` `heartbeat` `alarm` `sob` `launch` `airlock` `beep` `fryer` `error` `bell` `register` `sigh` `flush` `slot` `kaching` `buzz` `tick` `collar` `boof` `jingle` `kazoo`
+- **Long ago:** `paper old` makes everything rough, faded and folded, for something that happened years back. It stays until `paper normal`.
+  Once in an episode is enough. `paper flat` takes the paper look away.
 - **Effects:** `night` `sunset` `memory` `fight` `confetti` `rain` `snow` `poof` `flash` `speed`. `effect rain` stays until `effect rain off`. `effect poof at 800 600` and `effect fight at 800 450 over 2` happen in one spot.
 
 ## Making it good

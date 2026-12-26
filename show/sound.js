@@ -34,6 +34,7 @@ export function sing(ctx, st, t0, from = 0, until = Infinity) {
   };
   const VOWEL = { a: [740, 1250], e: [530, 1750], i: [370, 2050], y: [370, 1950], o: [500, 900], u: [370, 800] };
   const mouth = ctx.createBiquadFilter(); mouth.type = 'lowpass'; mouth.frequency.value = 3800; mouth.connect(press); // takes the edge off
+  const mind = ctx.createBiquadFilter(); mind.type = 'lowpass'; mind.frequency.value = 1500; mind.connect(press); mind.connect(echo); // what somebody thinks comes from further in
   const level = (v, to) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; };
   function talk(s, f, v, kind) {
     const c = typeof kind === 'object' ? kind : VOICES[kind] || { size: 1, tune: .18, body: .8 }, { size = 1, tune = .15, breath = 0, growl = 0, wobble = 0, rate = 6, glide = 0, body = .8 } = c, { t, beats, dur } = s, wob = (q) => Math.sin((s.t + q) * 91.7);
@@ -42,7 +43,7 @@ export function sing(ctx, st, t0, from = 0, until = Infinity) {
     const fr = []; for (let d = 0; d <= long; d += .03) fr.push([d, f * at(d)]);
     const path = (n) => { const o = [[0, vowels[0][n] * size * .8]]; beats.forEach((b, i) => { const q = vowels[i % vowels.length][n] * size; o.push([b + .05, q], [b + .1, q]); }); return o; };
     const shape = [[0, 0]]; beats.forEach((b, i) => { shape.push([b + .035, loud * (i ? .86 : 1)], [b + .1, loud * .8]); if (i < beats.length - 1) shape.push([beats[i + 1], loud * .42]); }); shape.push([long, 0]);
-    const e = env(t, shape, mouth), low = band(t, 'lowpass', .5, [[0, 420 * size]], level(body * .62, e)), one = band(t, 'bandpass', 3, path(0), level(1.5, e)), two = band(t, 'bandpass', 5, path(1), level(1.15, e));
+    const e = env(t, shape, s.mind ? mind : mouth), low = band(t, 'lowpass', .5, [[0, 420 * size]], level(body * .62, e)), one = band(t, 'bandpass', 3, path(0), level(1.5, e)), two = band(t, 'bandpass', 5, path(1), level(1.15, e));
     const o = osc(t, long, fr, c.robot ? pulse[0] : 'sawtooth', low); o.connect(one); o.connect(two);
     if (growl) osc(t, long, fr.map(([d, q]) => [d, q / 2]), 'sawtooth', band(t, 'lowpass', 1, [[0, 520 * size]], level(growl, e)));
     if (breath) noise(t, long, band(t, 'bandpass', 2, path(1), level(breath * .5, e)));
@@ -114,7 +115,7 @@ export function sing(ctx, st, t0, from = 0, until = Infinity) {
     if (s.k === 'fx') (fx[s.name] || KIT.sounds[s.name])?.(s.t, tools);
     else if (s.k === 'candle') { const n = max3(3, s.size / 4 | 0, 14); for (let i = 0; i < n; i++) { const f = 520 * 2 ** ((s.up ? i : -i) / 7); blip(s.t + s.dur * i / n, f, f, .06, .2, pulse[2]); } }
     else if (s.k === 'howl') { const [f, v] = known('cast', s.who)?.voice || [240, 1]; howl(s.t, f, v * .8, s.dur, s.oh); }
-    else if (s.k === 'word' || s.k === 'wow') { const [f, v, kind] = known('cast', s.who)?.voice || [150 + s.who.length * 37 % 170, 1]; if (s.k === 'wow') wow(s.t, f, v * (s.loud ? .9 : .7)); else { talk(s, f, v, kind); if (s.loud && s.last && !/^(calm|robot|person|moon|cat)$/.test(kind)) arf(s.t + s.dur + .03, f * 1.25, v * .45); } }
+    else if (s.k === 'word' || s.k === 'wow') { const [f, v, kind] = known('cast', s.who)?.voice || [150 + s.who.length * 37 % 170, 1]; if (s.k === 'wow') wow(s.t, f, v * (s.loud ? .9 : .7)); else { talk(s, f, v, kind); if (s.loud && s.last && !s.mind && !/^(calm|robot|person|moon|cat)$/.test(kind)) arf(s.t + s.dur + .03, f * 1.25, v * .45); } }
     });
   }
   // What a place sounds like

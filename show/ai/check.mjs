@@ -39,7 +39,7 @@ const problems = told.marks.map((m) => `line ${m.row}: ${rows[m.row - 1].trim()}
 // What the show skips without a word: a place word it does not know, a setting a thing does not have
 const MOVES = /^(at|to|on|flies|opens|closes|turns|size|gone|x|y|z)$/;
 rows.forEach((raw, i) => {
-  if (/^\s*\+?[\w/]+:/.test(raw)) return;
+  if (/^\s*\+?[\w/]+(?: +thinks)?:/i.test(raw)) return;
   const [first, name, ...rest] = raw.replace(/(^|\s)#.*/, '').trim().split(/[ ,]+/);
   if (first === 'scene' && KIT.scenes[name] && !/^(split|brain)$/.test(name)) for (const f of rest) if (!HEARD.includes(f) && !flagsOf(KIT.scenes[name]).includes(f)) look.push(`line ${i + 1}: ${name} does not know the word ${f}, so nothing changes.${KIT.effects[f] ? ` Write effect ${f} on the next line.` : ''}`);
   const thing = name?.replace(/\d+$/, '');

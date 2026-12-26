@@ -9,7 +9,7 @@ import { KIT, known, add, packs } from './kit.js';
 
 const el = document.createElement('canvas'), ctx = el.getContext('2d', { alpha: false }), D = document;
 el.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation'; D.body.style.cssText = 'margin:0;background:#14121c;overflow:hidden'; D.body.append(el);
-let st, W, H, stage, grain, sound, audio, t0 = 0, now = 0, mode = 'poster', loading = 1;
+let st, W, H, stage, view, grain, sound, audio, t0 = 0, now = 0, mode = 'poster', loading = 1;
 
 function size() {
   const d = min(devicePixelRatio || 1, 2), k = min(1, 2560 / (innerWidth * d)); W = el.width = max(2, innerWidth * d * k | 0); H = el.height = max(2, innerHeight * d * k | 0);
@@ -31,14 +31,15 @@ add({ scenes: { split: { draw: half('draw'), front: half('front'), light: half('
 
 export function draw(t) {
   const s = st.last('scene', t)?.v || { name: 'title', flags: [], t: 0 }, set = KIT.scenes[s.name], hand = Math.floor(t * 12) / 12;
-  use(ctx, 1); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#14121c'; ctx.fillRect(0, 0, W, H);
+  const sheet = st.at('paper', t, 1); paper.stock(sheet); use(ctx, 1); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#14121c'; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.beginPath(); ctx.rect(stage.x, stage.y, stage.w, stage.h); ctx.clip();
   let x = st.at('cam.x', t, 800), y = st.at('cam.y', t, 450), w = st.at('cam.w', t, 1600); const led = st.at('follow', t, ''), far = led && st.where(led, t);
   if (led) { x = far.x; if (far.y) y = 450 + far.y; }
   if (led || w < 1600) { const half = w / 2; x = clamp(x, half + (set?.left ?? -60), (set?.right ?? 1660) - half); y = clamp(y, w * .28 + (set?.top ?? -40), 900 - w * .28); }
   const age = t - st.at('shaken', t, -9), amp = st.at('shake', t, 0) * 15 * max(0, 1 - age / 1.5); x += sin(hand * 71) * amp; y += sin(hand * 93 + 2) * amp;
+  if (sheet > 1) { const q = Math.floor(t * 8); x += (hash(q) - .5) * 5; y += (hash(q + 7) - .5) * 5; } // old pictures never stand quite still
   const S = min(stage.w / w, stage.h / (w * .5625)); use(ctx, S);
-  ctx.translate(stage.x + stage.w / 2, stage.y + stage.h / 2); ctx.scale(S, S); ctx.translate(-x, -y);
+  view = { x, y, S }; ctx.translate(stage.x + stage.w / 2, stage.y + stage.h / 2); ctx.scale(S, S); ctx.translate(-x, -y);
   const v = { t, hand, s, st, flags: s.flags, has: (f) => s.flags.includes(f), age: t - s.t, view: { x, y, w }, prop: (n, k) => st.at('#' + n + (k ? '.' + k : ''), t) };
   if (set) attempt(s.name, () => set.draw(v)); else sets.flat('#ffcf5c', -600, 2100);
   // Everything on stage, back to front. A rider goes just behind what it rides, or shows through its window.
@@ -63,10 +64,41 @@ export function draw(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const card = st.cards.find((c) => c.t <= t && t < c.end);
   if (card) { const k = stage.w / 1600; use(ctx, k); ctx.translate(stage.x, stage.y); ctx.scale(k, k); const mid = stage.h / k / 2; ctx.fillStyle = '#3b7fb8'; ctx.fillRect(0, 0, 1600, 1600); for (let i = 0; i < 9; i++) at(120 + i * 170, mid + (i % 2 ? 260 : -250), () => cut(paper.blob([[-70, 0], [-30, -60], [40, -50], [80, 10], [30, 60], [-50, 50]]), ['#5a9fd4', '#ffd23f', '#ff8ad4'][i % 3], 1), i); words(card.text, 800, mid, 128, '#fffbe8', { edge: 18, high: 3, turn: -.04 }); ctx.setTransform(1, 0, 0, 1, 0, 0); }
-  ctx.fillStyle = grain; ctx.fillRect(stage.x, stage.y, stage.w, stage.h);
+  if (sheet) { ctx.fillStyle = grain; ctx.fillRect(stage.x, stage.y, stage.w, stage.h); }
+  if (sheet > 1) aged(t);
   const f = st.at('fade', t); if (f > 0) { ctx.fillStyle = `rgba(10,8,16,${f})`; ctx.fillRect(stage.x, stage.y, stage.w, stage.h); }
   ctx.restore();
-  const line = st.lines.findLast((l) => l.t <= t && t < l.end); if (line) subtitle(line, t);
+  const line = st.lines.findLast((l) => l.t <= t && t < l.end); if (line) (line.mind && st.at(line.who + '.on', t) ? thought : subtitle)(line, t);
+}
+
+// What somebody thinks hangs over their head in a cloud, and the world goes a little quiet
+const clouds = {}, puffs = (a, b, r) => clouds[[a, b]] ??= (() => { const p = new Path2D(paper.box(-a, -b, a * 2, b * 2)), n = Math.round((a + b) / 24) + 4; for (let i = 0; i < n; i++) { const q = (i + .5) / n * TAU, c = Math.cos(q), d = sin(q), z = r * (.86 + hash(i * 3 + a) * .34); p.addPath(paper.oval(Math.sign(c) * Math.abs(c) ** .55 * a | 0, Math.sign(d) * Math.abs(d) ** .55 * (b - r * .3) | 0, z | 0)); } return p; })();
+function thought(l, t) {
+  const px = max(stage.w * .036, min(W, H) * .034), k = px / 58, born = ease((t - l.t) / .22), gone = clamp((l.end - t) / .15), rows = [[]], gap = px * .28, wide = min(stage.w * .5, px * 11); let long = 0, w = 0;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .2 * min(born, gone); ctx.fillStyle = '#1a1838'; ctx.fillRect(stage.x, stage.y, stage.w, stage.h); ctx.globalAlpha = 1;
+  ctx.font = `700 ${px}px ${FONT}`; l.list.forEach((q, i) => { const n = ctx.measureText(q).width; if (long && long + n > wide) { rows.push([]); long = 0; } rows.at(-1).push([q, i, long, n]); w = max(w, long + n); long += n + gap; });
+  const p = st.where(l.who, t), X0 = stage.x + stage.w / 2, Y0 = stage.y + stage.h / 2, hx = X0 + (p.x - view.x) * view.S, r = p.size * view.S, hy = Y0 + (720 + p.y - (st.at(l.who + '.body', t) === 2 ? 60 : 175) * p.size - view.y) * view.S;
+  const wide0 = Math.round(w / 2 / k) + 14, high0 = rows.length * 36, puff = 50, a = (wide0 + puff * 1.12) * k, b = (high0 + puff * .82) * k, m = px * .35, fit = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : clamp(v, lo, hi)), up = hy - 105 * r - b * 2 > stage.y + m, side = hx > X0 ? -1 : 1; // over the head, or next to it when there is no room
+  const cx = fit(hx + side * (up ? a * .55 : 105 * r + a), stage.x + a + m, stage.x + stage.w - a - m), cy = fit(up ? hy - 118 * r - b : hy - 150 * r, stage.y + b + m, stage.y + stage.h - b - m);
+  use(ctx, k); const cloud = puffs(wide0, high0, puff);
+  const tx = hx - Math.sign(hx - cx || 1) * 20 * r, ty = up ? hy - 88 * r : hy - 40 * r, ex = up ? fit(tx, cx - a * .7, cx + a * .7) : cx + Math.sign(hx - cx) * a, ey = up ? cy + b * 1.1 : cy;
+  ctx.globalAlpha = gone; for (const [f, s] of [[.72, .2], [.32, .34]]) at(ex + (tx - ex) * f, ey + (ty - ey) * f, () => cut(paper.oval(0, 0, 40), '#fffaf0', 1.4), 0, k * s * 1.7 * born);
+  at(cx, cy + sin(t * 1.7) * px * .05, () => { cut(cloud, '#fffaf0', 2.2); }, 0, k * (.6 + .4 * born)); ctx.font = `700 ${px}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#3a2c44';
+  rows.forEach((row, q) => { const all = row.at(-1)[2] + row.at(-1)[3]; for (const [word, i, x, n] of row) { ctx.globalAlpha = gone * born * clamp((t - l.when[i] + .03) / .12); ctx.fillText(word, cx - all / 2 + x + n / 2, cy + (q - (rows.length - 1) / 2) * px * 1.22 + sin(t * 1.7) * px * .05); } }); ctx.globalAlpha = 1;
+}
+
+// Long ago: the colours have gone, the sheet is rough, somebody folded it once, and the corners are dark
+let worn = {}; // the grain, the folds and the corners are always the same, so they are drawn once
+function wear() {
+  const w = Math.ceil(stage.w), h = Math.ceil(stage.h), id = w + 'x' + h; if (worn.id === id) return worn.c; const c = D.createElement('canvas'), q = c.getContext('2d'), k = w / 1600; c.width = w; c.height = h; worn = { id, c };
+  const all = (z) => { q.save(); q.scale(z, z); q.fillStyle = grain; q.fillRect(0, 0, w / z, h / z); q.restore(); }; all(2.6 * k); all(1.2 * k); all(2.1 * k);
+  const crease = (...p) => { for (const [d, ink] of [[0, '#fff3d8'], [3 * k, '#3a2010']]) { q.strokeStyle = ink; q.beginPath(); p.forEach(([a, b], i) => q[i ? 'lineTo' : 'moveTo'](a * w + d, b * h + d)); q.stroke(); } };
+  q.lineWidth = 2.4 * k; q.globalAlpha = .34; crease([.335, 0], [.33, .4], [.338, 1]); crease([.668, 0], [.672, .55], [.666, 1]); crease([0, .505], [.33, .5], [.67, .507], [1, .5]); q.globalAlpha = 1;
+  const g = q.createRadialGradient(w / 2, h / 2, h * .42, w / 2, h / 2, w * .66); g.addColorStop(0, '#2a140600'); g.addColorStop(1, '#2a1406b8'); q.fillStyle = g; q.fillRect(0, 0, w, h); return c;
+}
+function aged(t) {
+  const all = (how, a, c) => { ctx.globalCompositeOperation = how; ctx.globalAlpha = a; ctx.fillStyle = c; ctx.fillRect(stage.x, stage.y, stage.w, stage.h); };
+  all('color', .5, '#a8743c'); all('multiply', .5 + hash(Math.floor(t * 8)) * .06, '#f3d9a6'); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(wear(), stage.x, stage.y, stage.w, stage.h);
 }
 
 // Subtitles arrive with the barks, in the colour of whoever is barking

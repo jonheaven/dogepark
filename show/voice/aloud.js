@@ -35,7 +35,7 @@ function settle(l) {
   if (parts.length === line.when.length) { line.when = parts.map((p) => { if (!left && stops[b]) { rest += stops[b].gap; left = stops[b++].count; } const t = l.t + .06 + rest + (all - .1 - still) * n / sum; n += size(p); left = Math.max(0, left - 1); return t; }); line.done = l.t + all; }
   if (l.lips) return; l.lips = 1; const st = l.st, step = RATE / 100 | 0, loud = []; for (let i = 0; i < pcm.length; i += step) { let e = 0; for (let q = i; q < i + step && q < pcm.length; q++) e += pcm[q] ** 2; loud.push(Math.sqrt(e / step)); }
   const top = Math.max(...loud); for (const s of l.mouth) s.k = 'shut';
-  for (let i = 0; i < loud.length;) { if (loud[i] < top * .2) { i++; continue; } st.sounds.push({ t: l.t + .04 + i / 100 / l.pitch, k: 'bark', who: line.who, loud: l.loud && loud[i] > top * .4, soft: loud[i] < top * .4 }); i += Math.max(8, 12 * l.pitch | 0); }
+  for (let i = line.mind ? loud.length : 0; i < loud.length;) { if (loud[i] < top * .2) { i++; continue; } st.sounds.push({ t: l.t + .04 + i / 100 / l.pitch, k: 'bark', who: line.who, loud: l.loud && loud[i] > top * .4, soft: loud[i] < top * .4 }); i += Math.max(8, 12 * l.pitch | 0); }
 }
 // The show has read the whole script: find the line that follows each `aloud`
 function meet() {
@@ -53,8 +53,10 @@ function sayIt(id) { return (t, tools) => {
   ctx.createGain = () => ({ gain: { setValueAtTime: (_, w) => { when = w; } }, connect() {} }); try { tools.env(t, [[0, 0]]); } finally { delete ctx.createGain; }
   const start = () => {
     const pcm = clips[id], b = ctx.createBuffer(1, pcm.length, RATE), s = ctx.createBufferSource(), at = when + .04, missed = Math.max(0, ctx.currentTime - at); b.getChannelData(0).set(pcm); s.buffer = b; s.playbackRate.value = l.pitch;
-    if (l.robot) { const ring = ctx.createGain(), o = ctx.createOscillator(), deep = ctx.createGain(), tin = ctx.createDelay(.05), more = ctx.createGain(); ring.gain.value = .35; deep.gain.value = .65; o.type = 'square'; o.frequency.value = 52; o.connect(deep).connect(ring.gain); o.start(at); o.stop(at + long(l) + .1); tin.delayTime.value = .009; more.gain.value = .6; s.connect(ring).connect(out); s.connect(tin).connect(more).connect(out); } else s.connect(out);
-    if (tools.tunes) { tools.tunes.gain.setTargetAtTime(.3, Math.max(at, ctx.currentTime), .08); tools.tunes.gain.setTargetAtTime(.5, at + long(l) + .1, .3); } // the music makes room
+    if (l.robot) { const ring = ctx.createGain(), o = ctx.createOscillator(), deep = ctx.createGain(), tin = ctx.createDelay(.05), more = ctx.createGain(); ring.gain.value = .35; deep.gain.value = .65; o.type = 'square'; o.frequency.value = 52; o.connect(deep).connect(ring.gain); o.start(at); o.stop(at + long(l) + .1); tin.delayTime.value = .009; more.gain.value = .6; s.connect(ring).connect(out); s.connect(tin).connect(more).connect(out); }
+    else if (l.line?.mind) { const near = ctx.createBiquadFilter(), low = ctx.createGain(); near.type = 'lowpass'; near.frequency.value = 2400; low.gain.value = .3; s.connect(near).connect(out); if (tools.echo) near.connect(low).connect(tools.echo); } // a thought: closer, softer, with a small room around it
+    else s.connect(out);
+    if (tools.tunes) { tools.tunes.gain.setTargetAtTime(l.line?.mind ? .16 : .3, Math.max(at, ctx.currentTime), .08); tools.tunes.gain.setTargetAtTime(.5, at + long(l) + .1, .3); } // the music makes room
     if (missed < 1) s.start(Math.max(at, ctx.currentTime), missed * l.pitch);
   };
   if (clips[id]) start(); else l.late = start;

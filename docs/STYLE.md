@@ -32,6 +32,12 @@ wall that nobody mentions (SOON, VERY WAIT, "best seat"). `night` is a word most
 
 **Things** do one job in the story. If nobody touches it, looks at it or falls over it, leave it out.
 
+**Three kinds of paper.** Normal is the show. `paper old` is rough, faded and folded, and means one thing only: this happened long ago. `paper flat` is for somebody's phone, a
+bad advert, or a dream that is too clean. If every scene is special, none is.
+
+**Thoughts.** `toby thinks: say yes. just say yes.` We hear it, nobody else does. Use it when what he thinks and what he says do not match, that gap is the joke. Keep it under eight words, never
+use it to explain the story, and leave Doge alone: nobody knows what he thinks.
+
 ## Making a new character
 
 Answer these before any code. If you cannot, it is not a character yet, it is a costume.

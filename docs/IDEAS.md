@@ -88,7 +88,8 @@ An episode in one of these needs no code at all.
 | What | How far |
 | --- | --- |
 | **Good Boy.** One doge on a page who wakes when you pet him and says something kind | Works. Source in `show/goodboy/`. Wanted: more kind lines for `biscuit.txt`, written by people. Never about price, no advice about health |
-| **Save a clip for X,** fifteen seconds around one line, tall and wide, with the words in the picture | Not started, and **the most useful thing on this list.** Short clips with one good line keep a show alive between episodes |
+| **Save a clip for X,** a few seconds around one line, tall or wide | **Works:** `node clip.mjs my-page.html "a line"`. Wanted: the same as a button on the website, so nobody needs a command |
+| **More with flashbacks and thoughts** | New: `paper old` and `toby thinks: ...`. No finished episode uses them yet. Be the first |
 | **Which shibe are you?** Six questions, one honest answer, a picture to share | Idea. Never a wallet, never a prize |
 | **Subtitles in more languages** beside the English voices | Idea. A script is 5 KB, so a translation is an evening |
 | **A story that stops and asks you** what happens next | Idea |

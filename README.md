@@ -35,6 +35,7 @@ node check.mjs examples/one-letter.park examples/postie.js    says what would no
 
 - **[docs/IDEAS.md](docs/IDEAS.md)** the board: what is done, what we started and you could finish, and ideas nobody has taken
 - **[docs/CONTEXT.md](docs/CONTEXT.md)** the whole story: how it came about, every decision and why, how the parts fit
+- **clip.mjs** cuts a short video for X out of an episode: `node clip.mjs my-page.html "a line somebody says"`. Needs ffmpeg and `npm install --no-save playwright-core`
 - **[docs/THE-PARK.md](docs/THE-PARK.md)** the lore of the show: the town, what has happened so far, and what nobody has told yet
 - **[docs/INSPIRATIONS.md](docs/INSPIRATIONS.md)** what we learned from South Park, Low Budget Stories and others, and where we differ
 - **[docs/STYLE.md](docs/STYLE.md)** what keeps it one show: how it looks, who lives here, how to make somebody new
