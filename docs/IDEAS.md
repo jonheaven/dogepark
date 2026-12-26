@@ -26,7 +26,7 @@ Planned, not written. The notes on each, with what to keep and what to leave out
 
 | Episode | In one line | What it needs |
 | --- | --- | --- |
-| **Left or Right** | The park bets on which way Doge will turn. Doge takes a nap | Script. Pack: a pepper mill, a vent, a hole in the ceiling, a fountain |
+| **Left or Right** | The park bets on which way Doge will turn. Doge takes a nap | *Taken: the script is being written here.* The drawings come after that |
 | **The Bagholder** | Dave has waited in a tent since 2021 | Script. Pack: Dave, a tent, a shop. Handle with care |
 | **The Lost Doge** | A heist at the dump for an old drive. The finale | Script. Pack: the dump, a velvet rope, the drive |
 
