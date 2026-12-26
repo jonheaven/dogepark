@@ -78,3 +78,5 @@ A pack can use everything a script can: a prop with `seat` can be ridden (`ride 
 and `bits` add paper particles that `emit` throws (`park.add({ bits: { snow: { z: .9, rate: 30, life: 1.2, vy: 60, spread: 200, draw: (k, i) => ... } } })`: `k` is how far through its
 life a bit is, `i` which bit; drawn with the same paper helpers, the same at every frame for the same time). `effects` lay a world over any scene. Our `beyond` pack is a small example of all of it. Everything stays deterministic: the same
 script at the same second always looks the same, so the checker and the preview agree.
+The `casino` pack (26 December 2026) adds a ridden car: `lambo` has a `seat` low behind its door, so the rider shows from the waist up and the car is drawn over him. It points left;
+`prop lambo right 1` turns it round. Its `bits` add `emit chips`, and its scenes hide small jokes (and one Zorb each) for the people who pause.

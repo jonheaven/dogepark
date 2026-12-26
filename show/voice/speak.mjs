@@ -55,7 +55,9 @@ var OURS = {
   ugh: "ˈʌɡ",
   aww: "ˈɔ",
   woof: "wˈʊf",
-  arf: "ˈɑɹf"
+  arf: "ˈɑɹf",
+  lambo: "lˈæmbO",
+  lambos: "lˈæmbOz"
 };
 var VOWELS = "AIOQWYaiuæɑɒɔəɛɜɪʊʌᵻᵊ";
 var isVowel = (c) => !!c && VOWELS.includes(c);
@@ -534,7 +536,12 @@ var CAST = {
   influencer: { voice: "nicole", pitch: 1.25 },
   teacher: { voice: "lewis", pitch: 0.98 },
   devil: { voice: "adam", pitch: 0.78 },
-  angel: { voice: "heart+bella", pitch: 1.1 }
+  angel: { voice: "heart+bella", pitch: 1.1 },
+  // The casino pack
+  dealer: { voice: "lewis", pitch: 1.04 },
+  bookie: { voice: "fenrir", pitch: 0.82 },
+  parlay: { voice: "michael+fenrir", pitch: 1.16 },
+  vip: { voice: "adam+lewis", pitch: 0.84 }
 };
 var EXTRAS = [{ voice: "heart", pitch: 1.08 }, { voice: "fenrir", pitch: 1 }, { voice: "nicole", pitch: 1.1 }, { voice: "lewis", pitch: 0.92 }, { voice: "bella", pitch: 1.05 }, { voice: "michael", pitch: 1.02 }, { voice: "heart+bella", pitch: 1.2 }, { voice: "adam+lewis", pitch: 1.12 }];
 var CAST_ES = {

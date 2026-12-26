@@ -201,6 +201,10 @@ doge: la luna ya subió.
 - `teacher`: the teacher. Glasses, vest, `holds pointer`
 - `devil`: runs Hell like a small business. Horns and cape
 - `angel`: upstairs management. Halo and wings, kind and tired
+- `dealer`: the casino dealer: green visor, bow tie. Has seen everything twice
+- `bookie`: takes the bets: headset, pencil behind the ear, never smiles
+- `parlay`: the parlay guy: jersey 17, cap backwards, always one leg away. Give him `holds ticket`
+- `vip`: the high roller: fur coat, gold shades, a gold Đ. Would bet a house
 
 Any new name becomes a new shibe with its own colours: `barry at 700`. A number makes a twin: `doge2 at 1200`.
 
@@ -247,7 +251,7 @@ side look, `doge screams` a scream with the face.
 | `doge rises 200 over 1` | off the ground |
 | `doge stays behind` | behind or in front of things |
 
-Paws: `down` `up` `wave` `type` `pat` `shrug` `hold`. Can hold: `phone` `coin` `fries` `burger` `coffee` `broom` `eggnog` `potatoes` `ketchup` `leash` `ball` `treat` `flower` `peppermill` `spoon` `receiver` `dustpan` `fish` `mic` `zap` `coffees` `gavel` `document` `cash` `magnifier` `selfie` `groceries` `pointer` `beans` `pitchfork` `harp` `shovel`. Can wear: `tie` `tag` `shades` `cap` `beanie` `helmet` `antennae` `apron` `uniform` `visor` `headset` `tophat` `hoodie` `tired` `hoodies` `blazer` `argyle` `glasses` `shawl` `bun` `scarf` `santa` `firstday` `bow` `dress` `cone` `rounds` `itch` `ventcollar` `drumstick` `dusty` `bighair` `widetie` `swoop` `suit` `hype` `chain` `neonshades` `podset` `zip` `lanyard` `pinstripe` `flagpin` `silver` `robe` `specs` `turtleneck` `topper` `monocle` `medals` `beret` `trench` `fedora` `foilhat` `vest` `sweater` `crop` `bigshades` `halfmoons` `bald` `horns` `halo` `wings` `crown` `cape` (or `nothing`). `looks` takes a name, or left, right, up, down, away, us.
+Paws: `down` `up` `wave` `type` `pat` `shrug` `hold`. Can hold: `phone` `coin` `fries` `burger` `coffee` `broom` `eggnog` `potatoes` `ketchup` `leash` `ball` `treat` `flower` `peppermill` `spoon` `receiver` `dustpan` `fish` `mic` `zap` `coffees` `gavel` `document` `cash` `magnifier` `selfie` `groceries` `pointer` `beans` `pitchfork` `harp` `shovel` `ticket` `chips` `keys` `cards` `wad`. Can wear: `tie` `tag` `shades` `cap` `beanie` `helmet` `antennae` `apron` `uniform` `visor` `headset` `tophat` `hoodie` `tired` `hoodies` `blazer` `argyle` `glasses` `shawl` `bun` `scarf` `santa` `firstday` `bow` `dress` `cone` `rounds` `itch` `ventcollar` `drumstick` `dusty` `bighair` `widetie` `swoop` `suit` `hype` `chain` `neonshades` `podset` `zip` `lanyard` `pinstripe` `flagpin` `silver` `robe` `specs` `turtleneck` `topper` `monocle` `medals` `beret` `trench` `fedora` `foilhat` `vest` `sweater` `crop` `bigshades` `halfmoons` `bald` `horns` `halo` `wings` `crown` `cape` `bowtie` `waistcoat` `pencil` `polo` `jersey` `backcap` `furcoat` `bling` `goldshades` (or `nothing`). `looks` takes a name, or left, right, up, down, away, us.
 `plants flag` puts a flag down. Doors: only rocket and base.
 
 ## Places: `scene room night`
@@ -308,6 +312,9 @@ Only the words listed behind a place work there. Anywhere else, use an effect on
 - `heaven`: upstairs: clouds, a golden gate, DIAMOND PAWS ONLY, a queue number nobody will reach
 - `lunar`: the Moon: craters, the Earth far away, the Ð flag. Low gravity. Somebody is already in a crater
 - `tunnels`: tunnels under the park: wooden beams, lanterns, a golden bone, a mining rig, a hatch
+- `sportsbook`: the sportsbook: a wall of game TVs, the odds board (17-LEG PARLAY, 1 Đ = 1 Đ, L1 AUCTION: LIVE), red booths at the left and the betting counter at the right. `bookie at desk`
+- `casino`: the casino floor: HOUSE ALWAYS WINS (EXCEPT 1 Đ = 1 Đ) in neon, slot machines, the big wheel, a velvet rope and the green felt table in front. `dealer at desk` stands behind it; put the bet on the felt with `prop deed at 680` and `prop deed size .62`
+- `valet`: out front at night: the marquee of THE GOLDEN BONE, a red carpet, palm trees and the valet stand (PARKING: 40 Đ). Good for a car that pulls up
 
 ## Things: `prop NAME at X`
 
@@ -394,6 +401,14 @@ Settings go the same way: `prop sign says HODL`. A second one gets a number: `si
 - `rocketship`: a small rocket you ride on top of: `ride doge rocketship`, then `prop rocketship fire 1` and `glide rocketship 1100 -900 over 2`. Settings: `fire 1`
 - `throne`: a throne. `devil on throne`. Settings: `gold 1` (for Heaven)
 - `button`: a big red DO NOT PRESS button. Settings: `pressed 1`
+- `lambo`: the yellow car, plate MUCH LAMBO. `ride doge lambo`, then `glide lambo 1100 over 2`. It points left; `prop lambo right 1` turns it round. Settings: `right 1` (points right) · `doors 1` (up)
+- `slots`: a slot machine on its own. Settings: `spin 1` · `jackpot 1`
+- `deed`: the deed to a house, half signed: a PSDT. Settings: `says WHAT` · `owner NAME` · `signed 1` (the second paw)
+- `bigcoin`: a very large coin for one big flip. Look at the other side. Settings: `flip 1` (turns over and over: add arc and spin)
+- `odds`: a board of odds on legs. Settings: `says NAME +100|NAME -200` (up to six)
+- `auction`: an auction screen that lives on chain. Settings: `says LOT` · `bid 1` (in doge) · `bids 3`
+- `parlayslip`: a seventeen-leg parlay ticket, one leg to go. Settings: `lost 1` (the last leg)
+- `chipstack`: stacks of casino chips. Settings: `much 0-1`
 
 ## Big moments: riding, flying, fire and other worlds
 
@@ -416,6 +431,9 @@ They do not take time by themselves (add `wait`), and `over 2` makes the moving 
   People: `senator`, `judge`, `banker`, `ceo`, `whale`, `general`.
 - Town: `classroom` (`prop chalkboard says WHAT IS A BLOCK|A BOX OF RECEIPTS` writes the lesson), `bodega`, `protest`, `bunker`, with `placard` and `receipt`.
   People: `teacher` (hold a `pointer`), `detective`, `tinfoil`, `normie`, `influencer`.
+- Casino: `sportsbook` (`bookie at desk`, a wall of games and the odds board), `casino` (`dealer at desk` behind the felt; `prop deed at 610`, `prop deed size .55`), `valet` (out front at night).
+  Ride the yellow car: `ride doge lambo`, `glide lambo 1100 over 2`, `emit bills at lambo 0 -120`. Also `slots`, `bigcoin` (`prop bigcoin flip 1` with `arc` and `spin`), `deed`, `odds`, `auction`, `parlayslip`, `chipstack`.
+  People: `dealer`, `bookie`, `parlay` (hold a `ticket`), `vip`. Hold `keys`, `chips`, `cards` or a `wad`; `emit chips` throws casino chips.
 - Every place hides small jokes on its walls. Put your own in the lines people pause for: a sign, a ticker, a chyron.
 
 ## The rest
@@ -462,8 +480,8 @@ They do not take time by themselves (add `wait`), and `over 2` makes the moving 
 Camera: `camera wide`, `camera close doge`, `camera medium doge`, `camera two doge rug`, `camera follow doge 900`.
 Chart: `chart 60` sets it, `chart -20` is a red candle, `chart +14` a green one (write the plus). For scenes monitor, screen and marsbase. `crash` only in monitor or screen.
 
-- **Music:** `theme` `gloom` `stroll` `hush` `godcandle` `party` `cozy` `tense` `sad` `hope` `night` `mars` `muzak` `carol` `silent` `newsdesk` `anthem` `inferno`, `off`
-- **Sounds:** `boing` `pop` `thud` `slam` `whoosh` `coin` `rumble` `boom` `crickets` `scratch` `whimper` `sparkle` `drag` `typing` `squeak` `gulp` `gasp` `zoom` `horn` `door` `whistle` `smash` `glass` `heartbeat` `alarm` `sob` `choir` `thunder` `launch` `airlock` `beep` `fryer` `error` `bell` `register` `sigh` `flush` `slot` `kaching` `buzz` `tick` `collar` `boof` `jingle` `kazoo` `achoo` `thou` `sniff` `quack` `ding` `grind` `breaking` `airhorn` `gavel` `brrr` `chant` `schoolbell` `dig`
+- **Music:** `theme` `gloom` `stroll` `hush` `godcandle` `party` `cozy` `tense` `sad` `hope` `night` `mars` `muzak` `carol` `silent` `newsdesk` `anthem` `inferno` `vegas`, `off`
+- **Sounds:** `boing` `pop` `thud` `slam` `whoosh` `coin` `rumble` `boom` `crickets` `scratch` `whimper` `sparkle` `drag` `typing` `squeak` `gulp` `gasp` `zoom` `horn` `door` `whistle` `smash` `glass` `heartbeat` `alarm` `sob` `choir` `thunder` `launch` `airlock` `beep` `fryer` `error` `bell` `register` `sigh` `flush` `slot` `kaching` `buzz` `tick` `collar` `boof` `jingle` `kazoo` `achoo` `thou` `sniff` `quack` `ding` `grind` `breaking` `airhorn` `gavel` `brrr` `chant` `schoolbell` `dig` `vroom` `jackpot` `chips` `flip`
 - **Long ago:** `paper old` makes everything rough, faded and folded, for something that happened years back. It stays until `paper normal`.
   Once in an episode is enough. `paper flat` takes the paper look away.
 - **Effects:** `night` `sunset` `memory` `fight` `confetti` `rain` `snow` `poof` `flash` `hell` `heaven` `space` `earthquake` `glitch` `dream` `redflash` `freeze` `speed` `achoo`. `effect rain` stays until `effect rain off`. `effect poof at 800 600` and `effect fight at 800 450 over 2` happen in one spot.

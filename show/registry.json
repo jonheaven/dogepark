@@ -77,6 +77,20 @@
       "dubs": []
     },
     {
+      "key": "yellow-car",
+      "name": "The Yellow Car",
+      "what": "Doge rolls into town in a yellow car and gives everything away. The sportsbook, the crypto channel and a man in a fur coat all want to know how he got rich, and it ends with a whole house on one coin flip.",
+      "line": "Doge has a yellow car. Nobody knows how. He is giving it all away.",
+      "length": "3:36",
+      "made": 9,
+      "packs": [
+        "casino",
+        "town",
+        "news"
+      ],
+      "dubs": []
+    },
+    {
       "key": "long-term-investor",
       "name": "Long-Term Investor",
       "what": "The quiet life of a day trader who started at noon.",
@@ -186,6 +200,12 @@
       "title": "Beyond",
       "what": "Hell, Heaven, the Moon and the tunnels under the park. A rocket you ride, a throne, a devil, an angel, halos, horns, wings and crowns.",
       "seenIn": "to-the-moon"
+    },
+    {
+      "name": "casino",
+      "title": "Casino",
+      "what": "A sportsbook with a wall of games, a casino floor, the valet out front and a yellow car you ride. Dealer, bookie, parlay guy and a high roller. A deed you half sign, a slot machine and a very large coin.",
+      "seenIn": "high-roller"
     }
   ],
   "onchain": {

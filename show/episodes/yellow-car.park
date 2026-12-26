@@ -1,0 +1,336 @@
+title The Yellow Car
+credit no houses were lost. one was given away.
+pace 1.2
+
+# Cold open. The casino, tonight. One coin, one house, one very calm dog
+scene casino
+music hush
+dealer at desk
+dealer deadpan
+vip at 1300 left
+vip smug
+doge at 330 right
+doge holds keys
+doge calm
+prop deed at 610
+prop deed size .55
+prop deed says ONE BIG HOUSE
+prop bigcoin at 960
+prop bigcoin size .7
+camera wide
+sound chips
+dealer: one house. one flip.
+vip: my house. against your yellow car.
+doge: ok.
+dealer: call it.
+doge: doge.
+vip confused
+prop bigcoin flip 1
+sound flip
+glide bigcoin 960 -330 over .7
+wait .6
+sting scratch
++narrator: twelve hours earlier.
+card twelve hours earlier
+
+scene title
+music theme
+wait 4.2
+sound coin
+wait .4
+
+# Act 1. The park, a normal morning. Then it is yellow
+scene park
+music stroll
+bork at 560 right
+bork wears cap
+bork holds phone
+bork deadpan
+floof at 300 right
+floof calm
+camera wide
+bork: floof. nothing ever happens in this park.
+sound vroom
+prop lambo at 2000
+ride doge lambo
+doge faces left
+doge calm
+glide lambo 1120 over 1.8
+wait 1.9
+floof starry
+floof: bork. a yellow car.
+bork takes
+bork: that's not a car. that's a lambo.
+doge happy
+doge: wow. hello friends.
+bork shock
+bork: doge?! where did you get that?!
+emit bills at lambo 0 -120
+sound coin
+floof hype
+floof: it's raining money!
+doge: for ice cream.
+floof love
+emit off
+bork suspicious
+bork: what coin did you buy?
+doge calm
+doge: no coin.
+bork: then HOW?!
+doge: much patience.
+sound vroom
+glide lambo -600 over 1.6
+wait 1.4
+bork looks floof
+bork: he hit it big. and i'm going to find out how.
+poster
+wait .5
+
+# Act 2. The corner shop. Eggs cost what they cost, until today
+scene bodega day
+music cozy
+normie at 760 right
+normie holds groceries
+normie blank
+influencer at 1240 left
+influencer holds selfie
+prop receipt at 250
+prop receipt says $9.00
+camera wide
+normie: nine dollars. for eggs.
+doge at 1800 left
+doge walks 1010
+wait doge
+doge: eggs for everybody.
+emit coins at doge 0 -180
+sound chips
+normie shock
+normie: who ARE you?
+doge happy
+doge: doge.
+emit off
+influencer starry
+influencer: a dog in a yellow car just paid for my eggs.
+sound pop
+wait .4
+
+# Act 3. The channel that is always BREAKING finally has a reason
+scene cryptotv
+music godcandle
+shill at desk
+shill hype
+intern at 1380 left
+intern holds coffees
+intern worried
+prop chyron at 800
+prop chyron says BREAKING|DOG IN YELLOW CAR BLESSES TOWN
+prop chyron ticker SOURCE: AN EGG  ///  THEORIES: 400  ///  FACTS: 0  ///  THE DOG SAYS WOW  ///
+pip bodega LIVE: THE CORNER SHOP
+camera wide
+sound airhorn
+shill: BREAKING!! A DOG IS GIVING AWAY DOGE!!
+intern: maybe he's just nice, sir.
+shill blank
+wait .5
+shill: nobody is just nice.
+pip off
+snap shill
+shill hype
+shill: it was a parlay! a SEVENTEEN leg parlay!!
+shill: go to the sportsbook! BET LIKE THE DOG!!
+emit confetti at shill 0 -260
+sound airhorn
+emit off
+wait .4
+sting white
+
+# Act 4. The sportsbook. Sixteen legs down, one to go
+scene sportsbook
+music tense
+bookie at desk
+bookie deadpan
+parlay at 640 right
+parlay holds ticket
+parlay hopeful
+prop parlayslip at 200
+prop parlayslip size .8
+camera wide
+parlay: sixteen legs hit. ONE more.
+bookie: the last leg is a dog catching a frisbee.
+parlay: he always catches it.
+bork at -100 right
+bork wears cap
+bork runs 900
+wait bork
+bork: did a dog in a yellow car bet here?
+bookie: he tipped everybody. then he left.
+bookie: he didn't bet.
+parlay confused
+parlay: then how is he rich?
+narrator: on the big screen, the frisbee was in the air.
+sound whistle
+wait .6
+prop parlayslip lost 1
+music off
+sound crickets
+parlay hollow
+wait .8
+parlay: he dropped it.
+bookie: sixteen out of seventeen is zero.
+parlay sobbing
+parlay: that was my rent.
+sound sob
+wait .4
+music tense
+vip at 1900 left
+vip walks 1520
+wait vip
+vip angry
+vip: where is the dog with MY car?
+bork looks vip
+bork: YOUR car?
+prop parlayslip gone
+prop auction at 260
+prop auction size .8
+vip: i put it up for auction. on chain. as a joke.
+vip: starting bid: one doge.
+vip seething
+vip: somebody bid.
+bork: ...one doge?
+vip rage
+vip: ONE DOGE. and the trunk was full of my lucky coins.
+bork takes
+wait .4
+vip smug
+vip: tonight i win it back. one flip.
+sound chips
+wait .4
+
+# Act 5. The casino. The house always wins. Almost
+scene casino
+music vegas
+dealer at desk
+dealer calm
+vip at 1300 left
+vip smug
+doge at 330 right
+doge holds keys
+doge calm
+parlay at 120 right
+parlay holds ticket
+parlay worried
+bork at 1530 left
+bork wears cap
+prop deed at 610
+prop deed size .55
+prop deed says ONE BIG HOUSE
+prop bigcoin at 960
+prop bigcoin size .7
+camera wide
+dealer: the deed is partially signed. one paw is his.
+parlay starry
+parlay: a partially signed doge transaction!
+bork: you know that?
+parlay: i lose a lot of houses.
+vip: call it, dog.
+doge: doge.
+vip: it's heads or tails!
+dealer looks bigcoin
+wait .5
+dealer: sir... both sides are doge.
+vip seething
+vip: FLIP IT ANYWAY!
+music off
+sound heartbeat
+prop bigcoin flip 1
+sound flip
+arc bigcoin 1000 0 520 over 2.6
+spin bigcoin 1080 over 2.6
+scale bigcoin 1.25 over 1.3
+wait 1.3
+scale bigcoin .7 over 1.3
+wait 1.3
+prop bigcoin flip 0
+sound coin
+wait .6
+dealer: doge.
+vip hollow
+vip: my house.
+dealer smug
+dealer: the house always wins. except one doge equals one doge.
+music hope
+doge looks parlay
+doge: for you.
+prop deed owner THE PARLAY GUY
+prop deed signed 1
+sound sparkle
+parlay teary
+parlay: me? a HOUSE?
+doge: no more rent.
+doge looks vip
+doge holds nothing
+vip holds keys
+doge: and yellow car. too yellow.
+vip shock
+vip: you won my house. and gave me back my car?
+doge happy
+doge: such fair.
+vip teary
+wait .8
+
+# Act 6. Out front, midnight. Everything given away
+scene valet
+music night
+floof at 300 right
+floof hopeful
+doge at 560 right
+doge calm
+bork at 800 left
+bork wears cap
+parlay at 1000 left
+parlay glad
+camera wide
+narrator: by midnight, doge had given away a car, a house, and a trunk of coins.
+bork: doge. how much is left?
+doge: one doge.
+bork shock
+bork: you're broke AGAIN?!
+doge looks floof
+wait .4
+doge looks bork
+wait .4
+doge happy
+doge: much rich.
+floof love
+bookie at 1800 left
+bookie walks 1430
+wait bookie
+bookie deadpan
+bookie: parking. forty doge.
+bork: you work here too?
+bookie: the frisbee dog got me too.
+doge gulp
+parlay looks bookie
+parlay: put his on mine.
+sound chips
+bookie: that was your rent.
+parlay proud
+parlay: i have a house now.
+sound vroom
+prop lambo at 2000
+ride vip lambo
+vip faces left
+vip happy
+glide lambo -700 over 2.6
+wait .9
+emit bills at lambo 0 -140
+vip: BLESS THE PARK!
+wait 1.2
+emit off
+narrator: doge still has one doge.
+narrator: and one doge is still one doge.
+wait 1.2
+
+scene end
+music theme
+wait 5

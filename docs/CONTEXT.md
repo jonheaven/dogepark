@@ -45,6 +45,10 @@ make it different from other cartoons:
     puts her coffee on the wrong button, and the central bank prints four trillion dollars just in case) and **The Tunnel to the Moon** (Bork digs
     for the moon, Doge digs for his ball, they hit Hell, pass Heaven and land on the Moon). Writing them found three rough edges, now smoothed:
     new lines are measured before the build, `fx off` really ends every effect, and the build stops when an episode uses a pack it does not list.
+12. **The casino pack and The Yellow Car (26 December 2026).** `sportsbook`, `casino` and `valet`, a yellow `lambo` you ride (plate MUCH LAMBO), `slots`,
+    `deed` (a half-signed PSDT), `bigcoin` (both sides are doge), `odds`, `auction` (on chain, no takebacks), `parlayslip` and `chipstack`; `dealer`, `bookie`,
+    `parlay` and `vip`. Episode nine, **The Yellow Car**: Doge rolls into town in a yellow car he won at an on-chain auction for one doge, gives everything
+    away, and wins a house on a coin flip so he can give that away too. No domain names on the art or in the scripts: an episode on chain outlives any website.
 
 ## Tools around the show (26 December 2026)
 

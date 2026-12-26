@@ -81,3 +81,21 @@ Object.assign(PEOPLE, {
   detective: 'the on-chain detective: trench coat, hat, follows the coins. Give him `holds magnifier`', tinfoil: 'tin-foil hat. Right half the time', normie: 'only wanted eggs', influencer: 'films everything with `holds selfie`', teacher: 'the teacher. Glasses, vest, `holds pointer`',
   devil: 'runs Hell like a small business. Horns and cape', angel: 'upstairs management. Halo and wings, kind and tired',
 });
+// The casino pack (December 2026)
+Object.assign(PLACES, {
+  sportsbook: 'the sportsbook: a wall of game TVs, the odds board (17-LEG PARLAY, 1 Đ = 1 Đ, L1 AUCTION: LIVE), red booths at the left and the betting counter at the right. `bookie at desk`',
+  casino: 'the casino floor: HOUSE ALWAYS WINS (EXCEPT 1 Đ = 1 Đ) in neon, slot machines, the big wheel, a velvet rope and the green felt table in front. `dealer at desk` stands behind it; put the bet on the felt with `prop deed at 680` and `prop deed size .62`',
+  valet: 'out front at night: the marquee of THE GOLDEN BONE, a red carpet, palm trees and the valet stand (PARKING: 40 Đ). Good for a car that pulls up',
+});
+Object.assign(THINGS, {
+  lambo: 'the yellow car, plate MUCH LAMBO. `ride doge lambo`, then `glide lambo 1100 over 2`. It points left; `prop lambo right 1` turns it round',
+  slots: 'a slot machine on its own', deed: 'the deed to a house, half signed: a PSDT', bigcoin: 'a very large coin for one big flip. Look at the other side',
+  odds: 'a board of odds on legs', auction: 'an auction screen that lives on chain', parlayslip: 'a seventeen-leg parlay ticket, one leg to go', chipstack: 'stacks of casino chips',
+});
+Object.assign(SETTINGS, {
+  lambo: 'right 1 (points right) · doors 1 (up)', slots: 'spin 1 · jackpot 1', deed: 'says WHAT · owner NAME · signed 1 (the second paw)', bigcoin: 'flip 1 (turns over and over: add arc and spin)',
+  odds: 'says NAME +100|NAME -200 (up to six)', auction: 'says LOT · bid 1 (in doge) · bids 3', parlayslip: 'lost 1 (the last leg)', chipstack: 'much 0-1',
+});
+Object.assign(PEOPLE, {
+  dealer: 'the casino dealer: green visor, bow tie. Has seen everything twice', bookie: 'takes the bets: headset, pencil behind the ear, never smiles', parlay: 'the parlay guy: jersey 17, cap backwards, always one leg away. Give him `holds ticket`', vip: 'the high roller: fur coat, gold shades, a gold Đ. Would bet a house',
+});

@@ -1,0 +1,42 @@
+# HIGH ROLLER : somebody bets far too much on one thing. Packs: casino.
+# He is sure, THEREFORE he bets the house, BUT the coin has an opinion.
+title ______
+
+scene valet
+music night
+prop lambo at 1900
+ride doge lambo
+doge faces left
+sound vroom
+glide lambo 900 over 2
+wait 2
+doge: (why tonight is the night)
+emit bills at lambo 0 -120
+wait 1
+emit off
+
+scene casino
+music vegas
+dealer at desk
+vip at 1300 left
+doge at 400 right
+prop deed at 610
+prop deed size .55
+prop deed says ONE HOUSE
+prop bigcoin at 980
+prop bigcoin size .7
+vip: (what he bets)
+dealer: call it.
+doge: (what he calls)
+prop bigcoin flip 1
+sound flip
+arc bigcoin 1000 0 520 over 2.4
+spin bigcoin 1080 over 2.4
+wait 2.4
+prop bigcoin flip 0
+dealer: (how it landed)
+wait .8
+
+scene end
+music theme
+wait 5
