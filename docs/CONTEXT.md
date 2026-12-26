@@ -49,6 +49,9 @@ make it different from other cartoons:
     `deed` (a half-signed PSDT), `bigcoin` (both sides are doge), `odds`, `auction` (on chain, no takebacks), `parlayslip` and `chipstack`; `dealer`, `bookie`,
     `parlay` and `vip`. Episode nine, **The Yellow Car**: Doge rolls into town in a yellow car he won at an on-chain auction for one doge, gives everything
     away, and wins a house on a coin flip so he can give that away too. No domain names on the art or in the scripts: an episode on chain outlives any website.
+13. **doge.show and Somebody Typed This (26 December 2026).** The show got a website of its own, and the owner wanted an episode about how the show works that anybody can join. It teaches by
+    doing: the rule that takes Barry away (a new scene empties the stage) is a real one, and the two lines on the chalkboard are the ones that bring him back. Nobody has decided who Barry is, so
+    that somebody else can. A second bork (`bork2`) now has Bork's voice, and Barry has his own.
 
 ## Tools around the show (26 December 2026)
 

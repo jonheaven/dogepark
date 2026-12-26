@@ -91,6 +91,22 @@
       "dubs": []
     },
     {
+      "key": "somebody-typed-this",
+      "name": "Somebody Typed This",
+      "what": "A page falls out of the sky and says everything they are about to do. Bork gets a pen and writes himself rich. Then a stranger called Barry appears, and nobody writes him back in.",
+      "line": "Bork found the script. It says he is always wrong.",
+      "length": "3:33",
+      "made": 10,
+      "packs": [
+        "xmas",
+        "everyday",
+        "devarc",
+        "town",
+        "power"
+      ],
+      "dubs": []
+    },
+    {
       "key": "long-term-investor",
       "name": "Long-Term Investor",
       "what": "The quiet life of a day trader who started at noon.",

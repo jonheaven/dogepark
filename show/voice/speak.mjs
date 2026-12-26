@@ -541,7 +541,9 @@ var CAST = {
   dealer: { voice: "lewis", pitch: 1.04 },
   bookie: { voice: "fenrir", pitch: 0.82 },
   parlay: { voice: "michael+fenrir", pitch: 1.16 },
-  vip: { voice: "adam+lewis", pitch: 0.84 }
+  vip: { voice: "adam+lewis", pitch: 0.84 },
+  // Somebody Typed This: small, polite and four seconds old
+  barry: { voice: "adam+heart", pitch: 1.24 }
 };
 var EXTRAS = [{ voice: "heart", pitch: 1.08 }, { voice: "fenrir", pitch: 1 }, { voice: "nicole", pitch: 1.1 }, { voice: "lewis", pitch: 0.92 }, { voice: "bella", pitch: 1.05 }, { voice: "michael", pitch: 1.02 }, { voice: "heart+bella", pitch: 1.2 }, { voice: "adam+lewis", pitch: 1.12 }];
 var CAST_ES = {
@@ -557,8 +559,9 @@ var CAST_ES = {
 };
 var EXTRAS_ES = [{ voice: "dora", pitch: 1 }, { voice: "alex", pitch: 1 }, { voice: "alex+dora", pitch: 1.1 }, { voice: "dora", pitch: 1.2 }];
 function speakerFor(who, lang = "en") {
-  const name = who.toLowerCase();
+  const named = who.toLowerCase();
   const [cast, extras] = lang === "es" ? [CAST_ES, EXTRAS_ES] : [CAST, EXTRAS];
+  const name = !Object.hasOwn(cast, named) && Object.hasOwn(cast, named.replace(/\d+$/, "")) ? named.replace(/\d+$/, "") : named;
   if (Object.hasOwn(cast, name)) return cast[name];
   let h = 7;
   for (const c of name) h = h * 31 + c.charCodeAt(0) >>> 0;

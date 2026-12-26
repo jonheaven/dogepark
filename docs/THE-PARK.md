@@ -59,6 +59,8 @@ and never checked the price. **When in doubt, the season is right.**
 - **God Candle.** Doge sells his couch to Rug for 1,000 doge, to buy the dip. He stops looking, so it goes up. He buys back the same couch, for the same 1,000 doge. The candle leaves a hole in the roof.
 - **No Chart On Mars.** Doge flies past the Moon, who thought he was coming to her. On Mars, Rug sells air at 1,000 doge a breath. Zorb cannot pay it either. Doge gives him one doge, and Zorb tells him that the air
   comes from the grass. Now it is free.
+- **Somebody Typed This.** A page falls out of the sky and says everything they are about to do. It says Bork is always wrong. He writes himself rich, and a stranger types Barry, who is four seconds
+  old. A new scene empties the stage and nobody writes Barry back in, so Bork shouts that he is never coming back. He is wrong again. Doge's page is empty, and stays that way.
 - **Long-Term Investor.** Doge day-trades from noon, loses the couch by 3:14 in the morning and works the night shift. On the bus his chart turns green. He sells nothing, he pays Floof's fare.
   That is when he finally sees what the coin is for.
 
@@ -89,6 +91,7 @@ Use one or two in an episode. All of them at once is a quiz.
 
 You may tell these. Say it in an issue first, since others build on them.
 
+- What is Barry like?
 - What does Toby's coin do in 2036?
 - Who sent Doge ten million cats?
 - What did Gary do before 1998?

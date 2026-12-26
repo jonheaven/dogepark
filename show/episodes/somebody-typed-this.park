@@ -1,0 +1,339 @@
+title Somebody Typed This
+credit written by nobody. bork checked.
+pace 1.15
+
+# Cold open. The worst moment: the best seat in the park, and nobody on it
+scene park
+effect night
+music hush
+bork at 620 right
+bork wears tophat
+bork holds document
+bork hollow
+floof at 1000 left
+prop ball on floof
+floof sad
+camera two bork floof
+wait .8
+bork: he was right here.
+floof: he never even got to sit down.
+bork gulp
+bork: i had one line left. and i wrote "hat".
+snap bork
+bork twitch
+poster
+wait .8
+sting scratch
+card one page earlier
+
+scene title
+music theme
+wait 4.3
+
+# Act 1. A page falls out of the sky, and it is about them
+scene park birds
+music stroll
+bork at 620 right
+bork wears cap
+bork holds nothing
+bork proud
+floof at 1000 left
+floof calm
+doge at 1330 left
+doge calm
+camera wide
+bork: trust me. nothing falls out of the sky today.
+prop emptyplan at 800 -900
+prop emptyplan says THE SCRIPT
+glide emptyplan 800 0 over .7
+sound whistle
+wait .7
+sound thud
+bork deadpan
+wait .6
+prop emptyplan gone
+bork holds document
+bork suspicious
+bork: "bork picks up the paper."
+bork: "bork reads it out loud."
+bork takes
+bork: "bork takes."
+floof hype
+floof: what does it say i do?
+bork: "floof confused."
+floof angry
+floof: i am NOT confused.
+floof confused
+wait .5
+floof: oh.
+sound typing
+bork shock
+bork: we're TEXT! somebody types us!
+floof starry
+floof: does it say what we're like?
+camera two bork floof
+bork: "floof. honest. asks the plain question."
+floof: is that me?
+bork: that was one.
+bork proud
+bork: and here's me. "bork. knows everything."
+floof: there's more on the back.
+wait .4
+bork gulp
+bork: "...is always wrong."
+music off
+bork hollow
+wait 1
+bork seething
+bork: well, that's wrong.
+floof: so it's right?
+bork twitch
+wait .7
+camera medium doge
+floof: what does it say about doge?
+bork confused
+bork: nothing. his page is empty.
+doge happy
+doge: such free.
+wait .5
+
+# Act 2. If it is only text, somebody could change it. Somebody does
+camera wide
+music tense
+rug at -120 right
+rug smug
+rug walks 200
+wait rug
+rug: psst. i have a pen.
+bork starry
+bork: how much?
+rug: one line. at the bottom. you won't notice it.
+sound typing
+wait .4
+bork: "bork is rich."
+emit bills at bork 0 -200
+sound kaching
+bork wears tophat
+bork rich
+music party
+bork: IT WORKS!
+toby at -100 right
+toby runs 420
+wait toby
+toby hopeful
+toby: write me too! write me too!
+sound typing
+emit bills at toby 0 -200
+sound kaching
+toby rich
+toby: i can pay the rent! i can pay it TWICE!
+prop ball on floof
+floof love
+floof: i wrote "ball".
+emit off
+wait .3
+music off
+sound typing
+bork confused
+bork: who's typing? i have the pen.
+sound pop
+effect poof at 820 640
+barry at 820 left
+barry wears scarf
+barry blank
+wait .7
+barry: hi. i'm barry.
+floof: where did you come from?
+barry: i think somebody just typed me.
+wait .4
+music cozy
+barry hopeful
+barry: what am i like?
+bork: you're new. it doesn't say.
+barry looks left
+barry starry
+barry: is that the best seat?
+bork smug
+bork: sit later. i'm buying everybody eggs.
+barry happy
+barry: okay! later!
+wait .5
+
+# Act 3. A new scene empties the stage. It says so in the rules
+scene bodega day
+music muzak
+rug at 900 right
+rug smug
+rug wears apron
+toby at 730 right
+toby glad
+bork at 1150 left
+bork wears tophat
+bork proud
+bork2 at 1420 left
+bork2 wears tophat
+bork2 proud
+floof at 570 right
+prop ball on floof
+floof calm
+camera wide
+bork: twelve eggs, my good cat!
+prop receipt at 180
+prop receipt says $9,000,000,000
+sound register
+toby shock
+toby: nine BILLION? for eggs?
+rug: everybody's rich now. so that's what eggs cost.
+toby hollow
+toby: i was rich for one page.
+bork suspicious
+bork: since when is this YOUR shop?
+rug: one line. at the bottom.
+wait .4
+floof looks right
+floof confused
+floof: why are there two borks?
+bork2 paws wave
+bork2: hi.
+bork2 paws down
+bork: i wrote myself in twice. to be safe.
+floof worried
+floof: and who wrote barry in?
+music off
+wait .8
+bork blank
+bork looks left
+wait .4
+bork looks right
+wait .4
+bork: ...he was right behind us.
+floof: "a new scene empties the stage."
+floof teary
+floof: "whoever nobody writes back in, is gone."
+sound heartbeat
+bork scared
+bork: so write him back in!
+floof: the page is full.
+bork gulp
+bork: full of what?
+floof: "bork is rich. bork is very rich. bork has a hat."
+snap bork
+bork hollow
+wait 1.2
+
+# Act 4. The best seat. Being always wrong turns out to be good for something
+scene park
+effect night
+music sad
+bork at 270 right
+bork sits
+bork rises 96 over .01
+bork wears tophat
+bork holds document
+bork sad
+floof at 640 left
+floof sad
+prop ball on floof
+camera two bork floof
+wait .8
+bork: he asked me what he was like.
+bork: i said "later".
+wait .6
+bork teary
+bork: nobody's coming back for a guy with one line.
+floof looks bork
+wait .5
+floof hopeful
+floof: are you sure?
+bork: i'm sure.
+floof starry
+floof: REALLY sure?
+wait .5
+bork takes
+bork: ...i'm always wrong.
+floof hype
+floof: say it LOUDER!
+music hope
+camera wide
+bork rises 0 over .3
+bork stands
+bork wears nothing
+bork walks 640
+bork faces left
+floof walks 1000
+wait bork
+bork angry
+bork: BARRY IS NEVER COMING BACK!!
+sound crickets
+wait 1.4
+bork gulp
+wait .6
+sound typing
+bork shock
+wait .8
+sound pop
+effect poof at 340 640
+barry at 340 right
+barry happy
+barry: hi. is it later?
+floof love
+sound sparkle
+bork sobbing
+bork: i didn't write that.
+floof: me neither.
+doge at 1700 left
+doge walks 1330
+wait doge
+doge looks us
+doge: some friend did.
+wait 1
+
+# Act 5. The sun comes up. This is all it takes
+effect night off
+effect sunset
+music cozy
+bork teary
+barry walks 270
+wait barry
+barry faces right
+barry sits
+barry rises 96 over .3
+sound squeak
+barry glad
+wait .5
+barry: best seat.
+wait .6
+barry hopeful
+barry: is it hard? typing somebody?
+prop chalkboard at 1040
+prop chalkboard size 1.15
+bork glad
+prop chalkboard says HOW TO MAKE A BARRY|barry at 340|barry: hi.
+floof walks 830
+sound typing
+wait 1.4
+barry: that's it? that's all of me?
+doge happy
+doge: very enough.
+barry love
+wait 1.2
+prop chalkboard gone
+bork wears cap
+bork proud
+bork: well. that was the last episode.
+bork looks us
+bork: nobody out there is going to write another one.
+floof looks bork
+wait .5
+floof looks us
+floof happy
+bork smug
+bork: trust me.
+music off
+wait .7
+sound typing
+wait 1
+
+scene end
+music theme
+wait 5
