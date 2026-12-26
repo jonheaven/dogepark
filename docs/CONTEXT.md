@@ -107,7 +107,8 @@ packs (show/packs/*.js)                    more places, things, people, outfits,
 ```
 
 - **The picture depends only on the time.** That is why there is no random and no clock in a pack: everybody sees the same film, and jumping works.
-- **`show/dogepark.js`** is all of the engine squeezed into one file of 49 KB. `npm install` and `npm run build` make exactly that file again.
+- **`www/`** is the website, doge.show: pick an episode and it plays, one after the other, on a phone too. Plain files, no account, no tracking. An episode that is not ready shows how far it is, and a voice that is late is waited for once instead of again and again.
+- **`show/dogepark.js`** is all of the engine squeezed into one file of 54 KB. `npm install` and `npm run build` make exactly that file again.
 - **An episode page** is the engine, the packs it uses and the script. On chain it can point at the engine, packs and voices by their ids instead.
 - **Voices need sounds, not spelling.** The page at doginals.lol/library/park looks up how words sound and writes it into the script (`aloud adam hi ɡˈɑt ɐ ʤˈɑb.`).
   You write plain words. `play.mjs` in this repo does not do that step, so there the dogs mumble.

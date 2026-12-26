@@ -92,6 +92,7 @@ An episode in one of these needs no code at all.
 | **More with flashbacks and thoughts** | New: `paper old` and `toby thinks: ...`. Left or Right is the first with both. Watch how it does it |
 | **Which shibe are you?** Six questions, one honest answer, a picture to share | Idea. Never a wallet, never a prize |
 | **Subtitles in more languages** beside the English voices | **Planned,** with voices after that, Spanish first and then Japanese. Read `LANGUAGES.md`. Wanted: people who can make a script funny in their own language |
+| **The episode about the episode.** Bork finds out he is text and somebody is typing. The gang gets hold of the script, everybody writes themselves rich, and it ends with how to make your own | **Planned,** wanted by the owner. A 31 second taste of it is on doge.show |
 | **A story that stops and asks you** what happens next | Idea |
 | **Bedtime stories** told slowly by the paper dogs, with soft music | Idea. The voices are there |
 | **A letter that reads itself,** with a doge who brings it | Idea. Postie would like this job |

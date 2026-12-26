@@ -5,28 +5,36 @@
 // After the voice may come a number, higher and quicker above 1, deeper and slower below: aloud fenrir 1.2 ...
 // Two names with a + are a voice in between: aloud lewis+michael ... And `robot` puts it in a tin can: aloud adam .86 robot ...
 // Without a name it is adam. The speech is worked out on the watcher's own device, ahead of time. When a line is not ready
-// in time the show holds its breath for a moment. Where a device cannot do it at all, the mumble is heard, so an episode always plays.
+// in time the show holds its breath, once and long enough: it knows how fast this device is, and goes on when the rest will be ready
+// in time. What still comes too late is mumbled. Where a device cannot do it at all, everything is, so an episode always plays.
 // The speech itself comes from Chotu-TTS (scripts/chotu-tts), which is loaded just before this. The builds put breath.js in front.
 const { add, kit } = park, all = [globalThis.ChotuTTS, globalThis.ChotuES].filter(Boolean), tts = all[0], SOUNDS = tts.sounds, RATE = tts.rate; // Spanish has a library of its own, a page may have both
 const whose = (who) => all.find((a) => a.voices.includes(who.split('+')[0])) || tts;
-const clips = {}, doing = new Set(), open = typeof document !== 'undefined'; let asked = [], pending = 0, dead = 0, from = 0, waiting = [], held, since;
+const clips = {}, doing = new Set(), open = typeof document !== 'undefined'; let asked = [], pending = 0, dead = 0, from = 0, waiting = [], held, since, pace = 0, hush = 0;
 
+const weight = (l) => l.said.length + 30 * breaths(l.said).length; // a short line costs nearly as much as a long one
 const done = (id, pcm) => { clips[id] = pcm; doing.delete(id); for (const l of asked) if (l.id === id) { settle(l); l.late?.(); l.late = 0; } heard(); next(); };
 const never = () => { dead = 1; for (const l of asked) if (!clips[l.id]) quiet(l, 0); heard(); };
 // What is needed soonest goes first. A line that was rewritten meanwhile is never made, so writing stays quick
 const missing = () => (dead ? [] : asked.filter((l) => !clips[l.id]));
 function next() {
   if (!open || dead) return; const at = park.mode === 'play' || held ? park.now - 1 : from;
-  while (doing.size < tts.helpers) { const all = missing().filter((l) => !doing.has(l.id)), l = all.find((q) => q.t >= at) || all[0]; if (!l) return; doing.add(l.id); const list = breaths(l.said); Promise.all(list.map((q) => whose(l.who).make(q.said.replace(/_/g, ' '), { voice: l.who }))).then((all) => done(l.id, joined(all, list, RATE, l.pitch)), never); }
+  while (doing.size < tts.helpers) { const all = missing().filter((l) => !doing.has(l.id)), l = all.find((q) => q.t >= at) || all[0]; if (!l) return; doing.add(l.id); const list = breaths(l.said), began = performance.now(), many = doing.size; Promise.all(list.map((q) => whose(l.who).make(q.said.replace(/_/g, ' '), { voice: l.who }))).then((all) => { const mine = (performance.now() - began) / weight(l) / many; pace = pace ? pace * .7 + mine * .3 : mine; done(l.id, joined(all, list, RATE, l.pitch)); }, never); }
 }
-function heard() { waiting = waiting.filter(([a, z, ok]) => (missing().some((l) => l.t >= a && l.t < z) ? 1 : ok())); }
-const until = (a, z) => new Promise((ok) => { waiting.push([a, z, ok]); heard(); });
+// Somebody waits for the lines between a and z. When only the start matters, it is enough that the rest will be there in time
+function heard() { waiting = waiting.filter(([a, z, ok, start]) => { const lack = missing().filter((l) => l.t >= a && l.t < z); return lack.length && !(start && pace && lack[0].t > a + .4 && behind() < .1) ? 1 : ok(); }); }
+const until = (a, z, start) => new Promise((ok) => { waiting.push([a, z, ok, start]); heard(); });
+// How many seconds the voices are behind: when each missing line will be made at this speed, against when it is due
+const behind = () => { let work = 0, late = 0; for (const l of missing()) { if (l.t < park.now - .1 || l.gave) continue; work += weight(l) * pace / 1000; late = Math.max(late, work - (l.t - park.now)); } return late; };
+const PATIENCE = 12000, dots = () => { const { X } = park, c = X.canvas, k = Math.max(c.width / 60, 12), n = performance.now() / 300 % 4 | 0; X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.fillStyle = '#14121c'; X.beginPath(); X.roundRect(k, k, k * 4.6, k * 1.8, k * .9); X.fill(); for (let i = 0; i < 3; i++) { X.fillStyle = i < n ? '#ffd75e' : '#5a5266'; X.beginPath(); X.arc(k * (2.1 + i * 1.2), k * 1.9, k * .32, 0, 7); X.fill(); } X.restore(); };
 // A line that is not ready when it is due: everybody waits for it, but not forever
 if (open) setInterval(() => {
-  if (held && (clips[held.id] || dead || performance.now() - since > 12000)) { held.gave = 1; if (document.hidden) return; held = 0; park.hold = 0; if (park.mode === 'pause') park.pause(); return; }
-  if (held || park.mode !== 'play') return; const l = asked.find((q) => q.line && !q.gave && !clips[q.id] && !dead && q.t > park.now - .1 && q.t < park.now + .35); if (l) { held = l; since = performance.now(); park.hold = 1; park.pause(); next(); }
+  if (held && park.mode !== 'pause') { held = 0; park.hold = 0; } if (park.mode === 'still' && waiting.some((w) => w[3])) return dots(); // somebody jumped
+  if (held) { const tired = performance.now() - since > PATIENCE; if (!dead && !tired && (!clips[held.id] || behind() > .1)) return dots(); if (document.hidden) return; if (tired) hush = performance.now() + 20000; if (!clips[held.id]) mumble(held); held = 0; park.hold = 0; if (park.mode === 'pause') park.pause(); return; }
+  if (park.mode !== 'play') return; const l = asked.find((q) => q.line && !q.gave && !clips[q.id] && !dead && q.t > park.now - .1 && q.t < park.now + .35); if (l && performance.now() < hush) mumble(l); else if (l) { held = l; since = performance.now(); park.hold = 1; park.pause(); next(); }
 }, 60);
 
+const mumble = (l) => { l.gave = 1; l.late = 0; quiet(l, 0); }; // this one goes by without its voice
 const long = (l) => clips[l.id].length / RATE / l.pitch;
 const quiet = (l, on) => { for (const s of l.words || []) s.k = on ? 'said' : s.was; };
 // The clip is there: its words show up as they are said, and the mouth moves while there is a voice to hear
@@ -49,7 +57,7 @@ function meet() {
 }
 // Plays the clip at the right moment. The show's own tools know when that is but do not say, so a stand-in listens
 function sayIt(id) { return (t, tools) => {
-  const l = asked.find((q) => q.id === id && q.t === t); if (!l || (!clips[id] && dead)) return;
+  const l = asked.find((q) => q.id === id && q.t === t); if (!l || l.gave || (!clips[id] && dead)) return;
   const out = tools.env(t, [[0, l.loud ? 1.35 : 1.15]]), ctx = out.context; let when = 0;
   ctx.createGain = () => ({ gain: { setValueAtTime: (_, w) => { when = w; } }, connect() {} }); try { tools.env(t, [[0, 0]]); } finally { delete ctx.createGain; }
   const start = () => {
@@ -69,9 +77,9 @@ add({ name: 'aloud', by: 'doginals.lol, voices: ' + all.map((a) => (a === global
   kit.sounds[l.id] ??= sayIt(l.id); if (!pending) { pending = 1; asked = []; queueMicrotask(meet); }
   l.t = show.t; asked.push(l); show.sound(l.id);
 } } });
-park.aloud = { voices: all.flatMap((a) => a.voices), clips, seconds: (t) => { const l = asked.find((q) => q.t === t); return l && clips[l.id] ? long(l) : 0; }, ready: () => until(-1, 1e9), soon: (t) => { from = t; next(); return until(t - .05, t + 6); } };
+park.aloud = { voices: all.flatMap((a) => a.voices), clips, seconds: (t) => { const l = asked.find((q) => q.t === t); return l && clips[l.id] ? long(l) : 0; }, ready: () => until(-1, 1e9), soon: (t) => { from = t; next(); return until(t - .05, t + 6, 1); } };
 // The first lines are made before the show opens
 if (open) { const first = [...(document.querySelector('script[type="text/dogepark"]')?.textContent || '').matchAll(/^\s*aloud\s+(.+)$/gm)].slice(0, 3).map((m) => split(m[1].trim().split(/\s+/))).filter(({ said }) => said && ![...said].some((q) => q !== '_' && !SOUNDS.includes(q))); if (first.length) {
-  const { X } = park, c = X.canvas; X.fillStyle = '#14121c'; X.fillRect(0, 0, c.width, c.height); X.fillStyle = '#ffd75e'; X.textAlign = 'center'; X.font = `${Math.max(16, c.width / 42)}px sans-serif`; X.fillText('everybody is clearing their throat...', c.width / 2, c.height / 2);
+  const tell = () => { if (waiting.length || !Object.keys(clips).length) { park.busy?.('everybody is clearing their throat', .7 + .3 * first.filter((l) => clips[l.id]).length / first.length); setTimeout(tell, 100); } }; tell();
   for (const l of first) asked.push({ ...l, t: 0 }); next(); return Promise.race([park.aloud.ready(), new Promise((ok) => setTimeout(ok, 12000))]);
 } }

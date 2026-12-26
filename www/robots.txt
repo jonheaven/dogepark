@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://doge.show/sitemap.txt

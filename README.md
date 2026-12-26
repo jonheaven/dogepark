@@ -1,6 +1,6 @@
 # Doge Park
 
-A cartoon about small, honest disasters, made by everybody and kept on Dogecoin.
+**The open source, community driven, L1 Dogecoin show.** A cartoon about small, honest disasters, made by everybody and kept on Dogecoin.
 
 An episode is a page of plain text. The show turns it into paper puppets that talk, sulk, scream and dance, with music. Characters, places and props are
 small add-on files that any episode can use. **No pictures, no video files, no studio.**
@@ -49,6 +49,7 @@ node check.mjs examples/one-letter.park examples/postie.js    says what would no
   `node play.mjs show/episodes/mars.park my.fr.words`, check it with `node check.mjs` and the same two files. To correct one that is there, `node review.mjs es` makes a page with
   English and Spanish side by side and the show next to it, no code needed
 - `community/` what people made: `episodes/`, `packs/`, `storylines/`
+- `www/` the website of the show, ready to put on any host
 - `examples/` one of each · `show/` the engine, our packs, episodes and fill-in templates, and how lines are spoken (`voice/`)
 
 Want to join in? [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -56,6 +57,6 @@ Want to join in? [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Whose is it
 
 Code is under the MIT licence. Characters, scripts, drawings and words are CC0: use them, change them, sell them, nobody has to be asked. It does not cover the
-speech library [Chotu-TTS](https://huggingface.co/KingNish/Chotu-TTS-v0.3), which is KingNish's and is not in here.
+speech library [Chotu-TTS](https://huggingface.co/KingNish/Chotu-TTS-v0.3), which is KingNish's. The website has a copy in `www/voice/`, with its Apache 2.0 licence.
 
 Doge Park is a fan show. It is not connected to the Dogecoin developers, to anybody it jokes about, or to any other cartoon. Made in memory of Kabosu.

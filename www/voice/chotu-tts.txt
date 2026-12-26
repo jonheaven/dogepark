@@ -1,0 +1,35 @@
+chotu-tts.js: Chotu-TTS for any web page, and how the file was made
+
+The model and the voices are Chotu-TTS v0.3 by KingNish, Apache License 2.0
+  https://huggingface.co/KingNish/Chotu-TTS-v0.3
+  https://github.com/KingNish24/chotu-tts (license text: LICENSE)
+
+Files used, with their sha256
+  chotu_tts_v0_3_int8_all.onnx  6683ac199bbf523ef74e01fb4ec79880e7cb7ec1f8dadcd0650b940988db8ac4
+  am_adam.bin (adam)            f0c61ed8b50da5e1c90000ddf8b7919c3beca3c572cdfa0245617a7fa28d4183
+  am_fenrir.bin (fenrir)        f6716398b1b00b1e66c16b42eee0f04ba1eb721db8cd8c4f8e338266b654708d
+  am_michael.bin (michael)      c1a4ede452168785d34c320407cdc4ab71b7f958b8626a01e094dc90b07965b6
+  bm_lewis.bin (lewis)          4c0286be891b2c6841965e2fe2911f2d66820ae391225236085147cab1e4ea14
+  af_heart.bin (heart)          6452ae6529f835d0331f427150f55c84f8e3f643959ae864bafb1134aeac33fb
+  af_bella.bin (bella)          d9345e7ccf291d86bfcebed7d1dd451123e6acb72c7a6129fe6462517624009a
+  af_nicole.bin (nicole)        f9ffe877a441a8d59dc2f4064085c426384f659281c2a2db7bfc6d9170b8e4f9
+
+What was changed
+  The numbers of the model and the voices are all the same. Its parts were renamed to short numbers and its tables put in one row,
+  then compressed (deflate) and written as text (base64). A small player that does the model's sums in plain JavaScript was added,
+  so a page needs nothing else.
+
+How to use it
+  <script src="/content/INSCRIPTION_ID"></script>
+  <button onclick="ChotuTTS.say('hˈɛlO wˈɜɹld.', { voice: 'heart' })">talk</button>
+
+  ChotuTTS.say(sounds, options)      says it. The promise is done when it has been said. Browsers want a tap before any sound.
+      voice    adam, fenrir, michael, lewis (British), heart, bella, nicole. Two with a + is one in between: 'adam+lewis'
+      pitch    1. Higher and quicker above, deeper and slower below
+      volume   1
+      context  your own AudioContext, if you have one
+  ChotuTTS.make(sounds, { voice })   only makes it: a promise of a Float32Array, one channel, ChotuTTS.rate (24000) times a second
+  ChotuTTS.voices, .sounds           the names, and every sign it can read
+
+  It reads how words sound, not how they are spelled. The box on doginals.lol/library/kit turns English into those signs.
+  With chotu-words.js in the page as well, it says any English text: ChotuWords.speak('much wow', { voice: 'heart' })

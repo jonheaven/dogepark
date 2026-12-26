@@ -151,7 +151,7 @@ function play(from = 0) {
   t0 = clock() + .12; if (audio) sound = sing(audio, st, audio.currentTime + .12, from); t0 -= from; mode = 'play'; now = from;
 }
 function pause() { if (mode === 'play') { mode = 'pause'; if (audio) audio.suspend(); else t0 = clock() - t0; } else if (mode === 'pause') { mode = 'play'; if (audio) audio.resume(); else t0 = clock() - t0; } else play(mode === 'still' ? now : 0); paint(); }
-function paint() { if (loading) return; draw(mode === 'poster' ? min(st.poster, st.end) : now); if (mode === 'poster') invite(); if (mode === 'pause' && !window.park.hold) button('paused'); if (mode === 'over') button('again'); pill = 0; if (/poster|pause|over/.test(mode) && !window.park.hold) choice(); troubles(); }
+function paint() { if (loading) return; draw(mode === 'poster' ? min(st.poster, st.end) : now); const own = !window.park.plain; if (own && mode === 'poster') invite(); if (own && mode === 'pause' && !window.park.hold) button('paused'); if (own && mode === 'over') button('again'); pill = 0; if (own && /poster|pause|over/.test(mode) && !window.park.hold) choice(); troubles(); }
 function frame() { if (mode === 'play') { now = clamp(clock() - t0, 0, st.end); if (now >= st.end) { mode = 'over'; now = st.end - .02; } paint(); } requestAnimationFrame(frame); }
 
 const swap = () => { const all = codes(); speakAs(all[(all.indexOf(heard) + 1) % all.length]); paint(); };
@@ -161,21 +161,38 @@ addEventListener('resize', () => { size(); paint(); }); D.addEventListener('visi
 
 // Packs and pictures come from the chain, by inscription id, before the story starts
 const ID = /^[0-9a-f]{64}i\d+$/i, failed = [];
-const get = async (id, as = 'text') => { const r = await fetch('/content/' + id); if (!r.ok) throw new Error('not found'); return r[as](); };
+// A busy server gets asked again, one that never answers is given up on, and nothing is fetched twice
+const once = {}, nap = (ms) => new Promise((ok) => setTimeout(ok, ms));
+async function ask(id, as) { for (let i = 0; ; i++) { let r; try { r = await fetch('/content/' + id, { signal: AbortSignal.timeout(25000) }); if (r.ok) return await r[as](); } catch (e) { if (i > 1) throw new Error('nobody answered'); } if (r && r.status < 500 && r.status !== 429 || i > 1) throw new Error('not found'); await nap(700 * (i + 1)); } }
+const get = (id, as = 'text') => once[id + as] ??= ask(id, as);
+// What is on screen until the story can start: how far it is, and what it waits for. Nothing for the first moment, most shows are there by then
+const wait = { text: 'setting up the park', part: 0 }, opened = performance.now();
+function busy(text, part) { wait.text = text; wait.part = Math.max(wait.part, Math.min(part, 1)); }
+function curtain() {
+  if (!loading) return; const t = (performance.now() - opened) / 1000, px = max(15, min(W / 26, H / 16)), w = min(W * .62, px * 20), x = W / 2 - w / 2, y = H / 2; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#14121c'; ctx.fillRect(0, 0, W, H);
+  if (t > .3) { ctx.font = `700 ${px}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff3d8'; ctx.fillText(wait.text, W / 2, y - px * 1.6, W * .92); for (const [q, c] of [[1, '#3a3346'], [max(.04, wait.part), '#ffd75e']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(x, y, w * q, px * .6, px * .3); ctx.fill(); }
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(W / 2 + (i - 1) * px, y + px * 2 - Math.abs(sin(t * 4 - i * .7)) * px * .5, px * .2, 0, 7); ctx.fill(); } }
+  setTimeout(curtain, 60);
+}
 async function plug(text, name) {
   try {
     if (text.startsWith('deflate:')) text = await new Response(new Blob([Uint8Array.from(atob(text.slice(8).trim()), (c) => c.charCodeAt())]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
     await new Function('park', text)(window.park);
   } catch (e) { failed.push(`the pack ${name} did not load: ${e.message}`); }
 }
-const had = {}, borrow = (id) => had[id] ??= get(id).then((text) => plug(text, id.slice(0, 8))); // a pack may build on another pack
+const had = {}, borrow = (id) => had[id] ??= get(id).then((text) => plug(text, id.slice(0, 8)), (e) => { failed.push(`the pack ${id.slice(0, 8)} could not be loaded: ${e.message}`); }); // a pack may build on another pack
 async function load(text) {
-  for (const s of D.querySelectorAll('script[type="text/doge-pack"]')) await plug(s.textContent, s.id || 'on this page');
-  const want = [...new Set([...text.matchAll(/^\s*use\s+(\S+)/gm)].map((m) => m[1]).filter((id) => ID.test(id)))], got = await Promise.allSettled(want.map((id) => get(id)));
-  for (const [i, r] of got.entries()) r.value !== undefined ? await plug(r.value, want[i].slice(0, 8)) : failed.push(`the pack ${want[i].slice(0, 8)} could not be found`);
-  await Promise.all([...text.matchAll(/^\s*image\s+(\w+)\s+(\S+)(?:\s+(\d+))?/gm)].map(async ([, name, id, w = 300]) => {
+  // Everything from the chain is asked for at once, and put in place in the order of the script
+  const want = [...new Set([...text.matchAll(/^\s*use\s+(\S+)/gm)].map((m) => m[1]).filter((id) => ID.test(id)))], pictures = [...text.matchAll(/^\s*image\s+(\w+)\s+(\S+)(?:\s+(\d+))?/gm)], total = want.length + pictures.length; let there = 0;
+  const come = () => { there++; busy(`${there} of ${total} things for the stage`, .6 * there / total); }; if (total) busy(`0 of ${total} things for the stage`, 0);
+  for (const id of want) get(id).then(come, come); for (const [, , id] of pictures) if (ID.test(id)) get(id, 'blob').then(come, come); else come();
+  const own = [...D.querySelectorAll('script[type="text/doge-pack"]')], voices = own.filter((s) => s.id === 'voices'); for (const s of own) if (s.id !== 'voices') await plug(s.textContent, s.id || 'on this page');
+  const talking = (async () => { for (const s of voices) { busy('the voices are on their way', .6); await plug(s.textContent, s.id); } })();
+  for (const id of want) await borrow(id);
+  await Promise.all(pictures.map(async ([, name, id, w = 300]) => {
     try { if (!ID.test(id)) throw new Error('that is not an inscription id'); const i = new Image(); i.src = URL.createObjectURL(await get(id, 'blob')); await i.decode(); picture(name, i, +w); } catch (e) { failed.push(`the picture ${name} did not load: ${e.message}`); add({ props: { [name]: { draw() {} } } }); }
   }));
+  await talking;
 }
 // Any picture inscription as a thing on stage, on a paper card, standing on the ground unless it is given a height
 function picture(name, i, w) { const h = w * i.height / i.width, small = i.width < 200; add({ props: { [name]: { z: 1.5, draw: () => { cut(box(-w / 2 - 10, 720 - h - 20, w + 20, h + 20, 2), '#fffaf0', 2); X.imageSmoothingEnabled = !small; X.drawImage(i, -w / 2, 720 - h - 10, w, h); X.imageSmoothingEnabled = true; } } } }); }
@@ -186,14 +203,14 @@ function tell(text) { if (mode === 'play') sound?.stop(); sound = null; st = sto
 
 async function start() {
   const hash = location.hash.slice(1).split('&'), id = hash.find((q) => ID.test(q)) || '', on = (t) => t.match(/<script type="?text\/dogepark"?>([^]*?)<\/script>/)?.[1] ?? t; let text = D.querySelector('script[type="text/dogepark"]')?.textContent || 'title Doge Park\nscene title\nwait 6';
-  if (ID.test(id)) try { text = on(await get(id)); } catch { /* keep the script on the page */ }
+  use(ctx, 1); size(); curtain(); if (ID.test(id)) try { text = on(await get(id)); } catch { /* keep the script on the page */ }
   for (const s of D.querySelectorAll('script[type="text/dogepark-words"]')) tongues.push(tongue(s.textContent));
   for (const q of hash) { const [c, from] = q.split('='); if (ID.test(from || '')) try { const w = tongue(await get(from)); w.code ||= c; tongues = tongues.filter((o) => o.code !== w.code).concat(w); } catch { failed.push(`the words ${c} could not be found`); } }
-  use(ctx, 1); size(); await load(text); st = story(text); const ask = hash.find((q) => /^[a-z]{2,3}(-\w+)?(=|$)/.test(q))?.split('=')[0]; speakAs(ask || theirs()); st.problems.unshift(...failed);
+  await load(text); st = story(text); const ask = hash.find((q) => /^[a-z]{2,3}(-\w+)?(=|$)/.test(q))?.split('=')[0]; speakAs(ask || theirs()); st.problems.unshift(...failed);
   st.failed = failed; dress();
   loading = 0; paperGrain(); paint(); frame(); window.park.up = 1; window.park.ready?.(); D.fonts?.ready.then(paint);
 }
 // What a page can ask the show, and everything a pack may draw and play with
-window.park = Object.assign({ get length() { return st.end; }, get story() { return st; }, show: (t) => { mode = 'still'; now = t; draw(t); troubles(); }, play, pause, sing, get mode() { return mode; }, get now() { return now; }, get audio() { return audio; }, get languages() { return codes().map((code) => ({ code, name: called(code) })); }, get language() { return heard; }, set language(c) { speakAs(c); paint(); } },
-  { version: 1, tell, packs, add, use: borrow, kit: KIT, X: ctx, clamp, ease, mix, doll, who, stranger, read, mini, get }, sets, Object.fromEntries(Object.entries(paper).filter(([k]) => !['X', 'S', 'use'].includes(k))));
+window.park = Object.assign({ get length() { return st.end; }, get story() { return st; }, show: (t) => { mode = 'still'; now = t; draw(t); troubles(); }, play, pause, sing, get mode() { return mode; }, get waiting() { return loading ? wait : null; }, get now() { return now; }, get audio() { return audio; }, get languages() { return codes().map((code) => ({ code, name: called(code) })); }, get language() { return heard; }, set language(c) { speakAs(c); paint(); } },
+  { version: 1, busy, plain: 0, tell, packs, add, use: borrow, kit: KIT, X: ctx, clamp, ease, mix, doll, who, stranger, read, mini, get }, sets, Object.fromEntries(Object.entries(paper).filter(([k]) => !['X', 'S', 'use'].includes(k))));
 D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', start) : start();
