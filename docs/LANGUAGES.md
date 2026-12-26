@@ -17,7 +17,9 @@ one we would have to train, and most of this page is about that.
 ## In short
 
 - **Subtitles come first, for everybody, and they work.** All six episodes have Spanish, one small text each in `words/`. Drafts: a Spanish speaker should
-  read them, above all the jokes (Gary's sneeze is "a thousand" in English and "ochocientos" in Spanish, because of achú). Voices follow one language at
+  read them, above all the jokes (Gary's sneeze is "a thousand" in English and "ochocientos" in Spanish, because of achú).
+- **How a draft gets checked:** `node review.mjs es` makes one page to send to a speaker. They correct it beside the show and send back a small text file,
+  and `node review.mjs --take FILE` puts it in. The words on the page itself are Spanish, another language needs them translated in `review.html`. Voices follow one language at
   a time, made from that same text. No voice has to exist before a language can join.
 - **Voices need a new voice model per language,** about 1 MB each. Ours, Chotu-TTS by KingNish, only learned English.
 - **The show needs no dictionary on chain.** Our episodes already carry the sounds of every line. A dictionary is used while making an episode,

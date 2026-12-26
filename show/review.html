@@ -1,0 +1,77 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doge Park en español: revisión</title>
+<style>
+:root{--bg:#fbf6ea;--card:#fff;--ink:#2e2333;--soft:#6f6375;--line:#e6dcc8;--gold:#ffd23f;--mark:#fff3c4;--warn:#a34700;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1722;--card:#272030;--ink:#f3ecf5;--soft:#b3a6ba;--line:#40364b;--mark:#453a1c;--warn:#ffb070}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main,header{max-width:1180px;margin:auto;padding:0 16px}header{padding-top:28px}h1{font-size:28px;line-height:1.15;margin:0 0 10px}h2{font-size:20px;margin:28px 0 8px}h3{font-size:14px;color:var(--soft);font-weight:600;margin:22px 0 6px}
+p{max-width:68ch;margin:0 0 10px}.soft{color:var(--soft);font-size:14px}ul{margin:0 0 12px;padding-left:20px;max-width:68ch}li{margin:3px 0}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}button:hover{border-color:var(--soft)}button.main{background:var(--gold);border-color:var(--gold);color:#2e2333;font-weight:600}:focus-visible{outline:3px solid #3a8fd0;outline-offset:1px}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}nav div{max-width:1180px;margin:auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}nav button{white-space:nowrap}nav button[aria-current=true]{background:var(--ink);color:var(--bg)}nav b{font-weight:600;color:var(--warn)}nav [aria-current=true] b{color:inherit}
+.stage{position:sticky;top:57px;z-index:2;background:var(--bg);padding:8px 0}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#17131c;display:block}
+@media(min-width:900px){.cols{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}.stage{order:2;top:70px}}@media(max-width:899px){.stage iframe{max-height:34vh}}
+.row{display:grid;grid-template-columns:44px 1fr 1fr 44px;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);align-items:start}.row.sign{grid-template-columns:1fr 1fr 44px}
+.row>button{padding:0;width:44px;min-height:40px}.who{display:block;font-size:13px;color:var(--soft)}.en{padding-top:3px;overflow-wrap:anywhere}
+textarea,input{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:none;display:block}textarea.changed{background:var(--mark);border-color:var(--gold)}.note{margin-top:6px}.hint{font-size:13px;color:var(--warn);margin-top:3px}
+@media(max-width:600px){.row{grid-template-columns:44px 1fr 44px}.row .to{grid-column:1/-1}.row.sign{grid-template-columns:1fr 44px}.row>.n{grid-row:1;grid-column:-2}}
+footer{position:sticky;bottom:0;z-index:3;background:var(--card);border-top:1px solid var(--line)}footer div{max-width:1180px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}footer span{margin-right:auto;flex:1 1 90px}@media(max-width:600px){footer div{flex-wrap:nowrap;gap:8px}footer span{font-size:14px;line-height:1.2}footer button{padding:8px 11px;white-space:nowrap}}
+.end{margin:32px 0 60px;display:grid;gap:10px;max-width:68ch}
+</style>
+<header><h1>Doge Park en español: ¿nos ayudas a revisarlo?</h1>
+<p>Doge Park es una caricatura de perritos en Dogecoin. Esta traducción es un borrador que ningún hispanohablante ha leído todavía. Corrige lo que suene raro y, sobre todo, <strong>haz que los chistes den risa</strong>. No hace falta que sea literal.</p>
+<ul><li>Escribe directamente en el español. Lo que cambies se pone amarillo.</li><li>▶ muestra ese momento en la caricatura, con tus cambios.</li><li>✎ sirve para dejar un comentario.</li><li>Los personajes hablan casi siempre en minúsculas. Lo que gritan va en MAYÚSCULAS.</li><li>Buscamos un español que se entienda en toda Latinoamérica.</li><li>Doge habla mal a propósito («tanta caída»). Cheems mete una M donde no va («homla»).</li></ul>
+<p>Todo se guarda en este navegador. Al terminar, pulsa <strong>Guardar archivo</strong> y mándaselo a quien te pasó esta página.</p>
+<p class="soft" lang="en">In English: fix the Spanish on the right, press ▶ to see it in the show, then press “Guardar archivo” and send that file back.</p></header>
+<nav aria-label="Episodios"><div id="tabs"></div></nav>
+<main><div class="cols"><div class="stage" id="stage"><iframe id="show" title="Doge Park" allow="autoplay"></iframe></div><div id="list"></div></div>
+<section class="end"><h2>Para terminar</h2><label>Tu nombre o apodo, si quieres que te demos crédito<input id="by" maxlength="60" autocomplete="off"></label><label>Algo más que quieras decir<textarea id="all" rows="3"></textarea></label></section></main>
+<footer><div><span id="sum" role="status"></span><button id="copy">Copiar</button><button id="save" class="main">Guardar archivo</button></div></footer>
+<script>
+const D = /*DATA*/null;
+const $ = (id) => document.getElementById(id), KEY = 'dogepark-review-' + D.code, lengthOf = (0, eval)('const CJK = /[\\u3040-\\u30ff\\u3400-\\u9fff\\uff00-\\uffef\\u3000-\\u303f]/; (' + D.length + ')');
+const make = (tag, set = {}, ...kids) => { const e = Object.assign(document.createElement(tag), set); e.append(...kids); return e; }, one = (s) => s.replace(/\s+/g, ' ').trim();
+let kept = {}; try { kept = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* a private window keeps nothing */ }
+kept.new ??= {}; kept.old ??= {}; kept.note ??= {}; let open = D.shows[0].key, loaded = '';
+// Everything that can be corrected, once. The old text is part of it, so a newer page never mixes up two versions
+const items = [...D.shows.flatMap((s) => [...s.lines.map((l, i) => ({ in: s.key, kind: 'line', key: String(i + 1), was: l.to, ...l })), ...s.signs.map(([k, v]) => ({ in: s.key, kind: 'sign', key: k, en: k, was: v }))]), ...D.common.map(([k, v]) => ({ in: '*', kind: 'sign', key: k, en: k, was: v }))];
+for (const it of items) { it.id = `[${it.in}] ${it.kind} ${it.key}`; if (kept.new[it.id] !== undefined && kept.old[it.id] !== it.was) { kept.note[it.id] = one(`${kept.note[it.id] || ''} (antes: ${kept.new[it.id]})`); delete kept.new[it.id]; } }
+const now = (it) => one(kept.new[it.id] ?? '') || it.was, touched = () => items.filter((it) => now(it) !== it.was || one(kept.note[it.id] || ''));
+const NOTES = { 'younggary: a-THOU!!': 'En inglés el estornudo suena como «a thousand» (mil). Aquí es «ochocientos».', 'younggary: for-EVER!!': 'El estornudo suena como «forever» (para siempre).', 'rug: gambling has carpet.': 'Los casinos tienen alfombra.', 'CAT WIZERD': 'Toby lo escribió mal en su dibujo.', 'doge: bird.': 'Doge solo ve un pájaro.', 'doge: no more chart. very touch grass.': '«Touch grass»: sal de internet y ve afuera.', 'LONG': 'Está en la camiseta de Elong Mutt.', 'DRIVE': 'DRIVE y THRU son un solo letrero de dos líneas.', 'OUT OF': 'OUT OF y ORDER son un solo letrero de dos líneas.', 'boof': 'Nombre en una media de Navidad.' };
+
+function keep() { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch { /* nothing to do about it */ } tell(); }
+function tell() { const n = touched().length; $('sum').textContent = n === 0 ? 'Sin cambios todavía' : n === 1 ? '1 cambio o comentario' : `${n} cambios y comentarios`; for (const b of $('tabs').children) { const k = touched().filter((it) => it.in === b.value).length; b.lastChild.textContent = k ? ` ${k}` : ''; } }
+const fit = (a) => { a.style.height = 'auto'; a.style.height = a.scrollHeight + 2 + 'px'; };
+function row(it) {
+  const box = make('div', { className: `row ${it.kind}` }), area = make('textarea', { rows: 1, value: kept.new[it.id] ?? it.was, spellcheck: true, lang: D.code }), hint = make('div', { className: 'hint', hidden: true }), note = make('textarea', { rows: 1, className: 'note', placeholder: 'Tu comentario', value: kept.note[it.id] || '', hidden: !kept.note[it.id] });
+  area.setAttribute('aria-label', `Español: ${it.en}`); note.setAttribute('aria-label', `Comentario: ${it.en}`);
+  const look = () => { area.classList.toggle('changed', now(it) !== it.was); const quick = it.kind === 'line' && now(it) !== it.was && lengthOf(now(it)) / it.long > 21, wide = it.kind === 'sign' && now(it) !== it.was && now(it).length > Math.max(it.en.length * 1.4, it.was.length); hint.hidden = !quick && !wide; hint.textContent = quick ? `Es mucho para leer en ${it.long.toLocaleString('es')} s` : 'Es largo para este letrero, saldrá más pequeño'; fit(area); };
+  area.oninput = () => { if (one(area.value) && one(area.value) !== it.was) { kept.new[it.id] = area.value; kept.old[it.id] = it.was; } else { delete kept.new[it.id]; delete kept.old[it.id]; } look(); keep(); };
+  area.onblur = () => { if (!one(area.value)) { area.value = it.was; look(); } }; note.oninput = () => { kept.note[it.id] = note.value; fit(note); keep(); };
+  const en = make('div', { className: 'en' }), said = make('span', { textContent: it.en, lang: 'en' }), more = NOTES[it.kind === 'line' ? `${it.who}: ${it.en}` : it.en]; if (it.kind === 'line') en.append(make('span', { className: 'who', textContent: it.who + (it.thinks ? ' (piensa)' : '') })); en.append(said); if (more) en.append(make('div', { className: 'soft', textContent: more }));
+  const pen = make('button', { className: 'n', textContent: '✎', title: 'Comentar', onclick: () => { note.hidden = !note.hidden; if (!note.hidden) { fit(note); note.focus(); } } }); pen.setAttribute('aria-label', `Comentar: ${it.en}`);
+  if (it.kind === 'line') { const see = make('button', { textContent: '▶', title: 'Ver este momento', onclick: () => play(it) }); see.setAttribute('aria-label', `Ver: ${it.en}`); box.append(see); }
+  box.append(en, make('div', { className: 'to' }, area, hint, note), pen); box.look = () => { look(); if (!note.hidden) fit(note); }; return box;
+}
+function draw() {
+  const list = $('list'), mine = items.filter((it) => it.in === open), lines = mine.filter((it) => it.kind === 'line'), signs = mine.filter((it) => it.kind === 'sign'); list.replaceChildren(); $('stage').hidden = open === '*';
+  if (lines.length) { list.append(make('h2', { textContent: 'Lo que dicen' })); for (const it of lines) { if (it.head) list.append(make('h3', { textContent: it.head, lang: 'en' })); list.append(row(it)); } }
+  if (signs.length) { list.append(make('h2', { textContent: open === '*' ? 'Letreros que salen en varios episodios' : 'Título, tarjetas y letreros' })); if (signs.some((s) => s.key.includes('#'))) list.append(make('p', { className: 'soft', textContent: '# es un número que cambia. Déjalo donde vaya.' })); signs.forEach((it) => list.append(row(it))); }
+  for (const e of list.children) e.look?.(); for (const b of $('tabs').children) b.setAttribute('aria-current', b.value === open); tell(); if (open !== '*') ready();
+}
+// The show itself, with the corrections in it
+const safe = (s) => s.replace(/<\/script/gi, '<\\/script');
+function wordsNow(key) { return `language ${D.code} ${D.language}\n${items.filter((it) => it.kind === 'sign' && (it.in === key || it.in === '*')).map((it) => `${it.key} = ${now(it)}`).join('\n')}\n${items.filter((it) => it.kind === 'line' && it.in === key).map((it) => `${it.who}: ${now(it)}`).join('\n')}`; }
+function ready() {
+  const s = D.shows.find((q) => q.key === open), text = wordsNow(open); if (loaded === open + text) return Promise.resolve($('show').contentWindow.park); loaded = open + text;
+  const frame = $('show'), html = `<!doctype html><meta charset=utf-8><body><script>${safe(D.engine)}<\/script>${Object.entries(D.packs).map(([n, c]) => `<script type="text/doge-pack" id="${n}">${safe(c)}<\/script>`).join('')}<script type="text/dogepark-words">\n${safe(text)}\n<\/script><script type="text/dogepark">\n${safe(s.script)}\n<\/script>`;
+  return new Promise((done) => { frame.onload = () => { const wait = () => { const park = frame.contentWindow?.park; if (loaded !== open + text) return done(null); if (!park?.up) return setTimeout(wait, 60); park.language = D.code; done(park); }; wait(); }; frame.srcdoc = html; });
+}
+async function play(it) { const park = await ready(); park?.play(Math.max(0, it.at - 1)); }
+
+for (const s of D.shows) $('tabs').append(make('button', { value: s.key, onclick: () => go(s.key) }, s.title, make('b'))); $('tabs').append(make('button', { value: '*', onclick: () => go('*') }, 'Letreros comunes', make('b')));
+function go(key) { open = key; draw(); const top = document.querySelector('nav').getBoundingClientRect().top; if (top <= 0) scrollTo({ top: document.querySelector('main').offsetTop - 60 }); }
+for (const id of ['by', 'all']) { $(id).value = kept[id] || ''; $(id).oninput = () => { kept[id] = $(id).value; keep(); }; }
+const result = () => [`Doge Park corrections`, `language ${D.code}`, ...['by', 'all'].filter((k) => one(kept[k] || '')).map((k) => `${k === 'by' ? 'by' : 'note'}: ${one(kept[k])}`), '', ...touched().flatMap((it) => [it.id, `- ${it.was}`, ...(now(it) !== it.was ? [`+ ${now(it)}`] : []), ...(one(kept.note[it.id] || '') ? [`? ${one(kept.note[it.id])}`] : []), ''])].join('\n');
+$('save').onclick = () => { const a = make('a', { href: URL.createObjectURL(new Blob([result()], { type: 'text/plain' })), download: `doge-park-${D.code}-correcciones.txt` }); document.body.append(a); a.click(); a.remove(); $('sum').textContent = 'Guardado. Manda ese archivo a quien te pasó esta página.'; };
+$('copy').onclick = async () => { const text = result(); try { await navigator.clipboard.writeText(text); } catch { const t = make('textarea', { value: text }); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } $('sum').textContent = 'Copiado. Pégalo en un mensaje.'; };
+addEventListener('resize', () => { for (const e of $('list').children) e.look?.(); }); draw();
+</script></html>

@@ -43,7 +43,8 @@ node check.mjs examples/one-letter.park examples/postie.js    says what would no
 - [docs/PACKS.md](docs/PACKS.md) making characters, places and things
 - [docs/LANGUAGES.md](docs/LANGUAGES.md) the plan for Spanish, Japanese and other languages
 - `show/words/` episodes in other languages. **Speak one? This is the easiest way to help:** copy `mars.es.words`, write every line in your language, try it with
-  `node play.mjs show/episodes/mars.park my.fr.words`, check it with `node check.mjs` and the same two files
+  `node play.mjs show/episodes/mars.park my.fr.words`, check it with `node check.mjs` and the same two files. To correct one that is there, `node review.mjs es` makes a page with
+  English and Spanish side by side and the show next to it, no code needed
 - `community/` what people made: `episodes/`, `packs/`, `storylines/`
 - `examples/` one of each · `show/` the engine, our packs, episodes and fill-in templates, and how lines are spoken (`voice/`)
 
