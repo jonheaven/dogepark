@@ -42,6 +42,41 @@
       "dubs": []
     },
     {
+      "key": "nothing-happened",
+      "name": "Breaking: Nothing Happened",
+      "what": "A teacher says one doge is one doge. An intern puts her coffee down on the wrong button, and by evening the central bank has printed four trillion dollars, just in case.",
+      "line": "Nothing happened today. The whole country panicked about it.",
+      "length": "3:08",
+      "made": 7,
+      "packs": [
+        "town",
+        "news",
+        "power",
+        "beyond",
+        "xmas",
+        "nosy",
+        "everyday"
+      ],
+      "dubs": []
+    },
+    {
+      "key": "tunnel-to-the-moon",
+      "name": "The Tunnel to the Moon",
+      "what": "The crypto channel says the moon is down, so Bork digs. Doge only wanted his ball back. They hit Hell first, then Heaven, then the Moon.",
+      "line": "Bork dug for the moon. He hit Hell first.",
+      "length": "3:07",
+      "made": 8,
+      "packs": [
+        "beyond",
+        "news",
+        "town",
+        "mars",
+        "xmas",
+        "power"
+      ],
+      "dubs": []
+    },
+    {
       "key": "long-term-investor",
       "name": "Long-Term Investor",
       "what": "The quiet life of a day trader who started at noon.",

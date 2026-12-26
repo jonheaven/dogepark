@@ -41,6 +41,10 @@ make it different from other cartoons:
     whole world over any place (hell, heaven, space, earthquake, glitch, dream), to zoom, to show a live picture in the corner and to cut with a sound.
     Every old script plays exactly as before: all of it is off until a script asks for it. `open/examples/to-the-moon.park` shows all of it.
     The places are full of small things to pause for (a hidden Zorb in each, `1 Đ = 1 Đ`, OP_RETURN "do not return"), and never a real brand or name.
+11. **Two episodes to show the toolkit off (26 December 2026).** **Breaking: Nothing Happened** (a teacher says one doge is one doge, an intern
+    puts her coffee on the wrong button, and the central bank prints four trillion dollars just in case) and **The Tunnel to the Moon** (Bork digs
+    for the moon, Doge digs for his ball, they hit Hell, pass Heaven and land on the Moon). Writing them found three rough edges, now smoothed:
+    new lines are measured before the build, `fx off` really ends every effect, and the build stops when an episode uses a pack it does not list.
 
 ## Tools around the show (26 December 2026)
 
@@ -51,6 +55,9 @@ make it different from other cartoons:
   and Save clip for X (9:16 or 16:9, recorded in the browser). /dogepark/ai has the News Desk. /dogepark/translate is the Translation & Review Desk.
   /dogepark/all has the drafts board: unranked, newest first, apart from the chain list. public/dogepark-prompt.json sets a topical weekly prompt.
 - The Spanish voice is also a 572 KB add-on (`scripts/chotu-es/addon.mjs`) that borrows the 442 KB it shares with the English voice on chain.
+- `node scripts/dogepark/frames.mjs EPISODE 12 40.5 "one x"` saves pictures of chosen moments (a time, or while somebody says those words) to check the
+  framing without watching it all. Without times it lists every line with its time. `--voice` uses the voiced page.
+- An episode page carries only the packs its registry entry lists. build.mjs stops when a script uses a place, person, thing or sound from another pack.
 
 ## What was decided, and why
 

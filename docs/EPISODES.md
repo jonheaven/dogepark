@@ -443,16 +443,16 @@ They do not take time by themselves (add `wait`), and `over 2` makes the moving 
 | `pace 1.2` | how fast it all goes |
 | `crowd blank` | how the crowd looks |
 | `sides THE PLAN \| THE TUESDAY` | names for the halves of scene split |
-| `ride doge rocketship` | rides along on a thing, wherever it goes |
+| `ride doge couch` | rides along on a thing, wherever it goes |
 | `dismount doge` | gets off whatever it rides |
-| `glide rocketship 1100 -900 over 2` | anybody or anything slides there, smooth |
-| `arc rocketship 2000 -1200 over 3` | flies there in a curve |
+| `glide couch 1300 -600 over 2` | anybody or anything slides there, smooth |
+| `arc doge 1400 -300 over 2` | flies there in a curve |
 | `spin doge 720 over 1` | turns round, in degrees |
 | `scale doge 3.5 over 1` | bigger or smaller, over time |
 | `float angel` | hovers, like a ghost or an angel |
 | `ghost doge .6` | see-through |
 | `aura devil hell` | a glow around somebody |
-| `emit fire at rocketship` | paper bits coming out of something |
+| `emit fire at couch` | paper bits coming out of something |
 | `fx hell` | a whole world over any place |
 | `zoom doge over .4` | the camera goes close on somebody, smooth |
 | `pip lunar LIVE FROM THE MOON` | a small live picture of another place |

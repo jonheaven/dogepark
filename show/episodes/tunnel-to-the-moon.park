@@ -1,0 +1,306 @@
+title The Tunnel to the Moon
+credit no moons were dug. one ball was found.
+pace 1.2
+
+# Cold open. The Moon, later. Somebody is very sure of himself
+scene lunar
+music hush
+bork at 560 right
+bork floats
+bork proud
+floof at 920 left
+floof worried
+camera wide
+bork: i TOLD you. the moon was down.
+floof: bork. we flew UP.
+bork blank
+wait .6
+bork: ...after we dug down.
++narrator: six hours earlier.
+card six hours earlier
+
+scene title
+music theme
+wait 4.2
+sound jingle
+wait .4
+
+# Act 1. The news says one thing. The other news says the opposite, louder
+scene newsroom
+music newsdesk
+anchor at desk
+anchor deadpan
+prop chyron at 800
+prop chyron says SCIENCE|THE MOON IS STILL UP
+prop chyron ticker MOON: STILL UP  ///  SKY: ALSO UP  ///  GROUND: DOWN, AS USUAL  ///
+camera wide
+anchor: good evening. the moon is still up.
+anchor: scientists say it isn't going anywhere.
+sting scratch
+
+scene cryptotv
+music godcandle
+shill at desk
+shill hype
+sound airhorn
+camera wide
+shill: THEY LIED TO YOU!!
+shill: THE MOON IS NOT UP!!
+zoom shill over .3
+shill: IT'S DOWN!! DIG!!
+emit confetti at shill 0 -260
+sound airhorn
+wait .4
+
+# Act 2. The park. Two dogs dig for two different reasons
+scene park
+music stroll
+doge at 700 right
+doge holds shovel
+doge calm
+floof at 260 right
+floof hopeful
+camera wide
+bork at 1800 left
+bork wears cap
+bork holds phone
+bork runs 1050
+wait bork
+bork: DOGE! THE MOON IS DOWN!
+doge looks bork
+doge: ball.
+bork confused
+bork: what?
+doge: buried ball. digging.
+floof: what if you dig to the moon?
+bork starry
+bork: two birds. one shovel.
+sound dig
+emit smoke 700 640
+shake 1
+wait .6
+sound dig
+shake 1
+wait .6
+emit off
+fade out over .6
+
+# Act 3. Under the park. Somebody was here first
+scene tunnels
+fade in over .6
+music hush
+doge at 480 right
+doge holds shovel
+doge calm
+bork at 760 right
+bork wears cap
+bork hype
+floof at 1000 left
+floof hopeful
+camera wide
+narrator: four hours later, they had dug eleven meters.
+narrator: the moon is three hundred eighty thousand kilometers away.
+wait .4
+narrator: up.
+bork: i can feel it. it's close.
+floof: bork, there's a golden bone.
+bork: no time. moon.
+floof: and a little wallet that says seed.
+bork: NO TIME. MOON.
+tinfoil at 1800 left
+tinfoil walks 1300
+wait tinfoil
+tinfoil suspicious
+tinfoil: who is digging in my tunnels?
+bork takes
+tinfoil: i dug these in 2014. to escape the chart.
+floof: did it work?
+tinfoil hollow
+tinfoil: it followed me down here.
+wait .5
+tinfoil: whatever you do, don't dig straight down.
+doge looks down
+wait .4
+sound dig
+wait .3
+sound rumble
+fx earthquake
+doge blank
+doge: oops.
+wait .3
+fx hell
+sound thunder
+wait .8
+sting hell
+
+# Act 4. Downstairs. It is run like a small business
+scene hell
+fx off
+music inferno
+prop throne at 1220
+devil on throne
+devil smug
+doge at 360 right
+doge holds shovel
+bork at 560 right
+bork wears cap
+bork shock
+floof at 170 right
+floof scared
+emit embers 800 720
+camera wide
+devil: welcome downstairs. please take a number.
+scale devil 1.7 over .6
+devil glows hell
+sound thunder
+shake 1.5
+poster
+wait .4
+bork screams
+bork: THIS IS NOT THE MOON!
+devil: no. but the signal is great.
+devil: the only movie is the chart.
+floof: what did everybody do?
+devil: sold at the bottom.
+camera close bork over .3
+bork gulp
+bork thinks: eleven times. i sold the bottom eleven times.
+bork: never heard of it.
+camera wide over .3
+devil: the exit fee is everything you own.
+doge looks devil
+doge paws up
+doge: shovel.
+devil deadpan
+wait .6
+devil: ...keep the shovel.
+prop button at 700
+floof walks 650
+wait floof
+floof hopeful
+floof: what does this button do?
+devil shock
+devil: DO NOT PRESS THE-
+prop button pressed 1
+sound alarm
+prop rocketship at 520
+sound boing
+wait .4
+ride doge rocketship
+ride bork rocketship -120 -30
+ride floof rocketship 120 -30
+prop rocketship fire 1
+emit fire at rocketship 0 0
+emit smoke at rocketship 0 0
+countdown 3
+sound launch
+shake 2
+arc rocketship 1500 -1500 400 over 1.6
+wait 1.6
+emit off
+sting heaven
+
+# Act 5. Upstairs. Diamond paws only
+scene heaven
+fx off
+music hope
+angel at 1150 left
+angel floats
+angel glows holy
+angel holds document
+angel calm
+prop rocketship at 520
+prop rocketship size .85
+ride doge rocketship
+ride bork rocketship -120 -30
+ride floof rocketship 120 -30
+bork wears cap
+doge happy
+camera wide
+angel: welcome upstairs. diamond paws only.
+bork hype
+bork: I NEVER SOLD!
+angel looks bork
+angel: eleven times. at the bottom.
+bork gulp
+angel looks doge
+angel: you. one doge, since 2013?
+doge: yes.
+angel: never sold. never checked. never bragged.
+angel glad
+angel: there is a seat for you. by the gate.
+doge looks bork
+wait .4
+doge looks floof
+wait .4
+doge: friends first.
+angel teary
+music off
+wait 1.4
+music hope
+angel: the moon is that way. tell it hi.
+emit hearts at angel 0 -80
+sound sparkle
+prop rocketship fire 1
+emit fire at rocketship 0 0
+arc rocketship 1800 -1100 300 over 1.6
+wait 1.6
+emit off
+fx heaven
+wait .3
+
+# Act 6. The Moon. Low gravity, high rent
+scene lunar
+fx off
+music mars
+prop rocketship at 900 -1100
+ride doge rocketship
+ride bork rocketship -120 -30
+ride floof rocketship 120 -30
+emit fire at rocketship 0 0
+glide rocketship 900 0 over 1.6
+camera wide
+wait 1.7
+emit off
+prop rocketship fire 0
+dismount doge
+dismount bork
+dismount floof
+doge at 680 right
+bork at 420 right
+floof at 1130 left
+bork floats
+sound airlock
+bork paws up
+bork: WE MADE IT! THE MOON!
+bork plants flag
+pip newsroom LIVE: DOGE PARK NEWS
+narrator: back home, the news had an update.
+narrator: the moon is still up. three dogs confirm.
+pip off
+bork proud
+bork: i TOLD you. the moon was down.
+floof: bork. we flew UP.
+bork blank
+wait .6
+bork: ...after we dug down.
+zorb at 1800 left
+zorb walks 1430
+wait zorb
+zorb happy
+zorb: hello, neighbours. crater is four doge a night.
+floof: you live here?
+zorb: mars got expensive.
+zorb: also, this fell from the sky. 2013.
+prop ball at 1390 -120
+arc ball 720 -98 220 over 1
+wait 1
+doge takes
+doge starry
+doge: ball.
+sound squeak
+wait 1.2
+
+scene end
+music theme
+wait 5
