@@ -28,6 +28,9 @@ With [Node](https://nodejs.org) 20 or newer, and nothing else to install:
 ```
 node play.mjs examples/one-letter.park examples/postie.js     makes one-letter.html, open it and press play
 node play.mjs --meet examples/postie.js                       your character next to Doge, with every face
+node play.mjs examples/to-the-moon.park                       rockets, fire, hell, heaven and the Moon: every big move in one
+node play.mjs show/episodes/mars.park                         with real voices (downloads the open voice library once, 1 MB)
+node play.mjs show/episodes/mars.park --mumble                no download, the old paper mumble
 node check.mjs examples/one-letter.park examples/postie.js    says what would not play or does not fit the style
 ```
 

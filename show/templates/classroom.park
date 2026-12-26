@@ -1,0 +1,26 @@
+# THE CLASSROOM : somebody explains it to children. The children understand it better. Packs: town.
+# The teacher wants to sound smart, THEREFORE he draws it, BUT the smallest one asks the real question.
+title ______
+
+scene classroom
+music cozy
+teacher at desk
+teacher holds pointer
+floof at 120
+floof sits
+bork at 380
+bork sits
+sound schoolbell
+teacher: children. today, (THE BIG WORD).
+teacher: (what he thinks it means)
+floof: (the question nobody can answer)
+teacher worried
+prop chalkboard says (THE LESSON)|(LINE TWO)|(LINE THREE)
+wait .5
+bork: (the thing a child says that is true)
+teacher hollow
+wait .8
+
+scene end
+music theme
+wait 5

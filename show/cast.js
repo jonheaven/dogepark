@@ -25,7 +25,18 @@ const NOSE = both([[0, -8], [11, -7], [12, 1], [0, 9]]);
 // Lettering stays readable when the puppet is turned round
 export const read = (text, x, y, size, colour, p) => at(x, y, () => words(text, 0, 0, size, colour, { high: 0 }), 0, p.dir < 0 ? -1 : 1, 1);
 
+// What one doll can become with a word: it floats, it is a ghost, it glows. Nothing changes for a doll without them
+const AURA = { gold: '#ffd75e', holy: '#fff2b0', hell: '#ff4a1a', neon: '#ff4fd8', green: '#7cff6b', blue: '#5fc8ff' };
 export function doll(c, p) {
+  if (!p.float && !p.ghost && !p.aura) return puppet(c, p);
+  X.save(); const f = p.float || 0, s = p.size || 1, y = p.y - f * (40 + sin(p.T * 2.2) * 14) * s;
+  if (p.aura) { const col = AURA[p.aura] || p.aura, k = 1 + sin(p.T * 3) * .06, g = X.createRadialGradient(p.x, 720 + y - 110 * s, 10, p.x, 720 + y - 110 * s, 210 * s * k); g.addColorStop(0, col + 'cc'); g.addColorStop(.5, col + '55'); g.addColorStop(1, col + '00'); X.fillStyle = g; X.fillRect(p.x - 260 * s, 720 + y - 360 * s, 520 * s, 520 * s); }
+  if (f) { X.fillStyle = 'rgba(35,15,30,.1)'; X.beginPath(); X.ellipse(p.x + 4, 722 + p.y, 50 * s / (1 + f * .4), 9 * s, 0, 0, TAU); X.fill(); }
+  if (p.ghost) X.globalAlpha *= 1 - clampG(p.ghost) * .7;
+  puppet(c, { ...p, y, shade: 0, host: p.host || (f ? 1 : 0) }); X.restore();
+}
+const clampG = (k) => Math.max(0, Math.min(1, k));
+function puppet(c, p) {
   if (c.draw) return c.draw(p, c);
   p.clothes = [...(c.wear || []), ...(p.wear ? p.wear.split(' ') : [])].map((w) => known('wear', w)).filter(Boolean);
   const T = p.T, step = p.walk ? T * (p.run ? 17 : 9.5) * (p.gravity || 1) ** .5 : 0, swing = p.walk ? sin(step) : 0, g = p.gravity || 1, dance = p.dance ? T * 9.2 : 0, big = (c.big || 1) * 1.2, sit = p.body === 1 ? 1 : 0, breath = sin(T * 2.6 + p.x) * .012;
@@ -139,5 +150,5 @@ export const look = (st, n, t, now = t) => { // everything a puppet needs to kno
   else if (!speaks && t - told > 1.6 && hash(floorT(t, .8) + n.length * 3) > .7) px = aim > 0 ? -.6 : .7;
   const k = j ? (t - j.t) / j.long : 0, at_ = st.where(n, now);
   return { T: t, x: at_.x, y: at_.y, turn: at_.turn, size: at_.size, host: at_.host, wear: g('wear', ''), gravity: KIT.scenes[st.last('scene', t)?.v.name]?.gravity || 1, z: g('z', 2), dir: g('dir', 1), body: g('body'), walk: !!w, run: g('run'), a0: g('a0', .12), a1: g('a1', .12), busy: g('busy', ''), item: g('item', ''), dance: g('dance'), tilt: g('tilt'), px, lean, felt: t - g('felt', -9), extra: g('extra', ''), py: g('py'), talk, jump: j ? sin(k * PI) * j.high : 0,
-    lid: g('lid', m[0]), brow: g('brow', m[1]), smile: g('smile', m[2]), open: g('open', m[3]), ears: g('ears', m[4]), pupil: g('pupil', m[5]), joy: g('joy', m[6]), tears: g('tears', m[7]), red: g('red') };
+    lid: g('lid', m[0]), brow: g('brow', m[1]), smile: g('smile', m[2]), open: g('open', m[3]), ears: g('ears', m[4]), pupil: g('pupil', m[5]), joy: g('joy', m[6]), tears: g('tears', m[7]), red: g('red'), float: g('float'), ghost: g('ghost'), aura: g('aura', '') };
 };

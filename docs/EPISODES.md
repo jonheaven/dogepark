@@ -184,6 +184,23 @@ doge: la luna ya subió.
 - `younggary`: Gary in 1998, far too much hair. Only for long ago
 - `broker`: a polite voice on the phone
 - `duck`: cannot be bought. Quacks at most
+- `anchor`: the news anchor. Calm through everything, deadpan
+- `shill`: the crypto channel host: neon shades, gold chain, everything is 1000x
+- `podbro`: the podcast host. Three hours on everything
+- `intern`: small, carries the coffee, actually runs the show
+- `senator`: an old senator who asks what a wallet is
+- `judge`: the judge, in a robe
+- `banker`: the central banker. Controls money, not his face
+- `ceo`: a tech CEO in a black turtleneck
+- `whale`: the whale: big, top hat, monocle. Moves markets
+- `general`: a general who confirms nothing
+- `detective`: the on-chain detective: trench coat, hat, follows the coins. Give him `holds magnifier`
+- `tinfoil`: tin-foil hat. Right half the time
+- `normie`: only wanted eggs
+- `influencer`: films everything with `holds selfie`
+- `teacher`: the teacher. Glasses, vest, `holds pointer`
+- `devil`: runs Hell like a small business. Horns and cape
+- `angel`: upstairs management. Halo and wings, kind and tired
 
 Any new name becomes a new shibe with its own colours: `barry at 700`. A number makes a twin: `doge2 at 1200`.
 
@@ -221,13 +238,16 @@ side look, `doge screams` a scream with the face.
 | `rug gets off` | gets off |
 | `doge enters rocket` | goes in by the door |
 | `doge exits rocket` | comes out of the door |
+| `angel floats` | hovers off the ground |
+| `doge ghosts .6` | goes see-through |
+| `devil glows hell` | a glow around him |
 | `doge tilts 8` | leans over |
 | `doge size 2` | 1 is normal |
 | `doge turns 90` | in degrees |
 | `doge rises 200 over 1` | off the ground |
 | `doge stays behind` | behind or in front of things |
 
-Paws: `down` `up` `wave` `type` `pat` `shrug` `hold`. Can hold: `phone` `coin` `fries` `burger` `coffee` `broom` `eggnog` `potatoes` `ketchup` `leash` `ball` `treat` `flower` `peppermill` `spoon` `receiver` `dustpan` `fish`. Can wear: `tie` `tag` `shades` `cap` `beanie` `helmet` `antennae` `apron` `uniform` `visor` `headset` `tophat` `hoodie` `tired` `hoodies` `blazer` `argyle` `glasses` `shawl` `bun` `scarf` `santa` `firstday` `bow` `dress` `cone` `rounds` `itch` `ventcollar` `drumstick` `dusty` `bighair` `widetie` (or `nothing`). `looks` takes a name, or left, right, up, down, away, us.
+Paws: `down` `up` `wave` `type` `pat` `shrug` `hold`. Can hold: `phone` `coin` `fries` `burger` `coffee` `broom` `eggnog` `potatoes` `ketchup` `leash` `ball` `treat` `flower` `peppermill` `spoon` `receiver` `dustpan` `fish` `mic` `zap` `coffees` `gavel` `document` `cash` `magnifier` `selfie` `groceries` `pointer` `beans` `pitchfork` `harp` `shovel`. Can wear: `tie` `tag` `shades` `cap` `beanie` `helmet` `antennae` `apron` `uniform` `visor` `headset` `tophat` `hoodie` `tired` `hoodies` `blazer` `argyle` `glasses` `shawl` `bun` `scarf` `santa` `firstday` `bow` `dress` `cone` `rounds` `itch` `ventcollar` `drumstick` `dusty` `bighair` `widetie` `swoop` `suit` `hype` `chain` `neonshades` `podset` `zip` `lanyard` `pinstripe` `flagpin` `silver` `robe` `specs` `turtleneck` `topper` `monocle` `medals` `beret` `trench` `fedora` `foilhat` `vest` `sweater` `crop` `bigshades` `halfmoons` `bald` `horns` `halo` `wings` `crown` `cape` (or `nothing`). `looks` takes a name, or left, right, up, down, away, us.
 `plants flag` puts a flag down. Doors: only rocket and base.
 
 ## Places: `scene room night`
@@ -271,6 +291,23 @@ Only the words listed behind a place work there. Anywhere else, use an effect on
 - `mall` (can add `night`): three shops and a sign that says still open
 - `ceiling` (can add `dark`): the house cut open: a vent on top, the dinner room under it. In the vent: `toby size .8` and `toby rises 387 over .01`. At the table: `size .6` and `rises -48`
 - `office98`: a brown office in 1998, for `paper old`: a desk with a phone, a fat computer
+- `newsroom` (can add `night`): Doge Park News: a big screen, two clocks (HERE and MARS) and the anchor desk. `anchor at desk`. Add `prop chyron` for the bar at the bottom
+- `cryptotv` (can add `dump`): the loud crypto channel: a wall of candles, 1000X in neon, rockets, a hype desk and a crawl that never says anything good. `shill at desk`. `scene cryptotv dump` turns it all red
+- `podcast`: foam walls, two big microphones, ON AIR. Two at 560 and 1040, or one `at desk`
+- `podium`: the press room: blue curtain, seal, flags, a podium. `senator at desk` stands behind it
+- `court`: the courtroom. `judge at desk` sits up high behind the bench. Witness box at the right
+- `hearing`: a congressional hearing: senators behind a long dais (`senator at desk` is the chair, at 600), the witness table at the right, so put the witness at 1380
+- `fed` (can add `night`): the central bank: marble, THE RATE on a dial, a long board table. `banker at desk`. Add `prop printer`
+- `summit`: a world summit: flags of everyone (and Mars), a big globe screen, a podium. `general at desk`
+- `pit`: the trading pit: walls of numbers, a ticker of bad news, a bell
+- `bodega` (can add `day`): the corner shop at 2 am: OPEN 24/7, HODL CHIPS, MUCH COLA, eggs for $9 and a cat that is the manager. `scene bodega day` for daytime
+- `protest` (can add `night`): the town square: town hall, a crowd with signs. `protest night` brings candles
+- `bunker`: a concrete bunker: red string on a corkboard connecting everything, beans, a bare bulb, old monitors
+- `classroom`: a classroom: DOGECOIN! letters, the chalkboard, desks in rows, the teacher's desk with an apple. `teacher at desk`. `prop chalkboard says A|B|C` writes on the board without a second board
+- `hell`: downstairs: fire, a PAPER HANDS sign, a cinema that only shows the chart
+- `heaven`: upstairs: clouds, a golden gate, DIAMOND PAWS ONLY, a queue number nobody will reach
+- `lunar`: the Moon: craters, the Earth far away, the Ð flag. Low gravity. Somebody is already in a crater
+- `tunnels`: tunnels under the park: wooden beams, lanterns, a golden bone, a mining rig, a hatch
 
 ## Things: `prop NAME at X`
 
@@ -338,6 +375,48 @@ Settings go the same way: `prop sign says HODL`. A second one gets a number: `si
 - `rubble`: pieces of ceiling on the table, for dinner. Settings: `snow 1`
 - `garybook`: the book Gary wrote
 - `cloth`: a cloth with something under it
+- `chyron`: the bar at the bottom of a news screen, with a ticker. Put it at 800. Settings: `says BREAKING|WHAT HAPPENED` · `ticker WORDS` (the small line)
+- `bigchart`: a giant chart screen on legs. Settings: `says NAME` · `down 1` (red)
+- `studiocam`: a studio camera on legs
+- `ringlight`: the ring light every channel has
+- `onair`: an ON AIR sign. Settings: `off 1`
+- `canpile`: a pyramid of energy drinks
+- `gavel`: a gavel on its block. Settings: `hit 1 over .1`
+- `redphone`: the red phone. Only rings for the end of the world. Settings: `ring 1`
+- `printer`: the money printer. Settings: `brrr 1` (bills fly out)
+- `rugpull`: a lever that says RUG PULL. Settings: `pulled 1`
+- `subpoena`: a very large subpoena. Settings: `says WHO`
+- `briefcase`: a briefcase. Settings: `open 1`
+- `nameplate`: a name plate for a desk. Settings: `says NAME`
+- `chalkboard`: a chalkboard on its own. Without words it explains the blockchain. Settings: `says LESSON|line|line`
+- `placard`: one protest sign on a stick. Settings: `says WORDS`
+- `receipt`: a receipt that keeps coming. Settings: `says $TOTAL`
+- `rocketship`: a small rocket you ride on top of: `ride doge rocketship`, then `prop rocketship fire 1` and `glide rocketship 1100 -900 over 2`. Settings: `fire 1`
+- `throne`: a throne. `devil on throne`. Settings: `gold 1` (for Heaven)
+- `button`: a big red DO NOT PRESS button. Settings: `pressed 1`
+
+## Big moments: riding, flying, fire and other worlds
+
+They do not take time by themselves (add `wait`), and `over 2` makes the moving ones take 2 seconds.
+
+- `ride doge rocketship` he goes wherever it goes (`dismount doge` gets him off). `glide rocketship 1100 -900 over 2` slides anybody or anything there,
+  `arc rocketship 2000 -1200 over 3` flies there in a curve. Minus is up: `-900` is high in the sky.
+- `spin doge 720 over 1`, `scale doge 3.5 over 1` (a giant, `.4` is tiny, `1` normal).
+- `float angel` hovers, `ghost doge .6` is see-through, `aura devil hell` glows (gold, holy, hell, neon, green, blue). `off` ends each one.
+  Also as acts: `angel floats`, `doge ghosts .6`, `devil glows hell`.
+- `emit fire at rocketship` paper bits out of a thing or somebody: fire, flame, smoke, embers, coins, bills, sparks, confetti, hearts, tears. `emit off` stops.
+- `fx hell` a whole world over any place: hell, heaven, space, earthquake (the camera shakes), glitch, dream. `fx off`.
+- `zoom doge over .4` the camera goes close. `pip lunar LIVE FROM THE MOON` a small live picture of another place in the corner, `pip off`.
+- `sting heaven` (white and a choir), `sting hell` (red and thunder), `sting scratch` (record scratch and a freeze). A hard cut you can hear.
+- Places for it: `hell`, `heaven`, `lunar` (the Moon, low gravity), `tunnels` (under Mars), with the `rocketship`, `throne` and the big red `button`. Wear
+  `horns`, `halo`, `wings`, `crown`, `cape`; hold a `pitchfork` or a `harp`.
+- Crypto TV and the news: `cryptotv` (add `dump` for red), `newsroom`, `podcast`, with `prop chyron says BREAKING|DOGE STILL 1 DOGE`, `bigchart`, `studiocam`,
+  `ringlight`, `onair`. People: `anchor`, `shill`, `podbro`, `intern`.
+- Power: `hearing`, `court`, `fed`, `podium`, `summit`, `pit`, with `gavel`, `redphone`, `printer`, `rugpull`, `subpoena`, `briefcase`, `nameplate`.
+  People: `senator`, `judge`, `banker`, `ceo`, `whale`, `general`.
+- Town: `classroom` (`prop chalkboard says WHAT IS A BLOCK|A BOX OF RECEIPTS` writes the lesson), `bodega`, `protest`, `bunker`, with `placard` and `receipt`.
+  People: `teacher` (hold a `pointer`), `detective`, `tinfoil`, `normie`, `influencer`.
+- Every place hides small jokes on its walls. Put your own in the lines people pause for: a sign, a ticker, a chyron.
 
 ## The rest
 
@@ -364,16 +443,30 @@ Settings go the same way: `prop sign says HODL`. A second one gets a number: `si
 | `pace 1.2` | how fast it all goes |
 | `crowd blank` | how the crowd looks |
 | `sides THE PLAN \| THE TUESDAY` | names for the halves of scene split |
+| `ride doge rocketship` | rides along on a thing, wherever it goes |
+| `dismount doge` | gets off whatever it rides |
+| `glide rocketship 1100 -900 over 2` | anybody or anything slides there, smooth |
+| `arc rocketship 2000 -1200 over 3` | flies there in a curve |
+| `spin doge 720 over 1` | turns round, in degrees |
+| `scale doge 3.5 over 1` | bigger or smaller, over time |
+| `float angel` | hovers, like a ghost or an angel |
+| `ghost doge .6` | see-through |
+| `aura devil hell` | a glow around somebody |
+| `emit fire at rocketship` | paper bits coming out of something |
+| `fx hell` | a whole world over any place |
+| `zoom doge over .4` | the camera goes close on somebody, smooth |
+| `pip lunar LIVE FROM THE MOON` | a small live picture of another place |
+| `sting hell` | a hard cut you can hear |
 | `countdown 3` | 3, 2, 1 in big numbers, with beeps |
 
 Camera: `camera wide`, `camera close doge`, `camera medium doge`, `camera two doge rug`, `camera follow doge 900`.
 Chart: `chart 60` sets it, `chart -20` is a red candle, `chart +14` a green one (write the plus). For scenes monitor, screen and marsbase. `crash` only in monitor or screen.
 
-- **Music:** `theme` `gloom` `stroll` `hush` `godcandle` `party` `cozy` `tense` `sad` `hope` `night` `mars` `muzak` `carol` `silent`, `off`
-- **Sounds:** `boing` `pop` `thud` `slam` `whoosh` `coin` `rumble` `boom` `crickets` `scratch` `whimper` `sparkle` `drag` `typing` `squeak` `gulp` `gasp` `zoom` `horn` `door` `whistle` `smash` `glass` `heartbeat` `alarm` `sob` `launch` `airlock` `beep` `fryer` `error` `bell` `register` `sigh` `flush` `slot` `kaching` `buzz` `tick` `collar` `boof` `jingle` `kazoo` `achoo` `thou` `sniff` `quack` `ding` `grind`
+- **Music:** `theme` `gloom` `stroll` `hush` `godcandle` `party` `cozy` `tense` `sad` `hope` `night` `mars` `muzak` `carol` `silent` `newsdesk` `anthem` `inferno`, `off`
+- **Sounds:** `boing` `pop` `thud` `slam` `whoosh` `coin` `rumble` `boom` `crickets` `scratch` `whimper` `sparkle` `drag` `typing` `squeak` `gulp` `gasp` `zoom` `horn` `door` `whistle` `smash` `glass` `heartbeat` `alarm` `sob` `choir` `thunder` `launch` `airlock` `beep` `fryer` `error` `bell` `register` `sigh` `flush` `slot` `kaching` `buzz` `tick` `collar` `boof` `jingle` `kazoo` `achoo` `thou` `sniff` `quack` `ding` `grind` `breaking` `airhorn` `gavel` `brrr` `chant` `schoolbell` `dig`
 - **Long ago:** `paper old` makes everything rough, faded and folded, for something that happened years back. It stays until `paper normal`.
   Once in an episode is enough. `paper flat` takes the paper look away.
-- **Effects:** `night` `sunset` `memory` `fight` `confetti` `rain` `snow` `poof` `flash` `speed` `achoo`. `effect rain` stays until `effect rain off`. `effect poof at 800 600` and `effect fight at 800 450 over 2` happen in one spot.
+- **Effects:** `night` `sunset` `memory` `fight` `confetti` `rain` `snow` `poof` `flash` `hell` `heaven` `space` `earthquake` `glitch` `dream` `redflash` `freeze` `speed` `achoo`. `effect rain` stays until `effect rain off`. `effect poof at 800 600` and `effect fight at 800 450 over 2` happen in one spot.
 
 ## Making it good
 

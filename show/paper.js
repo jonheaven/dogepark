@@ -1,6 +1,7 @@
 // Cut paper: every piece is one flat colour, a little crooked, with the shadow of its height on the sheet below.
 export const { sin, cos, min, max, abs, PI, floor } = Math, TAU = PI * 2;
-export const FONT = '"Comic Sans MS","Comic Neue","Chalkboard SE",cursive';
+// Comic first; for Japanese, Chinese and the rest a round font that has the letters, so nothing comes out as boxes
+export const FONT = '"Comic Sans MS","Comic Neue","Chalkboard SE","Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans",system-ui,sans-serif';
 export let X, S = 1;
 export const use = (ctx, scale) => { X = ctx; S = scale; };
 // How much like paper it looks: 0 flat, 1 as always, 2 old, thick and torn. A script says `paper old`

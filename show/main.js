@@ -26,6 +26,15 @@ function inside(p, hole, f) { const m = X.getTransform(); X.save(); X.translate(
 // A whole other place in a small frame, for a TV, a window or a split screen
 function mini(name, flags, x, y, w, h, t) { const set = KIT.scenes[name], k = w / 1600; if (!set) return; X.save(); X.beginPath(); X.rect(x, y, w, h); X.clip(); X.translate(x, y); X.scale(k, k); const s = { name, flags, t: 0 }; set.draw({ t, hand: Math.floor(t * 12) / 12, s, st, flags, has: (f) => flags.includes(f), age: t, view: { x: 800, y: 450, w: 1600 }, prop: () => 0 }); X.restore(); }
 
+// Paper bits that come out of something. Each one is born at its own moment and goes the same way every time, so seeking works
+function bits(b, e, t) {
+  const rate = b.rate || 20, life = b.life || 1.5, from = max(0, Math.floor((t - life - e.t) * rate)), to = Math.floor((min(t, e.end) - e.t) * rate);
+  for (let i = from; i <= to; i++) {
+    const born = e.t + i / rate, age = t - born; if (age < 0 || age > life) continue;
+    const o = e.on ? st.where(e.on, born) : null, ox = o ? o.x + e.x * o.size : e.x, oy = o ? 720 + o.y + (e.on[0] === '#' ? 0 : -100 * o.size) + e.y * o.size : e.y, r = hash(i * 1.37 + e.t), q = hash(i * 2.11 + 5), s = b.spread ?? 200;
+    at(ox + ((b.vx || 0) + (r - .5) * s) * age, oy + ((b.vy ?? -200) + (q - .5) * s * .3) * age + (b.g || 0) * age * age / 2, () => b.draw(age / life, i, r, q), (b.spin || 0) * age * (r - .5) * 4);
+  }
+}
 // Two places at once, puppets stand in either half: scene split park store
 const half = (part) => (v) => { v.flags.slice(0, 2).forEach((name, i) => { X.save(); X.beginPath(); X.rect(i ? 804 : -800, -900, i ? 1600 : 1596, 2700); X.clip(); X.translate(i ? 400 : -400, 0); KIT.scenes[name]?.[part]?.({ ...v, s: { ...v.s, name, flags: [] }, flags: [], has: () => false }); X.restore(); }); if (part === 'front') sets.flat('#fffaf0', -900, 2700, 796, 8); };
 add({ scenes: { split: { draw: half('draw'), front: half('front'), light: half('light') } } });
@@ -38,6 +47,7 @@ export function draw(t) {
   if (led) { x = far.x; if (far.y) y = 450 + far.y; }
   if (led || w < 1600) { const half = w / 2; x = clamp(x, half + (set?.left ?? -60), (set?.right ?? 1660) - half); y = clamp(y, w * .28 + (set?.top ?? -40), 900 - w * .28); }
   const age = t - st.at('shaken', t, -9), amp = st.at('shake', t, 0) * 15 * max(0, 1 - age / 1.5); x += sin(hand * 71) * amp; y += sin(hand * 93 + 2) * amp;
+  if (st.effects.some((e) => e.name === 'earthquake' && e.t <= t && t < e.end)) { x += sin(hand * 53) * 10; y += sin(hand * 67 + 1) * 10; } // the ground does not stop
   if (sheet > 1) { const q = Math.floor(t * 8); x += (hash(q) - .5) * 5; y += (hash(q + 7) - .5) * 5; } // old pictures never stand quite still
   const S = min(stage.w / w, stage.h / (w * .5625)); use(ctx, S);
   view = { x, y, S }; ctx.translate(stage.x + stage.w / 2, stage.y + stage.h / 2); ctx.scale(S, S); ctx.translate(-x, -y);
@@ -51,6 +61,7 @@ export function draw(t) {
     for (const [r, q] of people) if (q.host === k) { q.done = 1; const hole = spec.seat?.window; show.push([z + (hole ? .01 : -.01), () => hole ? inside(p, hole, () => doll(who(r), q)) : doll(who(r), q)]); }
   }
   for (const [n, p] of people) if (!p.done) show.push([p.z, () => attempt(n, () => doll(who(n), p))]);
+  for (const e of st.emits || []) { const b = known('bits', e.kind); if (b && e.t <= t && t < e.end + (b.life || 1.5)) show.push([b.z ?? 3, () => attempt(e.kind, () => bits(b, e, t))]); }
   if (set?.front) show.push([4, () => attempt(s.name, () => set.front(v))]);
   show.sort((a, b) => a[0] - b[0]).forEach(([, f]) => f());
   if (set?.light) attempt(s.name, () => set.light(v));
@@ -61,6 +72,7 @@ export function draw(t) {
   const k = stage.w / 1600, tag = st.at('label', t, ''), sides = st.at('sides', t, ''); ctx.setTransform(1, 0, 0, 1, 0, 0); use(ctx, k); ctx.translate(stage.x, stage.y); ctx.scale(k, k);
   if (tag) { const [text, more] = tag.split('|').map((q) => q.trim()), pop = 1 + .25 * (1 - clamp((t - st.last('label', t).t) / .2)), w = 60 + text.length * 25; at(34, 62, () => { cut(paper.box(0, -38, w, 76, 3), '#ffd75e', 2); words(text, w / 2, 2, 44, '#33222b', { high: 0 }); if (more) { const q = 50 + more.length * 19; at(16, 70, () => { cut(paper.box(0, -26, q, 52, 3), '#33222b', 1.5); words(more, q / 2, 2, 32, '#fffbe8', { high: 0 }); }); } }, 0, pop); }
   let row = 0; for (const m in st.meters) { const n = st.at(m, t, -1), to = st.last(m, t)?.v; if (!(to >= 0)) continue; const f = clamp(n / 100), low = f < .25 && t % .5 < .25; at(1566, 60 + row++ * 74, () => { cut(paper.box(-330, -30, 330, 60, 3), '#33222b', 2); words(st.meters[m], -314, 2, 32, '#fffbe8', { high: 0, align: 'left' }); X.fillStyle = '#5a4450'; X.fillRect(-160, -14, 144, 28); X.fillStyle = low ? '#fff' : f < .25 ? '#e5484d' : f < .6 ? '#ffc53d' : '#5fcf6a'; X.fillRect(-160, -14, 144 * f, 28); }); }
+  const pip = st.at('pip', t, ''); if (pip) { const [name, label] = pip.split('|'); cut(paper.box(1034, 34, 532, 312, 2), '#14121c', 3); mini(name, [], 1050, 50, 500, 281, t); X.fillStyle = '#e5484d'; X.fillRect(1050, 296, 500, 35); words(label, 1300, 314, 22, '#fff', { high: 0 }); if (t % 1.2 < .8) { X.fillStyle = '#e5484d'; X.beginPath(); X.arc(1076, 76, 10, 0, TAU); X.fill(); } } // live from somewhere else
   if (sides) sides.split('|').forEach((q, i) => words(q.trim(), 400 + i * 800, 74, 62, i ? '#ff9a8a' : '#9fe8a0', { edge: 14 }));
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const card = st.cards.find((c) => c.t <= t && t < c.end);
@@ -182,6 +194,6 @@ async function start() {
   loading = 0; paperGrain(); paint(); frame(); window.park.up = 1; window.park.ready?.(); D.fonts?.ready.then(paint);
 }
 // What a page can ask the show, and everything a pack may draw and play with
-window.park = Object.assign({ get length() { return st.end; }, get story() { return st; }, show: (t) => { mode = 'still'; now = t; draw(t); troubles(); }, play, pause, sing, get mode() { return mode; }, get now() { return now; }, get languages() { return codes().map((code) => ({ code, name: called(code) })); }, get language() { return heard; }, set language(c) { speakAs(c); paint(); } },
+window.park = Object.assign({ get length() { return st.end; }, get story() { return st; }, show: (t) => { mode = 'still'; now = t; draw(t); troubles(); }, play, pause, sing, get mode() { return mode; }, get now() { return now; }, get audio() { return audio; }, get languages() { return codes().map((code) => ({ code, name: called(code) })); }, get language() { return heard; }, set language(c) { speakAs(c); paint(); } },
   { version: 1, tell, packs, add, use: borrow, kit: KIT, X: ctx, clamp, ease, mix, doll, who, stranger, read, mini, get }, sets, Object.fromEntries(Object.entries(paper).filter(([k]) => !['X', 'S', 'use'].includes(k))));
 D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', start) : start();

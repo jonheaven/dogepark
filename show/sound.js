@@ -1,7 +1,7 @@
 // Barks, music and noises, all worked out by the browser. No recordings.
 import { TUNES } from './tunes.js';
 import { KIT, known, add } from './kit.js';
-for (const n of 'boing pop thud slam whoosh coin rumble boom crickets scratch whimper sparkle drag typing squeak gulp gasp zoom horn door whistle smash glass heartbeat alarm sob'.split(' ')) KIT.sounds[n] = 1; // played by the table below
+for (const n of 'boing pop thud slam whoosh coin rumble boom crickets scratch whimper sparkle drag typing squeak gulp gasp zoom horn door whistle smash glass heartbeat alarm sob choir thunder'.split(' ')) KIT.sounds[n] = 1; // played by the table below
 add({ tunes: TUNES });
 const NOTE = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
 const hz = (n) => { const m = n.match(/^([a-g])([#b]?)(\d)$/); return 440 * 2 ** ((NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] ? -1 : 0) + (m[3] - 4) * 12 - 9) / 12); };
@@ -13,7 +13,7 @@ export function sing(ctx, st, t0, from = 0, until = Infinity) {
   press.threshold.value = -20; press.ratio.value = 5; out.gain.value = .75;
   echo.delayTime.value = .19; again.gain.value = .28; echo.connect(again).connect(echo); again.connect(press); tunes.connect(press); tunes.gain.value = .5;
   const soft = ctx.createWaveShaper(), bend = new Float32Array(1025); for (let i = 0; i < 1025; i++) bend[i] = .89 * Math.tanh((i / 512 - 1) * 1.9); soft.curve = bend; // never louder than the speaker can take
-  press.connect(out).connect(soft).connect(ctx.destination);
+  press.connect(out).connect(soft).connect(ctx.destination); if (ctx.tap) soft.connect(ctx.tap); // a clip being recorded hears it too
   const wave = (duty) => { const n = 24, re = new Float32Array(n), im = new Float32Array(n); for (let i = 1; i < n; i++) im[i] = 2 / (i * Math.PI) * Math.sin(Math.PI * i * duty); return ctx.createPeriodicWave(im, re); };
   const pulse = [wave(.25), wave(.125), wave(.5)], hissing = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), h = hissing.getChannelData(0);
   let r = 7; for (let i = 0; i < h.length; i++) h[i] = ((r = r * 16807 % 2147483647) / 1073741823.5) - 1;
@@ -62,6 +62,8 @@ export function sing(ctx, st, t0, from = 0, until = Infinity) {
   };
 
   const fx = {
+    choir: (t) => { for (const f of [262, 330, 392, 523]) osc(t, 2.2, [[0, f], [2.2, f]], 'sine', env(t, [[0, 0], [.25, .07], [1.7, .05], [2.2, 0]])); }, // the way to Heaven
+    thunder: (t) => { puff(t, .2, 4000, 800, 1, 1); puff(t + .1, 2.2, 600, 60, .7, .9, 'lowpass'); blip(t, 60, 30, 1.5, .5, 'sine'); }, // the way down
     whistle: (t) => blip(t, 2400, 500, .32, .3, 'sine'), glass: (t) => { for (let i = 0; i < 16; i++) { const f = 2300 + (i * 977 % 3900); blip(t + (i * 37 % 60) * .011, f, f * .97, .16, .1, 'sine', echo); } puff(t, .28, 6500, 3000, .7, .6); },
     smash: (t) => { blip(t, 120, 24, .9, 1, 'sine'); puff(t, .7, 1500, 70, .6, 1.1, 'lowpass'); blip(t, 75, 30, .45, .5, 'sawtooth'); fx.glass(t + .02); for (let i = 0; i < 6; i++) puff(t + .16 + i * .1, .06, 1500 - i * 150, 300, 1.4, .4); },
     heartbeat: (t) => { for (const d of [0, .24, 1, 1.24]) blip(t + d, 78, 38, .16, .9, 'sine'); }, alarm: (t) => { for (let i = 0; i < 4; i++) blip(t + i * .3, i % 2 ? 620 : 820, i % 2 ? 620 : 820, .26, .22, 'square'); }, sob: (t) => { for (let i = 0; i < 5; i++) osc(t + i * .19, .15, [[0, 640 - i * 40], [.05, 860 - i * 50], [.15, 520 - i * 30]], 'triangle', env(t + i * .19, [[0, 0], [.03, .3], [.15, 0]])); },

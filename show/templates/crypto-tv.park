@@ -1,0 +1,34 @@
+# CRYPTO TV : one loud channel, one coin, one very bad call. Packs: news.
+# The host is sure, THEREFORE he says it louder, BUT the chart was listening.
+title ______
+
+scene cryptotv
+music newsdesk
+shill at desk
+shill hype
+sound airhorn
+shill: (the coin, in capital letters)
+shill: (why it will go up 1000x)
+intern at 1350 left
+intern holds coffees
+intern worried
+intern: (the honest question, very quietly)
+shill smug
+shill: (he says it again, louder)
+prop chyron at 800
+prop chyron says BREAKING|(WHAT JUST HAPPENED)
+wait .4
+
+scene cryptotv dump
+music off
+sound breaking
+shill at desk
+shill hollow
+shill: (how he explains it)
+intern at 1350 left
+intern: (three words)
+wait .8
+
+scene end
+music theme
+wait 5

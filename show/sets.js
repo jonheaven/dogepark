@@ -208,6 +208,28 @@ add({
     snow: { draw: (e) => { for (let i = 0; i < 90; i++) { const y = (hash(i) * 1300 + e.t * (70 + hash(i + 3) * 70)) % 1300 - 250; X.fillStyle = '#fff'; X.beginPath(); X.arc(hash(i + 7) * 2000 - 200 + sin(e.t + i) * 30, y, 4 + hash(i + 1) * 6, 0, TAU); X.fill(); } } },
     poof: { draw: (e) => { X.globalAlpha = 1 - e.k; for (let i = 0; i < 9; i++) at(e.x + cos(i * 2.4) * (20 + e.k * 110), e.y + sin(i * 2.4) * (14 + e.k * 70) - e.k * 30, () => cut(oval(0, 0, 60, 50), '#fff7ea', 1), 0, .5 + e.k * .7); X.globalAlpha = 1; } },
     flash: { draw: (e) => { X.globalAlpha = 1 - e.k; flat('#ffffff', -900, 2700, -2000, 5600); X.globalAlpha = 1; } },
+    // Whole worlds over any place. Each one is only the time, so it looks the same however you get to a moment
+    hell: { draw: (e) => { shade('#ff9a80', () => glow(e.v.view.x, 900, 900, '#6a1400')); for (let i = 0; i < 40; i++) { const k = (e.t * (.18 + hash(i) * .2) + hash(i + 3)) % 1, x = e.v.view.x - 900 + hash(i + 7) * 1800 + sin(e.t * 2 + i) * 20; X.globalAlpha = 1 - k; X.fillStyle = i % 3 ? '#ffb040' : '#ff5a1a'; X.fillRect(x, 980 - k * 1200, 6, 6); } X.globalAlpha = 1; } },
+    heaven: { draw: (e) => { shade('#fff6dc', () => { for (let i = 0; i < 7; i++) { X.globalAlpha = .16 + .06 * sin(e.t + i); X.fillStyle = '#fff0b0'; X.beginPath(); X.moveTo(e.v.view.x - 400 + i * 130, -500); X.lineTo(e.v.view.x - 700 + i * 260, 1000); X.lineTo(e.v.view.x - 600 + i * 260, 1000); X.fill(); } X.globalAlpha = 1; }); for (let i = 0; i < 8; i++) cloud(((i * 300 + e.t * 30) % 2600) - 500, 780 + (i % 2) * 40, .9); } },
+    space: { draw: (e) => { shade('#8090d0'); for (let i = 0; i < 120; i++) { const x = ((hash(i) * 3000 - e.t * (40 + hash(i + 2) * 120)) % 3000 + 3000) % 3000 - 700, y = hash(i + 50) * 1500 - 300; X.globalAlpha = .5 + .5 * sin(e.t * 3 + i); X.fillStyle = '#fffbe6'; X.fillRect(x, y, 3 + hash(i + 9) * 3, 3 + hash(i + 9) * 3); } X.globalAlpha = 1; } },
+    earthquake: { draw: (e) => { for (let i = 0; i < 50; i++) { const y = (hash(i) * 1400 + e.t * (300 + hash(i + 4) * 300)) % 1400 - 400; X.fillStyle = i % 2 ? '#8a7a66aa' : '#c9b89aaa'; X.fillRect(e.v.view.x - 900 + hash(i + 7) * 1800, y, 5 + hash(i) * 6, 5 + hash(i) * 6); } } },
+    glitch: { draw: (e) => { const h = floor(e.t * 15); for (let i = 0; i < 6; i++) { if (hash(h + i * 7) > .55) continue; const y = e.v.view.y - 500 + hash(h * 3 + i) * 1000, hh = 8 + hash(h + i) * 60; X.globalAlpha = .55; X.fillStyle = ['#ff2f6a', '#2fe8ff', '#7cff6b'][i % 3]; X.fillRect(e.v.view.x - 900 + (hash(h - i) - .5) * 80, y, 1800, hh); } X.globalAlpha = 1; } },
+    dream: { draw: (e) => { shade('#ffe6f4'); const { x, y, w } = e.v.view, g = X.createRadialGradient(x, y, w * .2, x, y, w * .62); g.addColorStop(0, '#ffd6f000'); g.addColorStop(1, '#f6c8ffdd'); X.fillStyle = g; X.fillRect(x - w, y - w, w * 2, w * 2); for (let i = 0; i < 14; i++) { X.globalAlpha = .5 + .5 * sin(e.t * 2 + i); words('✦', x - w / 2 + hash(i) * w, y - 300 + ((hash(i + 3) * 700 - e.t * 30) % 700 + 700) % 700, 28, '#fff', { high: 0 }); } X.globalAlpha = 1; } },
+    redflash: { draw: (e) => { X.globalAlpha = (1 - e.k) * .85; flat('#e5262a', -900, 2700, -2000, 5600); X.globalAlpha = 1; } },
+    freeze: { draw: (e) => { shade('#d8d4cc'); words('*record scratch*', e.v.view.x, e.v.view.y - e.v.view.w * .2, e.v.view.w * .05, '#fffaf0', { edge: 10, turn: -.05 }); } },
     speed: { draw: (e) => { for (let i = 0; i < 26; i++) { const x = 2100 - (hash(i) * 2400 + e.t * 3600) % 2400, y = hash(i + 5) * 1000 - 50; line([[x, y], [x + 200, y]], '#ffffff99', 5); } } },
+  },
+  // Paper bits for emit: emit fire at rocketship. draw(k, i) gets how old the bit is (0 to 1) and which one it is
+  bits: {
+    fire: { z: .95, rate: 40, life: .7, vy: 260, spread: 120, draw: (k, i) => cut(oval(0, 0, 26 * (1 - k) + 4), ['#fff6d8', '#ffc53d', '#ff7a2f', '#e5484d'][Math.min(3, k * 4 | 0)], 0) },
+    flame: { rate: 30, life: .9, vy: -160, spread: 70, draw: (k) => cut(blob([[-18, 0], [0, -40], [18, 0], [0, 14]]), k < .4 ? '#ffc53d' : '#ff7a2f', 0) },
+    smoke: { z: .9, rate: 10, life: 2.6, vy: 90, spread: 160, draw: (k, i) => { X.globalAlpha = (1 - k) * .7; cut(oval(0, 0, 30 + k * 60), i % 2 ? '#d9d4cc' : '#bdb6ac', 0); X.globalAlpha = 1; } },
+    embers: { rate: 14, life: 2.2, vy: -220, spread: 160, draw: (k, i) => { X.globalAlpha = 1 - k; X.fillStyle = i % 2 ? '#ffb040' : '#ff5a1a'; X.fillRect(-4, -4, 8, 8); X.globalAlpha = 1; } },
+    coins: { rate: 10, life: 1.6, vy: -520, g: 900, spread: 420, spin: 3, draw: () => { cut(oval(0, 0, 18), '#f6c52e', .6); words('Ð', 0, 1, 20, '#8a5a00', { high: 0 }); } },
+    bills: { rate: 8, life: 2.4, vy: -360, g: 380, spread: 500, spin: 2, draw: () => { cut(box(-32, -15, 64, 30, 1), '#a8d8a0', .6); words('Ð', 0, 0, 18, '#2a6a3a', { high: 0 }); } },
+    sparks: { rate: 30, life: .5, vy: -300, g: 900, spread: 700, draw: (k) => line([[0, 0], [8, -8]], k < .5 ? '#fff6a8' : '#ffb040', 4) },
+    confetti: { rate: 24, life: 2.2, vy: -560, g: 700, spread: 600, spin: 5, draw: (k, i) => { X.fillStyle = COL[i % COL.length]; X.fillRect(-7, -4, 14, 8); } },
+    hearts: { rate: 6, life: 2, vy: -140, spread: 120, draw: (k) => { X.globalAlpha = 1 - k; words('♥', 0, 0, 40, '#ff4f7b', { high: 1 }); X.globalAlpha = 1; } },
+    tears: { rate: 18, life: .8, vy: -80, g: 900, spread: 260, draw: () => cut(blob([[0, -12], [8, 4], [0, 10], [-8, 4]]), '#7cc7f2', 0) },
   },
 });

@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const root = new URL('.', import.meta.url), here = existsSync(new URL('show/words/', root)) ? new URL('show/', root) : root; // the open repo keeps the show in show/
 const read = (f) => readFileSync(new URL(f, here), 'utf8').replace(/\r\n/g, '\n'), words = (code) => readdirSync(new URL('words/', here)).filter((f) => f.endsWith(`.${code}.words`));
-const { tongue, lengthOf } = await import(new URL('tongue.js', here));
+const { tongue, lengthOf } = await import(new URL('tongue.js', here)), REG = JSON.parse(read('registry.json'));
 const [what, file] = process.argv.slice(2);
 if (what === '--take' && file) take(readFileSync(file, 'utf8')); else if (/^[a-z]{2,3}(-\w+)?$/.test(what || '') && words(what).length) await make(what);
 else { console.log('Use it like this: node review.mjs es   or   node review.mjs --take corrections.txt'); process.exitCode = 2; }
@@ -38,8 +38,8 @@ function take(text) {
 async function make(code) {
   globalThis.Path2D = class { moveTo() {} lineTo() {} quadraticCurveTo() {} closePath() {} };
   const load = (f) => import(new URL(f, here)), { story, clamp, ease, mix } = await load('story.js'), { add, KIT } = await load('kit.js'), paper = await load('paper.js'), cast = await load('cast.js'), sets = await load('sets.js'); await load('sound.js'); add({ scenes: { split: {} } });
-  const packs = {}; for (const p of ['mars', 'everyday', 'xmas', 'devarc', 'life', 'away', 'gear', 'nosy']) { packs[p] = read(`packs/${p}.min.js`); new Function('park', read(`packs/${p}.js`))({ add, clamp, ease, mix, kit: KIT, ...paper, ...cast, ...sets }); }
-  const order = ['god-candle', 'mars', 'long-term-investor', 'supercycle', 'dev-arc', 'left-or-right'], rank = (n) => (order.indexOf(n) + 1 || 99), count = {}, shows = [];
+  const packs = {}; for (const p of REG.packs.map((q) => q.name)) { packs[p] = read(`packs/${p}.min.js`); new Function('park', read(`packs/${p}.js`))({ add, clamp, ease, mix, kit: KIT, ...paper, ...cast, ...sets }); }
+  const order = [...REG.episodes].sort((a, b) => a.made - b.made).map((e) => e.key), rank = (n) => (order.indexOf(n) + 1 || 99), count = {}, shows = [];
   let language = '';
   for (const f of words(code).sort((a, b) => rank(a.split('.')[0]) - rank(b.split('.')[0]))) {
     const key = f.split('.')[0], script = read(`episodes/${key}.park`).trim(), text = read(`words/${f}`).trim(), t = tongue(text), told = story(script), own = told.lines.filter((l) => l.n !== undefined); language = t.name;

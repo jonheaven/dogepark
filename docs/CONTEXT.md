@@ -34,6 +34,24 @@ make it different from other cartoons:
    when Bork got into the vent.
 9. **This repo**, the same day, so friends and their AIs can join.
 
+10. **The big toolkit (26 December 2026).** Four new packs made in one go so writers have a world from day one: `news` (newsroom, a loud crypto TV
+    studio, a podcast), `power` (a hearing, a court, the Fed, a podium, a summit, the trading pit), `town` (a classroom with a chalkboard that takes your own
+    lesson, a bodega, a protest, a tinfoil bunker) and `beyond` (hell, heaven, the Moon, tunnels under Mars, a rocket). Seventeen new characters, each with
+    a voice. The engine learned to ride, glide, arc, spin and scale, to float, ghost and glow, to emit paper fire, smoke, coins and confetti, to lay a
+    whole world over any place (hell, heaven, space, earthquake, glitch, dream), to zoom, to show a live picture in the corner and to cut with a sound.
+    Every old script plays exactly as before: all of it is off until a script asks for it. `open/examples/to-the-moon.park` shows all of it.
+    The places are full of small things to pause for (a hidden Zorb in each, `1 Đ = 1 Đ`, OP_RETURN "do not return"), and never a real brand or name.
+
+## Tools around the show (26 December 2026)
+
+- `registry.json` is the one list of episodes, packs and what is on chain. build.mjs, told.mjs, review.mjs, open/check.mjs and the site read it.
+- `npm run dogepark:build` runs everything in order (build, measure new lines, voices, export to ../dogepark). `npm run dogepark:publish` prints the order to
+  inscribe in and records each id: title card first, then the engine, the packs, the episodes, the subtitles.
+- On the site: the writer takes .words files (subtitles) into the preview, the download and the inscription, voices in Spanish (Alex, Dora), Share draft,
+  and Save clip for X (9:16 or 16:9, recorded in the browser). /dogepark/ai has the News Desk. /dogepark/translate is the Translation & Review Desk.
+  /dogepark/all has the drafts board: unranked, newest first, apart from the chain list. public/dogepark-prompt.json sets a topical weekly prompt.
+- The Spanish voice is also a 572 KB add-on (`scripts/chotu-es/addon.mjs`) that borrows the 442 KB it shares with the English voice on chain.
+
 ## What was decided, and why
 
 | Decision | Why |

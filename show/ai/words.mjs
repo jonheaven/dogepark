@@ -43,3 +43,41 @@ export const PEOPLE = {
   parrot: 'a jungle bird. Small, loud, repeats the last bad idea',
   younggary: 'Gary in 1998, far too much hair. Only for long ago', broker: 'a polite voice on the phone', duck: 'cannot be bought. Quacks at most',
 };
+
+// The news, power, town and beyond packs (December 2026)
+Object.assign(PLACES, {
+  newsroom: 'Doge Park News: a big screen, two clocks (HERE and MARS) and the anchor desk. `anchor at desk`. Add `prop chyron` for the bar at the bottom',
+  cryptotv: 'the loud crypto channel: a wall of candles, 1000X in neon, rockets, a hype desk and a crawl that never says anything good. `shill at desk`. `scene cryptotv dump` turns it all red',
+  podcast: 'foam walls, two big microphones, ON AIR. Two at 560 and 1040, or one `at desk`',
+  podium: 'the press room: blue curtain, seal, flags, a podium. `senator at desk` stands behind it',
+  court: 'the courtroom. `judge at desk` sits up high behind the bench. Witness box at the right',
+  hearing: 'a congressional hearing: senators behind a long dais (`senator at desk` is the chair, at 600), the witness table at the right, so put the witness at 1380',
+  fed: 'the central bank: marble, THE RATE on a dial, a long board table. `banker at desk`. Add `prop printer`',
+  summit: 'a world summit: flags of everyone (and Mars), a big globe screen, a podium. `general at desk`',
+  pit: 'the trading pit: walls of numbers, a ticker of bad news, a bell',
+  bodega: 'the corner shop at 2 am: OPEN 24/7, HODL CHIPS, MUCH COLA, eggs for $9 and a cat that is the manager. `scene bodega day` for daytime',
+  protest: 'the town square: town hall, a crowd with signs. `protest night` brings candles',
+  bunker: 'a concrete bunker: red string on a corkboard connecting everything, beans, a bare bulb, old monitors',
+  classroom: 'a classroom: DOGECOIN! letters, the chalkboard, desks in rows, the teacher\'s desk with an apple. `teacher at desk`. `prop chalkboard says A|B|C` writes on the board without a second board',
+  hell: 'downstairs: fire, a PAPER HANDS sign, a cinema that only shows the chart',
+  heaven: 'upstairs: clouds, a golden gate, DIAMOND PAWS ONLY, a queue number nobody will reach',
+  lunar: 'the Moon: craters, the Earth far away, the Ð flag. Low gravity. Somebody is already in a crater',
+  tunnels: 'tunnels under the park: wooden beams, lanterns, a golden bone, a mining rig, a hatch',
+});
+Object.assign(THINGS, {
+  chyron: 'the bar at the bottom of a news screen, with a ticker. Put it at 800',
+  bigchart: 'a giant chart screen on legs', studiocam: 'a studio camera on legs', ringlight: 'the ring light every channel has', onair: 'an ON AIR sign', canpile: 'a pyramid of energy drinks',
+  gavel: 'a gavel on its block', redphone: 'the red phone. Only rings for the end of the world', printer: 'the money printer', rugpull: 'a lever that says RUG PULL', subpoena: 'a very large subpoena', briefcase: 'a briefcase', nameplate: 'a name plate for a desk',
+  chalkboard: 'a chalkboard on its own. Without words it explains the blockchain', placard: 'one protest sign on a stick', receipt: 'a receipt that keeps coming',
+  rocketship: 'a small rocket you ride on top of: `ride doge rocketship`, then `prop rocketship fire 1` and `glide rocketship 1100 -900 over 2`', throne: 'a throne. `devil on throne`', button: 'a big red DO NOT PRESS button',
+});
+Object.assign(SETTINGS, {
+  chyron: 'says BREAKING|WHAT HAPPENED · ticker WORDS (the small line)', bigchart: 'says NAME · down 1 (red)', onair: 'off 1', redphone: 'ring 1', printer: 'brrr 1 (bills fly out)', rugpull: 'pulled 1', subpoena: 'says WHO', briefcase: 'open 1', nameplate: 'says NAME', gavel: 'hit 1 over .1',
+  chalkboard: 'says LESSON|line|line', placard: 'says WORDS', receipt: 'says $TOTAL', rocketship: 'fire 1', throne: 'gold 1 (for Heaven)', button: 'pressed 1',
+});
+Object.assign(PEOPLE, {
+  anchor: 'the news anchor. Calm through everything, deadpan', shill: 'the crypto channel host: neon shades, gold chain, everything is 1000x', podbro: 'the podcast host. Three hours on everything', intern: 'small, carries the coffee, actually runs the show',
+  senator: 'an old senator who asks what a wallet is', judge: 'the judge, in a robe', banker: 'the central banker. Controls money, not his face', ceo: 'a tech CEO in a black turtleneck', whale: 'the whale: big, top hat, monocle. Moves markets', general: 'a general who confirms nothing',
+  detective: 'the on-chain detective: trench coat, hat, follows the coins. Give him `holds magnifier`', tinfoil: 'tin-foil hat. Right half the time', normie: 'only wanted eggs', influencer: 'films everything with `holds selfie`', teacher: 'the teacher. Glasses, vest, `holds pointer`',
+  devil: 'runs Hell like a small business. Horns and cape', angel: 'upstairs management. Halo and wings, kind and tired',
+});

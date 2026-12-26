@@ -1,0 +1,41 @@
+# TO THE MOON : somebody finally goes. It is not what he thought. Packs: beyond.
+# He wants the moon, THEREFORE he rides a rocket there, BUT somebody was there first.
+title ______
+
+scene street birds
+music stroll
+doge at 400
+prop rocketship at 900
+doge hype
+doge: (why today is the day)
+ride doge rocketship
+prop rocketship fire 1
+emit fire at rocketship
+emit smoke at rocketship
+sound whoosh
+shake 1
+glide rocketship 1100 -900 over 2
+wait 2
+
+scene lunar
+music hush
+doge at 600
+doge floats .3
+doge: (the first words on the moon)
+wait .5
+zorb at 1150 left
+zorb: (what the neighbour says)
+doge shock
+wait .8
+
+sting hell
+scene hell
+fx hell
+devil at 800
+devil smug
+devil: (where he actually ended up, and why)
+wait .8
+
+scene end
+music theme
+wait 5

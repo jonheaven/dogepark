@@ -29,7 +29,7 @@ const BODY = { stands: 0, sits: 1, lies: 2 };
 
 export function story(text) {
   const tracks = {}, lines = [], sounds = [], cards = [], memes = [], candles = [], jumps = [], effects = [], tunes = {}, problems = [], cast = new Set();
-  const meters = {}, smashes = []; let t = 0, pace = 1.2, poster = 4.1, spoken = 'en', count = 0, joke = 'not financial advice.', title = '', price = 50;
+  const meters = {}, smashes = [], emits = []; let t = 0, pace = 1.2, poster = 4.1, spoken = 'en', count = 0, joke = 'not financial advice.', title = '', price = 50;
   // A track is one thing that changes: where Doge is, how far his ears are down
   const at = (key, when = t, none = 0) => {
     const list = tracks[key]; let s;
@@ -45,8 +45,8 @@ export function story(text) {
   // Where something is, also when it rides on something else. Things on stage have a # in front, puppets do not.
   const where = (key, when = t, deep = 0) => {
     const host = at(key + '.ride', when, ''); if (!host || deep > 4) return { x: at(key + '.x', when), y: at(key + '.y', when), turn: at(key + '.turn', when), size: at(key + '.size', when, 1) };
-    const h = where(host, when, deep + 1), seat = (host[0] === '#' && known('props', host.slice(1))?.seat) || (key[0] === '#' ? { x: 0, y: -190 } : { x: 84, y: -128, size: .42 }), a = h.turn, k = h.size, x = (seat.x + at(key + '.x', when) * 0) * k, y = seat.y * k;
-    return { x: h.x + x * cos(a) - y * sin(a), y: h.y + x * sin(a) + y * cos(a), turn: a, size: k * (seat.size || 1) * at(key + '.size', when, 1), host };
+    const h = where(host, when, deep + 1), seat = (host[0] === '#' && known('props', host.slice(1))?.seat) || (key[0] === '#' || at(key + '.free', when) ? { x: 0, y: -190 } : { x: 84, y: -128, size: .42 }), a = h.turn, k = h.size, x = (seat.x + at(key + '.dx', when)) * k, y = (seat.y - at(key + '.dy', when)) * k;
+    return { x: h.x + x * cos(a) - y * sin(a), y: h.y + x * sin(a) + y * cos(a), turn: a + at(key + '.tilt', when), size: k * (seat.size || 1) * at(key + '.size', when, 1), host };
   };
   const named = (w) => (tracks['#' + w] ? '#' + w : w), there = (w) => { if (!tracks['#' + w] && !tracks[w + '.x'] && !tracks[w + '.ride']) trouble(`${w} is not on stage yet.`, 'stage', w); return named(w); }, spot = (w) => (isNaN(w) ? where(there(w)).x : +w);
   const place = () => KIT.scenes[at('scene')?.name] || {};
@@ -57,7 +57,7 @@ export function story(text) {
     title: (r) => { title = r; }, language: (r) => { spoken = r.split(' ')[0].toLowerCase(); }, // what is spoken, when it is not English: language es
     credit: (r) => { joke = r; },
     scene: (r) => { // a new place: everyone leaves
-      const [name, ...flags] = r.split(/[ ,]+/); need('scenes', name, 'place'); if (name === 'split') flags.forEach((f) => need('scenes', f, 'place')); set('sides', ''); if (name === 'title' || name === 'end') { set('label', ''); commands.meter('off'); } for (const e of effects) e.end = min(e.end, t);
+      const [name, ...flags] = r.split(/[ ,]+/); need('scenes', name, 'place'); if (name === 'split') flags.forEach((f) => need('scenes', f, 'place')); set('sides', ''); if (name === 'title' || name === 'end') { set('label', ''); commands.meter('off'); } for (const e of [...effects, ...emits]) e.end = min(e.end, t); if (tracks.pip) set('pip', '');
       for (const c of cast) { set(c + '.on', 0); for (const [k, v] of [['ride', ''], ['size', 1], ['turn', 0]]) if (tracks[c + '.' + k]) set(c + '.' + k, v); }
       for (const k in tracks) if (/^#[\w/]+$/.test(k)) set(k, 0);
       set('scene', { name, flags, t }); set('cam.x', 800); set('cam.y', 450); set('cam.w', 1600); set('follow', '');
@@ -109,6 +109,20 @@ export function story(text) {
       candles.push({ t, dur: long, from: price, to: price += num(r) }); sounds.push({ t, k: 'candle', up: +r > 0, dur: long, size: abs(+r) }); t += long;
     },
     candle: (r, long = 1.5) => set('god', num(r), long),
+    // ── Motion: anybody or anything, from here to there, eased. y below 0 is up. The script does not wait, wait does
+    ride: (r) => { const [n, host, dx, dy, tilt] = r.split(' '); if (!host) return trouble('ride who on what: ride doge rocketship'); there(host); const k = tracks['#' + n] ? '#' + n : n; if (k[0] === '#') set(k + '.ride', named(host)); else { cast.add(n); acts.rides(n, [host]); } set(k + '.free', 1); set(k + '.dx', +dx || 0); set(k + '.dy', +dy || 0); set(k + '.tilt', (+tilt || 0) / 57.3); }, // rides along, wherever it goes: ride doge rocketship 0 20 -10
+    dismount: (r) => { const k = there(r); if (k[0] === '#') { const w = where(k); set(k + '.ride', ''); set(k + '.x', w.x); set(k + '.y', w.y); } else land(r); set(k + '.free', 0); },
+    glide: (r, long = 1) => { const [n, x, y] = r.split(' '), k = there(n); if (at(k + '.ride', t, '')) commands.dismount(n); set(k + '.x', spot(x), long); if (y !== undefined) set(k + '.y', num(y), long); }, // glide rocketship 1400 -900 over 3
+    arc: (r, long = 1.2) => { const [n, x, y, high] = r.split(' '), k = there(n); if (at(k + '.ride', t, '')) commands.dismount(n); const go = t, w = where(k), x0 = w.x, y0 = w.y, x1 = spot(x), y1 = y === undefined ? y0 : num(y), top = min(y0, y1) - (+high || 300); for (let i = 1; i < 17; i++) { const q = i / 16; t = go + long * (i - 1) / 16; set(k + '.x', x0 + (x1 - x0) * q, long / 16, 1); set(k + '.y', (1 - q) ** 2 * y0 + 2 * q * (1 - q) * top + q * q * y1, long / 16, 1); } t = go; }, // arc rocketship 2000 -1200 600 over 3
+    spin: (r, long = .6) => { const [n, deg] = r.split(' '), k = there(n); set(k + '.turn', at(k + '.turn', t) + num(deg) / 57.3, long); },
+    scale: (r, long = .5) => { const [n, s] = r.split(' '), k = there(n); set(k + '.size', num(s), long); }, // scale doge 3.5: a boss. scale doge .4: on a shoulder
+    float: (r, long) => acts.floats(r.split(' ')[0], r.split(' ').slice(1), long), ghost: (r, long) => acts.ghosts(r.split(' ')[0], r.split(' ').slice(1), long), aura: (r) => acts.glows(r.split(' ')[0], r.split(' ').slice(1)),
+    // Paper bits that come out of something: emit fire at rocketship 0 -10, emit coins 800 200 over 3, emit off
+    emit: (r, long) => { const [kind, a, b, c, d] = r.split(' '); if (kind === 'off' || a === 'off') { for (const e of emits) if (kind === 'off' || e.kind === kind) e.end = min(e.end, t); return; } if (!known('bits', kind)) return trouble(`no bits called ${kind}. There are ${Object.keys(KIT.bits).filter((q) => !q.includes('/')).join(', ')}.`, 'bits', kind); const on = /^(at|on)$/.test(a) ? there(b) : ''; emits.push({ kind, t, end: long ? t + long : 1e9, on, x: on ? +(c || 0) : +(a ?? 800), y: on ? +(d || 0) : +(b ?? 450) }); },
+    fx: (r, long) => commands.effect(r, long), // the same as effect: fx hell, fx earthquake over 2
+    zoom: (r, long = .4) => commands.camera('close ' + r, long),
+    pip: (r) => { if (r === 'off') return set('pip', ''); const [name, ...label] = r.split(' '); need('scenes', name, 'place'); set('pip', name + '|' + (label.join(' ') || 'LIVE')); }, // a small live picture of another place: pip lunar LIVE FROM THE MOON
+    sting: (r) => { const s = { heaven: ['flash', 'choir'], hell: ['redflash', 'thunder'], scratch: ['freeze', 'scratch'], white: ['flash', 'whoosh'], red: ['redflash', 'boom'] }[r]; if (!s) return trouble('sting heaven, hell, scratch, white or red.'); effects.push({ name: s[0], t, end: t + (r === 'scratch' ? 1 : .7), x: 800, y: 450 }); sounds.push({ t, k: 'fx', name: s[1] }); if (r === 'hell' || r === 'red') { set('shake', 1.6); set('shaken', t); } if (r === 'scratch') t += .9 * pace; }, // a hard cut you can hear
   };
   const land = (n) => { if (at(n + '.ride', t, '')) { const w = where(n); set(n + '.ride', ''); set(n + '.x', w.x); set(n + '.y', 0); } };
   const acts = {
@@ -139,11 +153,15 @@ export function story(text) {
     jumps: (n, a) => { const c = +(a[0] || 1), g = place().gravity || 1; for (let i = 0; i < c; i++) jumps.push({ n, t: t + i * (.4 / g + .02), long: .4 / g, high: 74 / g }); },
     dances: (n) => set(n + '.dance', 1), stops: (n) => set(n + '.dance', 0),
     tilts: (n, a) => set(n + '.tilt', +(a[0] || 0) / 57, .25),
+    // One doll, anything: doge floats, doge ghosts .6, doge glows gold (holy, hell, neon, green, blue or #colour), off to stop
+    floats: (n, a, long) => set(n + '.float', a[0] === 'off' ? 0 : +(a[0] || 1), long ?? .6),
+    ghosts: (n, a, long) => set(n + '.ghost', a[0] === 'off' ? 0 : +(a[0] || .6), long ?? .4),
+    glows: (n, a) => set(n + '.aura', a[0] === 'off' ? '' : a[0] || 'gold'),
   };
 
   // What a pack's own commands and verbs may use. do() runs any normal script line.
   const api = { get t() { return t; }, set t(v) { t = v; }, set, at, where, trouble, do: (l) => read(l), sound: (name, d = 0) => { need('sounds', name, 'sound'); sounds.push({ t: t + d, k: 'fx', name }); } };
-  const NEEDS = /^(rides|wears|at|on|walks|runs|faces|looks|paws|holds|enters|exits|size|turns|rises|stays|scene|prop|camera|sound|music|effect|card|meme|wait|chart|candle|level|crowd|snap|title|pace|sides)$/;
+  const NEEDS = /^(ride|dismount|glide|arc|spin|scale|float|ghost|aura|emit|fx|zoom|pip|sting|rides|wears|at|on|walks|runs|faces|looks|paws|holds|enters|exits|size|turns|rises|stays|scene|prop|camera|sound|music|effect|card|meme|wait|chart|candle|level|crowd|snap|title|pace|sides)$/;
   const read = (raw, i = row - 1, top = 0) => {
     row = i + 1; const line = raw.replace(/(^|\s)#.*/, '').trim(); if (!line) return;
     const said = line.match(/^(\+?)([\w/]+)( +thinks)?:\s*(.+)$/i); // toby thinks: only we hear this
@@ -182,5 +200,5 @@ export function story(text) {
   }
   // Every new scene starts empty, so it is easy to give a face to somebody who has not come in
   const notes = [], said = new Set(); for (const s of seen) if (s.scene && cast.has(s.who) && !(s.voice && known('cast', s.who))) { const next = (tracks.scene.find((q) => q.t > s.t || q.v.t > s.scene.t) || { t: 1e9 }).t, id = s.who + s.scene.t + s.voice; if (!said.has(id) && !s.on && !(tracks[s.who + '.on'] || []).some((q) => q.v && q.t >= s.t && q.t < next)) { said.add(id); notes.push({ row: s.row, who: s.who, voice: s.voice, why: `${s.who} is not in this scene yet.` }); } }
-  return { able: [commands, acts, BODY].map((o) => Object.keys(o)), rows, marks, notes, smashes, title, spoken, joke, poster, meters, end: t, things: Object.keys(tracks).filter((k) => /^#[\w/]+$/.test(k)), at, last, where, effects, moving, lines, sounds, cards, memes, candles, jumps, tunes, problems, cast: [...cast] };
+  return { able: [commands, acts, BODY].map((o) => Object.keys(o)), rows, marks, notes, smashes, emits, title, spoken, joke, poster, meters, end: t, things: Object.keys(tracks).filter((k) => /^#[\w/]+$/.test(k)), at, last, where, effects, moving, lines, sounds, cards, memes, candles, jumps, tunes, problems, cast: [...cast] };
 }

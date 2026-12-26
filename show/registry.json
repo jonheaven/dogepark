@@ -1,0 +1,164 @@
+{
+  "about": "Doge Park: the one list. Episodes in the order /dogepark shows them, packs in the order they are built, and what is already on chain. build.mjs, voice/told.mjs, review.mjs, park-episodes.ts and dogepark.ts all read it; publish.mjs writes the ids.",
+  "episodes": [
+    {
+      "key": "supercycle",
+      "name": "The Supercycle",
+      "what": "It is christmas eve. Toby has put the rent into a penguin with a belt, and now he has to have dinner with family who own houses.",
+      "line": "Toby put the rent into a penguin coin. Tonight is family dinner.",
+      "length": "3:57",
+      "made": 4,
+      "packs": [
+        "xmas"
+      ],
+      "dubs": []
+    },
+    {
+      "key": "dev-arc",
+      "name": "The Dev Arc",
+      "what": "Episode two. Toby promised he would never buy a coin again, so he makes one. It is a cat in a wizard hat, and he cannot run away with the money.",
+      "line": "Toby made his own coin. He cannot run away with the money.",
+      "length": "3:57",
+      "made": 5,
+      "packs": [
+        "xmas",
+        "everyday",
+        "devarc"
+      ],
+      "dubs": []
+    },
+    {
+      "key": "left-or-right",
+      "name": "Left or Right",
+      "what": "Episode three. The park bets on anything now. Toby has four shifts of burger money on whether Gary will sneeze, so he climbs into the ceiling with a pepper mill.",
+      "line": "Toby bet his pay on a sneeze. Now he is in the ceiling.",
+      "length": "5:04",
+      "made": 6,
+      "packs": [
+        "xmas",
+        "everyday",
+        "nosy"
+      ],
+      "dubs": []
+    },
+    {
+      "key": "long-term-investor",
+      "name": "Long-Term Investor",
+      "what": "The quiet life of a day trader who started at noon.",
+      "line": "The quiet life of a day trader who started at noon.",
+      "length": "2:08",
+      "made": 3,
+      "packs": [
+        "mars",
+        "everyday"
+      ],
+      "dubs": []
+    },
+    {
+      "key": "mars",
+      "name": "No Chart On Mars",
+      "what": "Doge flies to Mars to get away from the chart. Insiders got there first.",
+      "line": "Doge flies to Mars to get away from the chart.",
+      "length": "1:36",
+      "made": 2,
+      "packs": [
+        "mars"
+      ],
+      "dubs": [
+        "es"
+      ]
+    },
+    {
+      "key": "god-candle",
+      "name": "God Candle",
+      "what": "Doge sells his couch to buy the dip.",
+      "line": "Doge sells his couch to buy the dip.",
+      "length": "1:50",
+      "made": 1,
+      "packs": [],
+      "dubs": []
+    }
+  ],
+  "packs": [
+    {
+      "name": "mars",
+      "title": "Mars",
+      "what": "The planet, a rocket, a base and a helmet.",
+      "seenIn": "mars"
+    },
+    {
+      "name": "everyday",
+      "title": "Everyday places",
+      "what": "The rooms and jobs of a normal week.",
+      "seenIn": "long-term-investor"
+    },
+    {
+      "name": "xmas",
+      "title": "Christmas",
+      "what": "A cold basement, a warm dinner and the park in the snow.",
+      "seenIn": "supercycle"
+    },
+    {
+      "name": "devarc",
+      "title": "The Dev Arc",
+      "what": "A bad drawing of a cat, a coin launch page and a very good lock. And a pigeon.",
+      "seenIn": "dev-arc"
+    },
+    {
+      "name": "life",
+      "title": "Home life",
+      "what": "Bedroom, kitchen, backyard, laundromat and the roof.",
+      "seenIn": "girlfriend"
+    },
+    {
+      "name": "away",
+      "title": "Away",
+      "what": "Beach, jungle, airport, vet, school, highway and the mall.",
+      "seenIn": "fled-chart"
+    },
+    {
+      "name": "gear",
+      "title": "Gear",
+      "what": "Leash, bowl, suitcase, flowers, bike, boat, plane, a bow and a cone of shame.",
+      "seenIn": "one-walk"
+    },
+    {
+      "name": "nosy",
+      "title": "Left or Right",
+      "what": "A vent over the dinner table, a betting machine, a lot of pepper, 1998, and a duck.",
+      "seenIn": "left-or-right"
+    },
+    {
+      "name": "news",
+      "title": "The News",
+      "what": "Doge Park News, a crypto channel that is always BREAKING, a podcast, and the anchor, the shill, the podcast bro and the intern who runs it all.",
+      "seenIn": "crypto-tv"
+    },
+    {
+      "name": "power",
+      "title": "Power",
+      "what": "Press room, court, a hearing, the central bank, a summit and the trading pit. Senator, judge, banker, CEO, whale and general. A money printer and a rug pull lever.",
+      "seenIn": "hearing"
+    },
+    {
+      "name": "town",
+      "title": "Town",
+      "what": "The corner shop at 2 am, a protest, a bunker where it all connects and a classroom. Detective, tin-foil hat, normie, influencer and teacher.",
+      "seenIn": "classroom"
+    },
+    {
+      "name": "beyond",
+      "title": "Beyond",
+      "what": "Hell, Heaven, the Moon and the tunnels under the park. A rocket you ride, a throne, a devil, an angel, halos, horns, wings and crowns.",
+      "seenIn": "to-the-moon"
+    }
+  ],
+  "onchain": {
+    "title": null,
+    "chotu-tts": "f897de6cf39bc81ab2f8c8d021d76df73fd35af1f5ad3ef3e73c1970bd1c359ei0",
+    "park-engine": null,
+    "packs": {},
+    "episodes": {},
+    "words": {}
+  }
+}

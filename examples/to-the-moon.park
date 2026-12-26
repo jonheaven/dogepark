@@ -1,0 +1,42 @@
+# What the engine can do in one line each: ride, glide, spin, scale, emit, fx, sting, float, ghost, glow and pip.
+# Needs the beyond pack (Hell, Heaven, the Moon and the rocket). Press play: node play.mjs examples/to-the-moon.park
+title To The Moon (and back down)
+scene street
+doge at 400
+prop rocketship at 900
+doge: i am going to the moon.
+ride doge rocketship
+prop rocketship fire 1
+emit fire at rocketship 0 0
+emit smoke at rocketship 0 0
+shake 1
+wait .6
+glide rocketship 1100 -500 over 2
+spin rocketship 20 over 2
+wait 2
+sting hell
+scene hell
+fx hell
+devil at 800
+scale devil 2.4 over .6
+devil glows hell
+emit embers 800 700
+devil: welcome.
+wait 1
+sting heaven
+scene heaven
+angel at 800
+angel floats
+angel glows holy
+emit hearts at angel 0 -80
+doge at 400
+doge ghosts .6
+angel: you sold at the bottom.
+pip lunar LIVE FROM THE MOON
+wait 1.5
+sting scratch
+fx glitch
+wait 1
+
+scene end
+wait 3

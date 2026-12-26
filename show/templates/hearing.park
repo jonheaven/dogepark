@@ -1,0 +1,27 @@
+# THE HEARING : the senators have never used it, the witness invented it. Packs: power.
+# They want an answer, THEREFORE they ask, BUT none of them knows what the question means.
+title ______
+
+scene hearing
+music hush
+senator at desk
+senator suspicious
+ceo at 1380 left
+ceo worried
+senator: (the question that shows he has never used it)
+ceo: (the patient answer)
+senator: (he asks it again, a little different)
+wait .4
+prop subpoena at 800
+prop subpoena says (WHO)
+sound gavel
+wait .6
+camera close ceo over .3
+ceo hollow
+ceo: (what he says now)
+camera wide over .3
+wait .8
+
+scene end
+music theme
+wait 5
