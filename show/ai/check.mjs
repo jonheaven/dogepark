@@ -2,6 +2,7 @@
 /**
  * Checks a Doge Park script: node dogepark-check.mjs my.park
  * With packs of your own (characters, places, things): node dogepark-check.mjs my.park my-pack.js, or only my-pack.js
+ * An episode in another language: node dogepark-check.mjs my.park my.es.words
  * This is the show's own script reader with everything it can put on stage, so a line it accepts is a line that plays.
  * It reads your file and prints. It sends nothing anywhere. Guide: https://doginals.lol/dogepark.md
  */
@@ -14,6 +15,7 @@ import * as paper from '../paper.js';
 import * as cast from '../cast.js';
 import * as sets from '../sets.js';
 import '../sound.js';
+import { lengthOf, tongue } from '../tongue.js';
 import { HEARD, flagsOf } from './flags.mjs';
 import { checkPack, ready, settingsOf } from './pack.mjs';
 import { SETTINGS } from './words.mjs';
@@ -22,7 +24,7 @@ add({ scenes: { split: {} } }); ready();
 const park = { add, clamp, ease, mix, kit: KIT, mini() {}, ...paper, ...cast, ...sets };
 for (const code of globalThis.DOGEPARK_PACK_CODE) new Function('park', code)(park);
 
-const given = process.argv.slice(2), mine = given.filter((f) => f.endsWith('.js')), file = given.find((f) => !f.endsWith('.js')), made = new Set();
+const given = process.argv.slice(2), mine = given.filter((f) => f.endsWith('.js')), file = given.find((f) => !/\.(js|words)$/.test(f)), other = given.filter((f) => f.endsWith('.words')), made = new Set();
 for (const f of mine) {
   const { bad, look, pack } = checkPack(readFileSync(f, 'utf8').replace(/^\uFEFF/, ''), park), what = Object.entries(pack ?? {}).filter(([, v]) => v && typeof v === 'object').map(([k, v]) => `${k}: ${Object.keys(v).join(' ')}`).join(' · ');
   for (const n of Object.keys(pack?.props ?? {})) made.add(n);
@@ -65,3 +67,9 @@ if (problems.length) {
 if (look.length) console.log(`\nWorth a look:\n${look.join('\n')}`);
 if (!problems.length) console.log(mine.length ? '\nEvery line plays, with your pack.' : `\nEvery line plays. Watch it here (the script is inside the link):\nhttps://doginals.lol/library/park#d=${deflateRawSync(text, { level: 9 }).toString('base64url')}`);
 if (problems.length) process.exitCode = 1;
+// Another language has to say every line, in the same order, and must be readable in the same time
+for (const f of other) {
+  const t = tongue(readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n')), own = told.lines.filter((l) => l.n !== undefined), wrong = t.odd.map((l) => `line ${l}\n    is neither "doge: words" nor "a sign = the sign in this language"`), fast = []; if (!t.code) wrong.push('The first line should say which language it is: language es español');
+  for (let i = 0; i < Math.max(own.length, t.lines.length); i++) { const a = own[i], b = t.lines[i]; if (a?.who !== b?.who) { wrong.push(a ? `spoken line ${i + 1} should be ${a.who}: ${a.list.join(' ')}${b ? `\n    but line ${b.row} is ${b.who}: ${b.text}` : ', and is missing'}` : `line ${b.row}: ${b.who} says more than in the script`); break; } const quick = lengthOf(b.text) / (a.end - a.t); if (quick > 21) fast.push(`line ${b.row}: ${b.text}\n    is a lot to read in ${(a.end - a.t).toFixed(1)} seconds`); }
+  console.log(`\n${f}: ${t.name || 'no language'}, ${t.lines.length} of ${own.length} lines`); if (wrong.length) { console.log(`\nThis has to be fixed:\n${wrong.join('\n')}`); process.exitCode = 1; } else console.log('It follows the script line by line.'); if (fast.length) console.log(`\nWorth a look:\n${fast.join('\n')}`);
+}

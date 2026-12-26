@@ -148,6 +148,23 @@ wait 5
 - `narrator: words` is never on stage. Anybody else must have come in, unless you want a voice from outside.
 - Do not write `aloud`, `use` or `image` lines. On the page the person taps "Give everybody a voice" and every line is said out loud, and packs load by themselves.
 
+## In another language
+
+One small text beside the script holds the words, and the show offers it as subtitles. It starts with the language the viewer reads. Only do this when
+you are asked for a translation. Make every joke work again in that language, a word for word version is not funny. Same people, same order, nothing left out:
+
+```text
+language es español
+No Chart On Mars = En Marte No Hay Gráfica
+do not touch = no tocar
+floof: ¿a la LUNA??
+doge: la luna ya subió.
+```
+
+- `original = translated` is for the title, cards and signs. `who: words` is a spoken line, one for each in the script.
+- Without spaces between words (Japanese, Chinese), put a space where a line may break. It is not shown.
+- Save it as `my.es.words` and check both: `node dogepark-check.mjs my.park my.es.words`
+
 ## Who
 
 - `doge`: patience. Calm, puzzled, kind. The only one who talks doge ("such small. wow.")
@@ -342,6 +359,7 @@ Settings go the same way: `prop sign says HODL`. A second one gets a number: `si
 | `paper old` | how much like cut paper it looks |
 | `title The Dip` | the name of the episode |
 | `credit no couches were harmed` | the small joke at the end |
+| `language es` | what everybody speaks, when it is not English |
 | `poster` | use this moment as the picture before play |
 | `pace 1.2` | how fast it all goes |
 | `crowd blank` | how the crowd looks |

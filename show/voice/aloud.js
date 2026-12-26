@@ -7,7 +7,8 @@
 // Without a name it is adam. The speech is worked out on the watcher's own device, ahead of time. When a line is not ready
 // in time the show holds its breath for a moment. Where a device cannot do it at all, the mumble is heard, so an episode always plays.
 // The speech itself comes from Chotu-TTS (scripts/chotu-tts), which is loaded just before this. The builds put breath.js in front.
-const { add, kit } = park, tts = globalThis.ChotuTTS, SOUNDS = tts.sounds, RATE = tts.rate;
+const { add, kit } = park, all = [globalThis.ChotuTTS, globalThis.ChotuES].filter(Boolean), tts = all[0], SOUNDS = tts.sounds, RATE = tts.rate; // Spanish has a library of its own, a page may have both
+const whose = (who) => all.find((a) => a.voices.includes(who.split('+')[0])) || tts;
 const clips = {}, doing = new Set(), open = typeof document !== 'undefined'; let asked = [], pending = 0, dead = 0, from = 0, waiting = [], held, since;
 
 const done = (id, pcm) => { clips[id] = pcm; doing.delete(id); for (const l of asked) if (l.id === id) { settle(l); l.late?.(); l.late = 0; } heard(); next(); };
@@ -16,7 +17,7 @@ const never = () => { dead = 1; for (const l of asked) if (!clips[l.id]) quiet(l
 const missing = () => (dead ? [] : asked.filter((l) => !clips[l.id]));
 function next() {
   if (!open || dead) return; const at = park.mode === 'play' || held ? park.now - 1 : from;
-  while (doing.size < tts.helpers) { const all = missing().filter((l) => !doing.has(l.id)), l = all.find((q) => q.t >= at) || all[0]; if (!l) return; doing.add(l.id); const list = breaths(l.said); Promise.all(list.map((q) => tts.make(q.said.replace(/_/g, ' '), { voice: l.who }))).then((all) => done(l.id, joined(all, list, RATE, l.pitch)), never); }
+  while (doing.size < tts.helpers) { const all = missing().filter((l) => !doing.has(l.id)), l = all.find((q) => q.t >= at) || all[0]; if (!l) return; doing.add(l.id); const list = breaths(l.said); Promise.all(list.map((q) => whose(l.who).make(q.said.replace(/_/g, ' '), { voice: l.who }))).then((all) => done(l.id, joined(all, list, RATE, l.pitch)), never); }
 }
 function heard() { waiting = waiting.filter(([a, z, ok]) => (missing().some((l) => l.t >= a && l.t < z) ? 1 : ok())); }
 const until = (a, z) => new Promise((ok) => { waiting.push([a, z, ok]); heard(); });
@@ -61,14 +62,14 @@ function sayIt(id) { return (t, tools) => {
   };
   if (clips[id]) start(); else l.late = start;
 }; }
-const known = (n) => n.split('+').every((q) => tts.voices.includes(q));
-function split(words) { const w = [...words], l = { who: known(w[0] || '') ? w.shift() : 'adam', pitch: 1, robot: 0 }; if (/^\d*\.?\d+$/.test(w[0])) l.pitch = Math.max(.5, Math.min(2, +w.shift())); if (w[0] === 'robot') { l.robot = 1; w.shift(); } l.said = w.join(' '); l.id = `aloud ${l.who} ${l.said}`; return l; }
-add({ name: 'aloud', by: 'doginals.lol, voices: Chotu-TTS by KingNish', commands: { aloud(words, show) {
+const known = (n) => all.some((a) => n.split('+').every((q) => a.voices.includes(q)));
+function split(words) { const w = [...words], l = { who: known(w[0] || '') ? w.shift() : tts.voices[0], pitch: 1, robot: 0 }; if (/^\d*\.?\d+$/.test(w[0])) l.pitch = Math.max(.5, Math.min(2, +w.shift())); if (w[0] === 'robot') { l.robot = 1; w.shift(); } l.said = w.join(' '); l.id = `aloud ${l.who} ${l.said}`; return l; }
+add({ name: 'aloud', by: 'doginals.lol, voices: ' + all.map((a) => (a === globalThis.ChotuES ? 'Chotu-TTS-ES by Keiner-dev' : 'Chotu-TTS by KingNish')).join(', '), commands: { aloud(words, show) {
   const l = split(words), odd = [...l.said].find((c) => c !== '_' && !SOUNDS.includes(c)); if (!l.said) return show.trouble('aloud needs the sounds of the line after it.'); if (odd) return show.trouble(`aloud does not know the sound ${odd}`);
   kit.sounds[l.id] ??= sayIt(l.id); if (!pending) { pending = 1; asked = []; queueMicrotask(meet); }
   l.t = show.t; asked.push(l); show.sound(l.id);
 } } });
-park.aloud = { voices: tts.voices, clips, seconds: (t) => { const l = asked.find((q) => q.t === t); return l && clips[l.id] ? long(l) : 0; }, ready: () => until(-1, 1e9), soon: (t) => { from = t; next(); return until(t - .05, t + 6); } };
+park.aloud = { voices: all.flatMap((a) => a.voices), clips, seconds: (t) => { const l = asked.find((q) => q.t === t); return l && clips[l.id] ? long(l) : 0; }, ready: () => until(-1, 1e9), soon: (t) => { from = t; next(); return until(t - .05, t + 6); } };
 // The first lines are made before the show opens
 if (open) { const first = [...(document.querySelector('script[type="text/dogepark"]')?.textContent || '').matchAll(/^\s*aloud\s+(.+)$/gm)].slice(0, 3).map((m) => split(m[1].trim().split(/\s+/))).filter(({ said }) => said && ![...said].some((q) => q !== '_' && !SOUNDS.includes(q))); if (first.length) {
   const { X } = park, c = X.canvas; X.fillStyle = '#14121c'; X.fillRect(0, 0, c.width, c.height); X.fillStyle = '#ffd75e'; X.textAlign = 'center'; X.font = `${Math.max(16, c.width / 42)}px sans-serif`; X.fillText('everybody is clearing their throat...', c.width / 2, c.height / 2);

@@ -11,16 +11,18 @@ one we would have to train, and most of this page is about that.
 - **About half of the file is the same as the English voice** that is on chain already: 439 KB the same, 453 KB different. A Spanish add-on that
   borrows the rest could be near half a megabyte. Not built, only measured.
 - Spanish is read by a page of rules, no dictionary. English words and names need a spelling of their own: "doge" is read "dohe" now.
-- 23 lines of Mars were spoken as a test. **Nobody who speaks Spanish has heard them yet,** and that decides.
+- **All of Mars is spoken in Spanish now,** 24 lines with two voices for six characters (`voice/build.mjs` makes `mars-es-voice.html`). The owner liked the
+  test. **Nobody who speaks Spanish has heard it yet,** and that decides.
 
 ## In short
 
-- **Subtitles can go into any language soon.** A script is 4 to 16 KB of words. It needs a good translator and a few small changes to the engine.
+- **Subtitles come first, for everybody, and they work.** One small text per language, `words/mars.es.words` is the first. Voices follow one language at
+  a time, made from that same text. No voice has to exist before a language can join.
 - **Voices need a new voice model per language,** about 1 MB each. Ours, Chotu-TTS by KingNish, only learned English.
 - **The show needs no dictionary on chain.** Our episodes already carry the sounds of every line. A dictionary is used while making an episode,
   and only a "type anything in Japanese" page would need one on chain.
 - **Training may cost nothing** on a free graphics card, or up to about $30 on a rented one. That is a guess until the trial run in step 4.
-- **Do not inscribe the engine yet.** It is not on chain (checked 2026-12-26), and the changes in step 1 belong in it first.
+- **The engine is ready for it** and not on chain yet. A language can be added after an episode is on chain: `#es=<inscription id>` behind its address.
 
 ## What we know
 
@@ -39,13 +41,13 @@ A language it does not speak needs another free voice to learn from.
 
 Each step can end the plan, and the cheap ones come first.
 
-### 1. Teach the engine about languages (no training, no cost)
+### 1. Teach the engine about languages: done 2026-12-26
 
-- Subtitles are cut at spaces, and Japanese has none. A translator marks where a line may break, and the mark is not shown.
-- Reading time and the mumble count English letters. For Japanese they have to count its own signs, or lines go by too fast and nobody mumbles.
-- Our letters are Comic Sans, which has no Japanese. Pick what a device shows instead, and look at it on a phone.
-- A translation is its own small file: the lines in the same order, with who says them. The drawing and the acting are not copied.
-- Result: any episode with subtitles in another language beside the English voices.
+- A translation is its own small file: the lines in the same order, with who says them, and the signs. The drawing and the acting are not copied.
+- The show picks the viewer's language. A tag on the poster, on pause and at the end changes it, and so does the key L.
+- Japanese and Chinese have no spaces: a space in the file is where a line may break and is not shown. Arabic runs from right to left. Both were tried
+  in Chrome. Reading time and the mumble count their signs too, for scripts written in those languages.
+- Our letters are Comic Sans, which has no Japanese, so each device picks its own. Not looked at on a real phone yet.
 
 ### 2. One episode in Japanese, by a person
 

@@ -42,6 +42,8 @@ node check.mjs examples/one-letter.park examples/postie.js    says what would no
 - [docs/EPISODES.md](docs/EPISODES.md) every word a script can use · [docs/STORIES.md](docs/STORIES.md) how our stories are built · [docs/SEASON.md](docs/SEASON.md) season one, scene ideas and all · [docs/LORE.md](docs/LORE.md) doge history, with sources
 - [docs/PACKS.md](docs/PACKS.md) making characters, places and things
 - [docs/LANGUAGES.md](docs/LANGUAGES.md) the plan for Spanish, Japanese and other languages
+- `show/words/` episodes in other languages. **Speak one? This is the easiest way to help:** copy `mars.es.words`, write every line in your language, try it with
+  `node play.mjs show/episodes/mars.park my.fr.words`, check it with `node check.mjs` and the same two files
 - `community/` what people made: `episodes/`, `packs/`, `storylines/`
 - `examples/` one of each · `show/` the engine, our packs, episodes and fill-in templates, and how lines are spoken (`voice/`)
 

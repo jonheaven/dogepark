@@ -6,10 +6,11 @@ import { X, use, at, words, cut, box, hash, FONT, sin, min, max, PI, TAU } from 
 import { doll, look, stranger, who, read } from './cast.js';
 import * as sets from './sets.js';
 import { KIT, known, add, packs } from './kit.js';
+import { tongue, shown, gapOf, leftward } from './tongue.js';
 
 const el = document.createElement('canvas'), ctx = el.getContext('2d', { alpha: false }), D = document;
 el.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation'; D.body.style.cssText = 'margin:0;background:#14121c;overflow:hidden'; D.body.append(el);
-let st, W, H, stage, view, grain, sound, audio, t0 = 0, now = 0, mode = 'poster', loading = 1;
+let st, W, H, stage, view, grain, sound, audio, t0 = 0, now = 0, mode = 'poster', loading = 1, tongues = [], heard = '';
 
 function size() {
   const d = min(devicePixelRatio || 1, 2), k = min(1, 2560 / (innerWidth * d)); W = el.width = max(2, innerWidth * d * k | 0); H = el.height = max(2, innerHeight * d * k | 0);
@@ -68,23 +69,41 @@ export function draw(t) {
   if (sheet > 1) aged(t);
   const f = st.at('fade', t); if (f > 0) { ctx.fillStyle = `rgba(10,8,16,${f})`; ctx.fillRect(stage.x, stage.y, stage.w, stage.h); }
   ctx.restore();
-  const line = st.lines.findLast((l) => l.t <= t && t < l.end); if (line) (line.mind && st.at(line.who + '.on', t) ? thought : subtitle)(line, t);
+  const line = st.lines.findLast((l) => l.t <= t && t < l.end); if (line) (line.mind && st.at(line.who + '.on', t) ? thought : subtitle)(shown(line, chosen()), t);
 }
+
+// The language somebody watches in. The words come from the page, or from the chain with #es=<inscription id> behind the address
+const chosen = () => tongues.find((q) => q.code === heard), home = () => st?.spoken || 'en', codes = () => [...new Set([home(), ...tongues.map((q) => q.code)])];
+const called = (c) => tongues.find((q) => q.code === c)?.name || (c === 'en' ? 'English' : c);
+function speakAs(code) { heard = codes().includes(code) ? code : home(); paper.speakIn(chosen()?.signs || {}); }
+const theirs = () => { const all = codes(); for (const l of navigator.languages || [navigator.language || '']) { const c = l.toLowerCase(), hit = all.find((q) => q === c) || all.find((q) => q.split('-')[0] === c.split('-')[0]); if (hit) return hit; } return home(); };
+let pill; // where to tap for another language: on the poster, on pause and at the end
+function choice() {
+  pill = 0; if (codes().length < 2) return; const k = max(stage.w / 1600, min(W, H) / 1100), text = called(heard), y = min(H - 44 * k, stage.y + stage.h - 46 * k);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `700 ${34 * k}px ${FONT}`; const w = ctx.measureText(text).width / k + 104, x = stage.x + stage.w - (w / 2 + 26) * k; use(ctx, k); pill = { x: x - w * k / 2, y: y - 36 * k, w: w * k, h: 72 * k };
+  at(x, y, () => { cut(paper.box(-w / 2, -32, w, 64, 2), '#fffaf0', 2); cut(paper.oval(-w / 2 + 38, -2, 21, 16), '#33222b', 0); X.fillStyle = '#33222b'; X.fill(paper.poly([[-w / 2 + 28, 8], [-w / 2 + 42, 10], [-w / 2 + 26, 24]])); words(text, 26, 2, 34, '#33222b', { high: 0 }); }, 0, k);
+}
+// Words into rows, as many as fit
+function lay(list, rows, wide, gap) {
+  let long = 0; list.forEach((q, i) => { const n = ctx.measureText(q).width, g = i ? gap * gapOf(list[i - 1], q) : 0; if (long && long + g + n > wide) { rows.push([]); long = 0; } else if (long) long += g; rows.at(-1).push([q, i, long, n]); long += n; });
+  if (leftward(list)) for (const r of rows) { const all = r.at(-1)[2] + r.at(-1)[3]; for (const q of r) q[2] = all - q[2] - q[3]; r.wide = all; }
+}
+const across = (r) => r.wide ?? r.at(-1)[2] + r.at(-1)[3];
 
 // What somebody thinks hangs over their head in a cloud, and the world goes a little quiet
 const clouds = {}, puffs = (a, b, r) => clouds[[a, b]] ??= (() => { const p = new Path2D(paper.box(-a, -b, a * 2, b * 2)), n = Math.round((a + b) / 24) + 4; for (let i = 0; i < n; i++) { const q = (i + .5) / n * TAU, c = Math.cos(q), d = sin(q), z = r * (.86 + hash(i * 3 + a) * .34); p.addPath(paper.oval(Math.sign(c) * Math.abs(c) ** .55 * a | 0, Math.sign(d) * Math.abs(d) ** .55 * (b - r * .3) | 0, z | 0)); } return p; })();
 function thought(l, t) {
-  const px = max(stage.w * .036, min(W, H) * .034), k = px / 58, born = ease((t - l.t) / .22), gone = clamp((l.end - t) / .15), rows = [[]], gap = px * .28, wide = min(stage.w * .5, px * 11); let long = 0, w = 0;
+  const px = max(stage.w * .036, min(W, H) * .034), k = px / 58, born = ease((t - l.t) / .22), gone = clamp((l.end - t) / .15), rows = [[]], gap = px * .28, wide = min(stage.w * .5, px * 11); let w = 0;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .2 * min(born, gone); ctx.fillStyle = '#1a1838'; ctx.fillRect(stage.x, stage.y, stage.w, stage.h); ctx.globalAlpha = 1;
-  ctx.font = `700 ${px}px ${FONT}`; l.list.forEach((q, i) => { const n = ctx.measureText(q).width; if (long && long + n > wide) { rows.push([]); long = 0; } rows.at(-1).push([q, i, long, n]); w = max(w, long + n); long += n + gap; });
+  ctx.font = `700 ${px}px ${FONT}`; lay(l.list, rows, wide, gap); w = max(...rows.map((r) => r.at(-1)[2] + r.at(-1)[3]));
   const p = st.where(l.who, t), X0 = stage.x + stage.w / 2, Y0 = stage.y + stage.h / 2, hx = X0 + (p.x - view.x) * view.S, r = p.size * view.S, hy = Y0 + (720 + p.y - (st.at(l.who + '.body', t) === 2 ? 60 : 175) * p.size - view.y) * view.S;
   const wide0 = Math.round(w / 2 / k) + 14, high0 = rows.length * 36, puff = 50, a = (wide0 + puff * 1.12) * k, b = (high0 + puff * .82) * k, m = px * .35, fit = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : clamp(v, lo, hi)), up = hy - 105 * r - b * 2 > stage.y + m, side = hx > X0 ? -1 : 1; // over the head, or next to it when there is no room
   const cx = fit(hx + side * (up ? a * .55 : 105 * r + a), stage.x + a + m, stage.x + stage.w - a - m), cy = fit(up ? hy - 118 * r - b : hy - 150 * r, stage.y + b + m, stage.y + stage.h - b - m);
   use(ctx, k); const cloud = puffs(wide0, high0, puff);
   const tx = hx - Math.sign(hx - cx || 1) * 20 * r, ty = up ? hy - 88 * r : hy - 40 * r, ex = up ? fit(tx, cx - a * .7, cx + a * .7) : cx + Math.sign(hx - cx) * a, ey = up ? cy + b * 1.1 : cy;
   ctx.globalAlpha = gone; for (const [f, s] of [[.72, .2], [.32, .34]]) at(ex + (tx - ex) * f, ey + (ty - ey) * f, () => cut(paper.oval(0, 0, 40), '#fffaf0', 1.4), 0, k * s * 1.7 * born);
-  at(cx, cy + sin(t * 1.7) * px * .05, () => { cut(cloud, '#fffaf0', 2.2); }, 0, k * (.6 + .4 * born)); ctx.font = `700 ${px}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#3a2c44';
-  rows.forEach((row, q) => { const all = row.at(-1)[2] + row.at(-1)[3]; for (const [word, i, x, n] of row) { ctx.globalAlpha = gone * born * clamp((t - l.when[i] + .03) / .12); ctx.fillText(word, cx - all / 2 + x + n / 2, cy + (q - (rows.length - 1) / 2) * px * 1.22 + sin(t * 1.7) * px * .05); } }); ctx.globalAlpha = 1;
+  at(cx, cy + sin(t * 1.7) * px * .05, () => { cut(cloud, '#fffaf0', 2.2); }, 0, k * (.6 + .4 * born)); ctx.font = `700 ${px}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#3a2c44'; ctx.direction = leftward(l.list) ? 'rtl' : 'ltr';
+  rows.forEach((row, q) => { const all = across(row); for (const [word, i, x, n] of row) { ctx.globalAlpha = gone * born * clamp((t - l.when[i] + .03) / .12); ctx.fillText(word, cx - all / 2 + x + n / 2, cy + (q - (rows.length - 1) / 2) * px * 1.22 + sin(t * 1.7) * px * .05); } }); ctx.globalAlpha = 1; ctx.direction = 'ltr';
 }
 
 // Long ago: the colours have gone, the sheet is rough, somebody folded it once, and the corners are dark
@@ -104,10 +123,9 @@ function aged(t) {
 // Subtitles arrive with the barks, in the colour of whoever is barking
 function subtitle(l, t) {
   const below = H - stage.y - stage.h > H * .16, px = below ? min(W * .075, H * .05) : min(stage.w * .042, stage.h * .077), wide = stage.w * .9; use(ctx, px / 46);
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `700 ${px}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const gap = px * .3, rows = [[]]; let long = 0;
-  l.list.forEach((w, i) => { const n = ctx.measureText(w).width; if (long + n > wide && long) { rows.push([]); long = 0; } rows.at(-1).push([w, i, long, n]); long += n + gap; });
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `700 ${px}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.direction = leftward(l.list) ? 'rtl' : 'ltr'; const gap = px * .3, rows = [[]]; lay(l.list, rows, wide, gap);
   const y = below ? stage.y + stage.h + px * 1.5 : stage.y + stage.h - px * (.95 + (rows.length - 1) * 1.25);
-  rows.forEach((r, q) => { const all = r.at(-1)[2] + r.at(-1)[3]; for (const [w, i, x, n] of r) { const k = clamp((t - l.when[i] + .03) / .09); if (!k) continue; ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2 - all / 2 + x + n / 2, y + q * px * 1.25 + (1 - k) * px * .3); if (/(.)\1{3,}/i.test(w)) { ctx.translate(sin(t * 83 + i) * px * .09, sin(t * 71) * px * .09); ctx.scale(1.3, 1.3); } ctx.scale(1.18 - .18 * k, 1.18 - .18 * k); ctx.textAlign = 'center'; ctx.strokeStyle = '#1b121b'; ctx.lineWidth = px * .27; ctx.strokeText(w, 0, 0); ctx.fillStyle = known('cast', l.who)?.say || '#fff'; ctx.fillText(w, 0, 0); ctx.restore(); } });
+  rows.forEach((r, q) => { const all = across(r); for (const [w, i, x, n] of r) { const k = clamp((t - l.when[i] + .03) / .09); if (!k) continue; ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2 - all / 2 + x + n / 2, y + q * px * 1.25 + (1 - k) * px * .3); if (/(.)\1{3,}/i.test(w)) { ctx.translate(sin(t * 83 + i) * px * .09, sin(t * 71) * px * .09); ctx.scale(1.3, 1.3); } ctx.scale(1.18 - .18 * k, 1.18 - .18 * k); ctx.textAlign = 'center'; ctx.strokeStyle = '#1b121b'; ctx.lineWidth = px * .27; ctx.strokeText(w, 0, 0); ctx.fillStyle = known('cast', l.who)?.say || '#fff'; ctx.fillText(w, 0, 0); ctx.restore(); } }); ctx.direction = 'ltr';
 }
 function invite() { const k = stage.w / 1600, x = stage.x + stage.w * .5 + 330 * k, y = stage.y + stage.h - 190 * k; ctx.setTransform(1, 0, 0, 1, 0, 0); use(ctx, k); at(x, y, () => { cut(paper.oval(0, 0, 74), '#ffd75e', 3); ctx.fillStyle = '#2a1a26'; ctx.fill(paper.poly([[-22, -36], [-22, 36], [40, 0]])); }, 0, k); }
 function button(text) { const k = min(W, H) / 900, x = W / 2, y = stage.y + stage.h * .5; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#14121c88'; ctx.fillRect(0, 0, W, H); use(ctx, k); at(x, y, () => { cut(paper.oval(0, 0, 104), '#ffd75e', 3); ctx.fillStyle = '#2a1a26'; ctx.fill(paper.poly([[-32, -50], [-32, 50], [54, 0]])); words(text, 0, 176, 58, '#fffbe8', { edge: 12 }); }, 0, k); }
@@ -121,11 +139,12 @@ function play(from = 0) {
   t0 = clock() + .12; if (audio) sound = sing(audio, st, audio.currentTime + .12, from); t0 -= from; mode = 'play'; now = from;
 }
 function pause() { if (mode === 'play') { mode = 'pause'; if (audio) audio.suspend(); else t0 = clock() - t0; } else if (mode === 'pause') { mode = 'play'; if (audio) audio.resume(); else t0 = clock() - t0; } else play(mode === 'still' ? now : 0); paint(); }
-function paint() { if (loading) return; draw(mode === 'poster' ? min(st.poster, st.end) : now); if (mode === 'poster') invite(); if (mode === 'pause' && !window.park.hold) button('paused'); if (mode === 'over') button('again'); troubles(); }
+function paint() { if (loading) return; draw(mode === 'poster' ? min(st.poster, st.end) : now); if (mode === 'poster') invite(); if (mode === 'pause' && !window.park.hold) button('paused'); if (mode === 'over') button('again'); pill = 0; if (/poster|pause|over/.test(mode) && !window.park.hold) choice(); troubles(); }
 function frame() { if (mode === 'play') { now = clamp(clock() - t0, 0, st.end); if (now >= st.end) { mode = 'over'; now = st.end - .02; } paint(); } requestAnimationFrame(frame); }
 
-el.onclick = () => (mode === 'over' ? play() : pause());
-addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); el.onclick(); } const d = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (d && !loading) play(clamp(now + d, 0, st.end - .1)); });
+const swap = () => { const all = codes(); speakAs(all[(all.indexOf(heard) + 1) % all.length]); paint(); };
+el.onclick = (e) => { const k = W / innerWidth, x = e?.clientX * k, y = e?.clientY * k; if (pill && x > pill.x && x < pill.x + pill.w && y > pill.y && y < pill.y + pill.h) return swap(); mode === 'over' ? play() : pause(); };
+addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); el.onclick(); } if (e.key === 'l' && !loading) swap(); const d = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (d && !loading) play(clamp(now + d, 0, st.end - .1)); });
 addEventListener('resize', () => { size(); paint(); }); D.addEventListener('visibilitychange', () => { if (D.hidden && mode === 'play') pause(); });
 
 // Packs and pictures come from the chain, by inscription id, before the story starts
@@ -151,16 +170,18 @@ function picture(name, i, w) { const h = w * i.height / i.width, small = i.width
 
 // Another script on the same stage, for a page where you write one: the packs stay, the story starts over
 const dress = () => { st.credit = 'every bark, note and drawing is code on Dogecoin'; const by = packs.map((p) => p.name + (p.by && ' by ' + p.by)); if (by.length) st.thanks = 'packs: ' + by.join(', '); };
-function tell(text) { if (mode === 'play') sound?.stop(); sound = null; st = story(text); st.failed = failed; dress(); return st; }
+function tell(text) { if (mode === 'play') sound?.stop(); sound = null; st = story(text); st.failed = failed; dress(); speakAs(heard); return st; }
 
 async function start() {
-  const id = location.hash.slice(1), on = (t) => t.match(/<script type="?text\/dogepark"?>([^]*?)<\/script>/)?.[1] ?? t; let text = D.querySelector('script[type="text/dogepark"]')?.textContent || 'title Doge Park\nscene title\nwait 6';
+  const hash = location.hash.slice(1).split('&'), id = hash.find((q) => ID.test(q)) || '', on = (t) => t.match(/<script type="?text\/dogepark"?>([^]*?)<\/script>/)?.[1] ?? t; let text = D.querySelector('script[type="text/dogepark"]')?.textContent || 'title Doge Park\nscene title\nwait 6';
   if (ID.test(id)) try { text = on(await get(id)); } catch { /* keep the script on the page */ }
-  use(ctx, 1); size(); await load(text); st = story(text); st.problems.unshift(...failed);
+  for (const s of D.querySelectorAll('script[type="text/dogepark-words"]')) tongues.push(tongue(s.textContent));
+  for (const q of hash) { const [c, from] = q.split('='); if (ID.test(from || '')) try { const w = tongue(await get(from)); w.code ||= c; tongues = tongues.filter((o) => o.code !== w.code).concat(w); } catch { failed.push(`the words ${c} could not be found`); } }
+  use(ctx, 1); size(); await load(text); st = story(text); const ask = hash.find((q) => /^[a-z]{2,3}(-\w+)?(=|$)/.test(q))?.split('=')[0]; speakAs(ask || theirs()); st.problems.unshift(...failed);
   st.failed = failed; dress();
   loading = 0; paperGrain(); paint(); frame(); window.park.up = 1; window.park.ready?.(); D.fonts?.ready.then(paint);
 }
 // What a page can ask the show, and everything a pack may draw and play with
-window.park = Object.assign({ get length() { return st.end; }, get story() { return st; }, show: (t) => { mode = 'still'; now = t; draw(t); troubles(); }, play, pause, sing, get mode() { return mode; }, get now() { return now; } },
+window.park = Object.assign({ get length() { return st.end; }, get story() { return st; }, show: (t) => { mode = 'still'; now = t; draw(t); troubles(); }, play, pause, sing, get mode() { return mode; }, get now() { return now; }, get languages() { return codes().map((code) => ({ code, name: called(code) })); }, get language() { return heard; }, set language(c) { speakAs(c); paint(); } },
   { version: 1, tell, packs, add, use: borrow, kit: KIT, X: ctx, clamp, ease, mix, doll, who, stranger, read, mini, get }, sets, Object.fromEntries(Object.entries(paper).filter(([k]) => !['X', 'S', 'use'].includes(k))));
 D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', start) : start();

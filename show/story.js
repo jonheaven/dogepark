@@ -1,6 +1,7 @@
 // Reads an episode, one plain line per thing that happens, and turns it into a timeline that can be looked at from any
 // moment. Nothing here draws or makes sound, so it also runs in Node.
 import { KIT, known } from './kit.js';
+import { beatsIn, lengthOf } from './tongue.js';
 const { min, max, abs, sin, cos } = Math;
 export const mix = (a, b, k) => a + (b - a) * k;
 export const clamp = (x, a = 0, b = 1) => max(a, min(b, x));
@@ -28,7 +29,7 @@ const BODY = { stands: 0, sits: 1, lies: 2 };
 
 export function story(text) {
   const tracks = {}, lines = [], sounds = [], cards = [], memes = [], candles = [], jumps = [], effects = [], tunes = {}, problems = [], cast = new Set();
-  const meters = {}, smashes = []; let t = 0, pace = 1.2, poster = 4.1, joke = 'not financial advice.', title = '', price = 50;
+  const meters = {}, smashes = []; let t = 0, pace = 1.2, poster = 4.1, spoken = 'en', count = 0, joke = 'not financial advice.', title = '', price = 50;
   // A track is one thing that changes: where Doge is, how far his ears are down
   const at = (key, when = t, none = 0) => {
     const list = tracks[key]; let s;
@@ -53,7 +54,8 @@ export function story(text) {
   const trouble = (why, kind, name) => { problems.push(`line ${row}: ${why}`); marks.push({ row, why, kind, name }); }, num = (w) => (w === undefined || isNaN(w) ? (trouble(w === undefined ? 'a number is missing here.' : `${w} should be a number.`), 0) : +w), need = (kind, name, what) => { if (name && !known(kind, name)) trouble(`no ${what} called ${name}. Is its pack loaded?`, kind, name); };
 
   const commands = {
-    title: (r) => { title = r; }, credit: (r) => { joke = r; },
+    title: (r) => { title = r; }, language: (r) => { spoken = r.split(' ')[0].toLowerCase(); }, // what is spoken, when it is not English: language es
+    credit: (r) => { joke = r; },
     scene: (r) => { // a new place: everyone leaves
       const [name, ...flags] = r.split(/[ ,]+/); need('scenes', name, 'place'); if (name === 'split') flags.forEach((f) => need('scenes', f, 'place')); set('sides', ''); if (name === 'title' || name === 'end') { set('label', ''); commands.meter('off'); } for (const e of effects) e.end = min(e.end, t);
       for (const c of cast) { set(c + '.on', 0); for (const [k, v] of [['ride', ''], ['size', 1], ['turn', 0]]) if (tracks[c + '.' + k]) set(c + '.' + k, v); }
@@ -142,11 +144,11 @@ export function story(text) {
   // What a pack's own commands and verbs may use. do() runs any normal script line.
   const api = { get t() { return t; }, set t(v) { t = v; }, set, at, where, trouble, do: (l) => read(l), sound: (name, d = 0) => { need('sounds', name, 'sound'); sounds.push({ t: t + d, k: 'fx', name }); } };
   const NEEDS = /^(rides|wears|at|on|walks|runs|faces|looks|paws|holds|enters|exits|size|turns|rises|stays|scene|prop|camera|sound|music|effect|card|meme|wait|chart|candle|level|crowd|snap|title|pace|sides)$/;
-  const read = (raw, i = row - 1) => {
+  const read = (raw, i = row - 1, top = 0) => {
     row = i + 1; const line = raw.replace(/(^|\s)#.*/, '').trim(); if (!line) return;
     const said = line.match(/^(\+?)([\w/]+)( +thinks)?:\s*(.+)$/i); // toby thinks: only we hear this
     if (said) seen.push({ row, who: said[2].toLowerCase(), t, voice: 1, on: at(said[2].toLowerCase() + '.on'), scene: at('scene') }); // a voice from outside is fine, a page may still ask
-    if (said) return speak(said[2].toLowerCase(), said[4], said[1], said[3] ? 1 : 0);
+    if (said) { speak(said[2].toLowerCase(), said[4], said[1], said[3] ? 1 : 0); if (top) lines.at(-1).n = count++; return; } // the n-th written line, for the other languages
     let long; const rest = line.replace(/\s+over\s+([\d.]+)$/, (_, n) => { long = +n; return ''; }), [first, ...words] = rest.split(/\s+/), key = first.toLowerCase();
     if (commands[key]) { if (!words.length && NEEDS.test(key)) return trouble(`${key} needs something after it.`); return commands[key](words.join(' '), long); }
     if (KIT.commands[key]) return KIT.commands[key](words, api, long);
@@ -160,7 +162,7 @@ export function story(text) {
     if (KIT.verbs[act]) return KIT.verbs[act](key, words.slice(1), api, long);
     trouble(`the show does not know "${line}".`, 'line', act ? key + ' ' + act : key);
   };
-  text.split('\n').forEach((l, i) => { rows[i] = t; try { read(l, i); } catch (e) { trouble(`could not be read: ${e.message}`); } });
+  text.split('\n').forEach((l, i) => { rows[i] = t; try { read(l, i, 1); } catch (e) { trouble(`could not be read: ${e.message}`); } });
 
   // A line lasts as long as its barks, and never less than it takes to read
   function speak(who, words, over, mind = 0) {
@@ -168,17 +170,17 @@ export function story(text) {
     const start = t, list = words.split(/\s+/), when = [], loud = /!/.test(words), slow = /\.\.\.$/.test(words) ? 1.35 : 1; let at_ = t + .06;
     for (const w of list) {
       when.push(at_);
-      const n = max(1, min(4, (w.toLowerCase().match(/[aeiouy0-9]+/g) || []).length)), wow = /^w+o+w+\W*$/i.test(w);
+      const n = beatsIn(w), wow = /^w+o+w+\W*$/i.test(w);
       if (/(.)\1{3,}/i.test(w) && /[a-z]/i.test(w)) { const dur = clamp(w.length * .13, .9, 2.8); sounds.push({ t: at_, k: 'howl', who, dur, loud, oh: /o{3}/i.test(w) }); at_ += dur; } // NOOOOOO!! is one long scream
-      else if (wow) { sounds.push({ t: at_, k: 'wow', who, loud }); at_ += .62; } else if (/\w/.test(w)) { const beats = [], word = { t: at_, k: 'word', who, w: w.toLowerCase(), beats, loud, soft: slow > 1, up: /\?/.test(w), far: when.length / list.length, last: when.length === list.length }; sounds.push(word); for (let q = 0; q < n; q++) { beats.push(at_ - word.t); sounds.push({ t: at_, k: 'bark', who, loud, up: /\?/.test(w) && q === n - 1, soft: slow > 1 }); at_ += (loud ? .125 : .15) * slow * (1 + (pace - 1) * .4); } word.dur = at_ - word.t; } else at_ += .3;
+      else if (wow) { sounds.push({ t: at_, k: 'wow', who, loud }); at_ += .62; } else if (/[\p{L}\p{N}_]/u.test(w)) { const beats = [], word = { t: at_, k: 'word', who, w: w.toLowerCase(), beats, loud, soft: slow > 1, up: /\?/.test(w), far: when.length / list.length, last: when.length === list.length }; sounds.push(word); for (let q = 0; q < n; q++) { beats.push(at_ - word.t); sounds.push({ t: at_, k: 'bark', who, loud, up: /\?/.test(w) && q === n - 1, soft: slow > 1 }); at_ += (loud ? .125 : .15) * slow * (1 + (pace - 1) * .4); } word.dur = at_ - word.t; } else at_ += .3;
       at_ += (/[.?!]$/.test(w) ? .22 : /,$/.test(w) ? .14 : .035) * pace;
     }
-    const end = max(at_ + .35 + (pace - 1) * 1.4, start + (.7 + words.length * .043) * pace); // time to read it, and to see the face after
+    const end = max(at_ + .35 + (pace - 1) * 1.4, start + (.7 + lengthOf(words) * .043) * pace); // time to read it, and to see the face after
     lines.push({ t: start, end, who, list, when, done: at_, mind });
     if (mind) for (let i = first; i < sounds.length; i++) sounds[i].mind = 1; // no mouth moves and nobody turns around
     if (!over) t = end;
   }
   // Every new scene starts empty, so it is easy to give a face to somebody who has not come in
   const notes = [], said = new Set(); for (const s of seen) if (s.scene && cast.has(s.who) && !(s.voice && known('cast', s.who))) { const next = (tracks.scene.find((q) => q.t > s.t || q.v.t > s.scene.t) || { t: 1e9 }).t, id = s.who + s.scene.t + s.voice; if (!said.has(id) && !s.on && !(tracks[s.who + '.on'] || []).some((q) => q.v && q.t >= s.t && q.t < next)) { said.add(id); notes.push({ row: s.row, who: s.who, voice: s.voice, why: `${s.who} is not in this scene yet.` }); } }
-  return { able: [commands, acts, BODY].map((o) => Object.keys(o)), rows, marks, notes, smashes, title, joke, poster, meters, end: t, things: Object.keys(tracks).filter((k) => /^#[\w/]+$/.test(k)), at, last, where, effects, moving, lines, sounds, cards, memes, candles, jumps, tunes, problems, cast: [...cast] };
+  return { able: [commands, acts, BODY].map((o) => Object.keys(o)), rows, marks, notes, smashes, title, spoken, joke, poster, meters, end: t, things: Object.keys(tracks).filter((k) => /^#[\w/]+$/.test(k)), at, last, where, effects, moving, lines, sounds, cards, memes, candles, jumps, tunes, problems, cast: [...cast] };
 }
