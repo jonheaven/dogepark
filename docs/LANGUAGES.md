@@ -1,6 +1,17 @@
 # Doge Park in more languages
 
-A plan, written 2026-12-26. Nothing in it is built, rented or bought. Japanese is first, and every step is made to be used again.
+A plan, written 2026-12-26. Nothing in it is trained, rented or bought. **Spanish goes first,** because its voice exists already. Japanese is the first
+one we would have to train, and most of this page is about that.
+
+## Spanish, tried 2026-12-26
+
+- The voice is Chotu-TTS-ES v0.1 by Keiner-dev (huggingface.co/Keiner-dev/Chotu-TTS-ES, Apache 2.0), made from KingNish's. One woman, one man.
+- **It runs in our own player.** One small sum was missing (ReduceL2). It has the same sound list, and talks about twice as fast as real time on
+  a PC from 2011.
+- **About half of the file is the same as the English voice** that is on chain already: 439 KB the same, 453 KB different. A Spanish add-on that
+  borrows the rest could be near half a megabyte. Not built, only measured.
+- Spanish is read by a page of rules, no dictionary. English words and names need a spelling of their own: "doge" is read "dohe" now.
+- 23 lines of Mars were spoken as a test. **Nobody who speaks Spanish has heard them yet,** and that decides.
 
 ## In short
 
@@ -67,8 +78,7 @@ Each step can end the plan, and the cheap ones come first.
 
 ### 7. Into the show
 
-- Pack it like the English one, about 1 MB. If the last part really stayed the same, a language may only need the parts that changed. That could be
-  nearer 600 KB, but it has to be tried.
+- Pack only what differs from the English one, about half a megabyte going by the Spanish voice, or the whole 1 MB if that does not work out.
 - A cast in Japanese: two or three voices, mixed and set higher or lower, as we do in English. One man is thin for this many male shibes.
 - The timing tool measures the new lines, so mouths and pauses follow the Japanese voice and not the English one.
 - One file per language on chain, loaded by every episode in that language.

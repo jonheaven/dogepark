@@ -91,7 +91,7 @@ An episode in one of these needs no code at all.
 | **Save a clip for X,** a few seconds around one line, tall or wide | **Works:** `node clip.mjs my-page.html "a line"`. Wanted: the same as a button on the website, so nobody needs a command |
 | **More with flashbacks and thoughts** | New: `paper old` and `toby thinks: ...`. Left or Right is the first with both. Watch how it does it |
 | **Which shibe are you?** Six questions, one honest answer, a picture to share | Idea. Never a wallet, never a prize |
-| **Subtitles in more languages** beside the English voices | **Planned,** with voices after that, Japanese first. Read `LANGUAGES.md`. Wanted: people who can make a script funny in their own language |
+| **Subtitles in more languages** beside the English voices | **Planned,** with voices after that, Spanish first and then Japanese. Read `LANGUAGES.md`. Wanted: people who can make a script funny in their own language |
 | **A story that stops and asks you** what happens next | Idea |
 | **Bedtime stories** told slowly by the paper dogs, with soft music | Idea. The voices are there |
 | **A letter that reads itself,** with a doge who brings it | Idea. Postie would like this job |
