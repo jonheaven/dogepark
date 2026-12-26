@@ -161,7 +161,7 @@ floof: ¿a la LUNA??
 doge: la luna ya subió.
 ```
 
-- `original = translated` is for the title, cards and signs. `who: words` is a spoken line, one for each in the script.
+- `original = translated` is for the title, cards and signs. `LEFT # = IZQ. #` is for a sign with a number that changes. `who: words` is a spoken line, one for each in the script.
 - Without spaces between words (Japanese, Chinese), put a space where a line may break. It is not shown.
 - Save it as `my.es.words` and check both: `node dogepark-check.mjs my.park my.es.words`
 

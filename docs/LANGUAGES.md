@@ -16,7 +16,8 @@ one we would have to train, and most of this page is about that.
 
 ## In short
 
-- **Subtitles come first, for everybody, and they work.** One small text per language, `words/mars.es.words` is the first. Voices follow one language at
+- **Subtitles come first, for everybody, and they work.** All six episodes have Spanish, one small text each in `words/`. Drafts: a Spanish speaker should
+  read them, above all the jokes (Gary's sneeze is "a thousand" in English and "ochocientos" in Spanish, because of achú). Voices follow one language at
   a time, made from that same text. No voice has to exist before a language can join.
 - **Voices need a new voice model per language,** about 1 MB each. Ours, Chotu-TTS by KingNish, only learned English.
 - **The show needs no dictionary on chain.** Our episodes already carry the sounds of every line. A dictionary is used while making an episode,

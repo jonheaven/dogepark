@@ -32,8 +32,10 @@ export const at = (x, y, draw, turn = 0, sx = 1, sy = sx) => { X.save(); X.trans
 export const line = (pts, colour, wide) => { X.beginPath(); pts.forEach((p, i) => X[i ? (p.length > 2 ? 'quadraticCurveTo' : 'lineTo') : 'moveTo'](...p)); X.strokeStyle = colour; X.lineWidth = wide; X.lineCap = X.lineJoin = 'round'; X.stroke(); };
 // Everything written in the drawing can be in another language. It gets smaller when it would not fit where the first one did
 let signs = {}; export const speakIn = (o) => { signs = o; };
+// A sign with a number that keeps changing is written once: LEFT # = IZQ. #
+const inOurs = (text) => { if (Object.hasOwn(signs, text)) return signs[text]; let n; const key = String(text).replace(/\d[\d.,]*/, (m) => { n = m; return '#'; }); return n && Object.hasOwn(signs, key) ? signs[key].replace('#', n) : ''; };
 export function words(text, x, y, size, colour, { align = 'center', high = .8, edge = 0, turn = 0 } = {}) {
-  if (Object.hasOwn(signs, text)) { X.save(); X.font = `700 ${size}px ${FONT}`; const was = X.measureText(text).width; text = signs[text]; size *= min(1, was * 1.12 / X.measureText(text).width); X.restore(); }
+  const ours = inOurs(text); if (ours) { X.save(); X.font = `700 ${size}px ${FONT}`; const was = X.measureText(text).width; text = ours; size *= min(1, was * 1.12 / X.measureText(text).width); X.restore(); }
   X.save(); X.translate(x, y); X.rotate(turn); X.font = `700 ${size}px ${FONT}`; X.textAlign = align; X.textBaseline = 'middle'; X.lineJoin = 'round';
   if (high && sheet) { const m = X.getTransform(); X.setTransform(m.a, m.b, m.c, m.d, m.e + S * high * 2.4, m.f + S * high * 4); X.fillStyle = X.strokeStyle = 'rgba(35,15,30,.25)'; X.lineWidth = edge; if (edge) X.strokeText(text, 0, 0); X.fillText(text, 0, 0); X.setTransform(m); }
   if (edge) { X.strokeStyle = '#2a1a26'; X.lineWidth = edge; X.strokeText(text, 0, 0); }
