@@ -26,7 +26,7 @@ function hello(packs) {
 const packs = mine.map(read), script = meet ? hello(packs.map(inside)) : read(file), title = /^title (.+)$/m.exec(script)?.[1] ?? 'no title', safe = (s) => s.replace(/<\/script/gi, '<\\/script');
 const page = `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Doge Park: ${title.replace(/[<&]/g, '')}</title>
 <body><script>${read(here('show/dogepark.js'))}</script>
-${['mars', 'everyday', 'xmas', 'devarc', 'life', 'away', 'gear'].map((n) => [n, read(here(`show/packs/${n}.min.js`))]).concat(mine.map((f, i) => [basename(f, '.js'), packs[i]])).map(([n, code]) => `<script type="text/doge-pack" id="${n}">${safe(code)}</script>`).join('\n')}
+${['mars', 'everyday', 'xmas', 'devarc', 'life', 'away', 'gear', 'nosy'].map((n) => [n, read(here(`show/packs/${n}.min.js`))]).concat(mine.map((f, i) => [basename(f, '.js'), packs[i]])).map(([n, code]) => `<script type="text/doge-pack" id="${n}">${safe(code)}</script>`).join('\n')}
 <script type="text/dogepark">
 ${safe(script)}
 </script>

@@ -1,13 +1,13 @@
 # Season one: what to make next
 
-The plan for the rest of the season, with what to keep and what to leave out of each story. Episodes 3, 4 and 5 are not written: take one, and say so
-in an issue first (see IDEAS.md). Better ideas are welcome. Episodes 1 and 2 are finished and do not change.
+The plan for the rest of the season, with what to keep and what to leave out of each story. Episodes 4 and 5 are not written: take one, and say so
+in an issue first (see IDEAS.md). Better ideas are welcome. Episodes 1, 2 and 3 are finished.
 
 ## Order
 
 1. **The Supercycle.** Done.
 2. **The Dev Arc.** Done. Toby launches a coin and locks his own share for ten years by mistake.
-3. **Left or Right.** Open. The whole park bets on everything, and then on which way Doge will turn. Doge takes a nap.
+3. **Left or Right.** Done. The whole park bets on everything, and then on which way Doge will look. Doge takes a nap.
 4. **The Bagholder.** Open. Dave has waited in a tent since 2021. Handle with care.
 5. **The Lost Doge.** Open. A heist at the dump for an old drive. The finale.
 
@@ -25,7 +25,8 @@ in an issue first (see IDEAS.md). Better ideas are welcome. Episodes 1 and 2 are
 - Keep: Gary calmly eating a mountain of pepper, Toby coming through the ceiling, "bless you, tobes", the nap that beats everybody.
 - The lesson: if you can win a bet by causing the thing, somebody will climb into the vent.
 - One ceiling crash, not two. The nap is the ending, so nothing comes after it but the bench.
-- New: a pepper mill, a vent, a hole in the ceiling, a fountain. The kiosk is built.
+- What it became: Bork is in the vent too, betting the other way, so it is a fight and not a mishap. And Gary's fortune was a sneeze, which is the kind part.
+- New, in the pack `nosy`: the house cut open, a pepper mountain, 1998, a bigger betting machine and a duck.
 
 ## 4. The Bagholder
 

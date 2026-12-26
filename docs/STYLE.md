@@ -71,7 +71,7 @@ Use them freely, and keep them who they are.
 | **Floof** | Honesty | Too small to know what not to ask | Short plain questions | Never sarcastic |
 | **Rug** | The sales pitch, a cat in a tie | He thinks everybody is a customer | Smooth, polite, a little too close | Never wins in the end |
 | **Toby** | Us. One coin away from rich | He thinks the next one fixes everything | Tired, hopeful, explains too much | Never laughed at for being poor |
-| **Gary** | The relative who did fine | He thinks it was skill | Kind on the surface, the lake house within a minute | Never a villain |
+| **Gary** | The relative who did fine | He says it was skill. It was a sneeze, and only Toby knows | Kind on the surface, the lake house within a minute | Never a villain |
 | **Granny** | Sharper than everybody | She is not, they are | Sweet, then one line that ends the talk | Never confused for a cheap laugh |
 | **Cheems** | Means well | Everything lands beside it | m in his words: "hemlo" | Never mocked for how he talks |
 | **Elong Mutt** | A human, always long | He announces first | Big plans, no dates | Never a quote from a real person |

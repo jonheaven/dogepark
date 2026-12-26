@@ -30,7 +30,9 @@ make it different from other cartoons:
 6. **A town for everybody:** the packs `life`, `away` and `gear`, with bedrooms, beaches, airports and things to hold, most of it not used in any episode yet.
 7. **The voices.** The mumbling sounded more alien than dog. Dog noises, muffled speech and real voices were tried side by side, and **real voices for
    everybody** won, because the show should be watchable without reading. On 25 December all five episodes talk, with real pauses.
-8. **This repo**, the same day, so friends and their AIs can join.
+8. **Left or Right** became Episode Three, the first with a flashback on old paper and with thoughts. The founder asked for a second script with harder jokes: that is
+   when Bork got into the vent.
+9. **This repo**, the same day, so friends and their AIs can join.
 
 ## What was decided, and why
 
@@ -89,9 +91,9 @@ packs (show/packs/*.js)                    more places, things, people, outfits,
 ## Where things stand (25 December 2026)
 
 - **Nothing of the show is on Dogecoin yet.** The order: the title card, the speech library, then the episodes. So the engine can still change, but only for a good
-  reason: every change has to keep all five episodes the same.
-- All five episodes play and talk. The first two were approved scene by scene, so do not rewrite them. The other three are open to ideas.
-- Three episodes of season one are planned and not written: see `SEASON.md`. More is in `IDEAS.md`.
+  reason: every change has to keep all six episodes the same.
+- All six episodes play and talk. The first two were approved scene by scene, so do not rewrite them. Left or Right was approved as a script. The other three are open to ideas.
+- Two episodes of season one are planned and not written: see `SEASON.md`. More is in `IDEAS.md`.
 - Not tested yet: old phones.
 
 ## If you are an AI

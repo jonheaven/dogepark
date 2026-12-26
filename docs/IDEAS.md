@@ -14,11 +14,12 @@ Two people may still write about the same thing. Two different episodes about Mo
 | --- | --- |
 | The Supercycle | Toby puts the rent into a penguin coin. Tonight is family dinner |
 | The Dev Arc | Toby makes a coin. He cannot run away with the money |
+| Left or Right | Toby bets his pay on a sneeze, and climbs into the ceiling with a pepper mill |
 | Long-Term Investor | The quiet life of a day trader who started at noon |
 | No Chart On Mars | Doge flies to Mars to get away from the chart |
 | God Candle | Doge sells his couch to buy the dip |
 
-`examples/one-letter.park`, about a mailman who reads your letters, is a small sixth one. He could use a bigger story.
+`examples/one-letter.park`, about a mailman who reads your letters, is a small seventh one. He could use a bigger story.
 
 ## Started: season one, please finish
 
@@ -26,7 +27,6 @@ Planned, not written. The notes on each, with what to keep and what to leave out
 
 | Episode | In one line | What it needs |
 | --- | --- | --- |
-| **Left or Right** | The park bets on which way Doge will turn. Doge takes a nap | *Taken: the script is being written here.* The drawings come after that |
 | **The Bagholder** | Dave has waited in a tent since 2021 | Script. Pack: Dave, a tent, a shop. Handle with care |
 | **The Lost Doge** | A heist at the dump for an old drive. The finale | Script. Pack: the dump, a velvet rope, the drive |
 
@@ -89,7 +89,7 @@ An episode in one of these needs no code at all.
 | --- | --- |
 | **Good Boy.** One doge on a page who wakes when you pet him and says something kind | Works. Source in `show/goodboy/`. Wanted: more kind lines for `biscuit.txt`, written by people. Never about price, no advice about health |
 | **Save a clip for X,** a few seconds around one line, tall or wide | **Works:** `node clip.mjs my-page.html "a line"`. Wanted: the same as a button on the website, so nobody needs a command |
-| **More with flashbacks and thoughts** | New: `paper old` and `toby thinks: ...`. No finished episode uses them yet. Be the first |
+| **More with flashbacks and thoughts** | New: `paper old` and `toby thinks: ...`. Left or Right is the first with both. Watch how it does it |
 | **Which shibe are you?** Six questions, one honest answer, a picture to share | Idea. Never a wallet, never a prize |
 | **Subtitles in more languages** beside the English voices | Idea. A script is 5 KB, so a translation is an evening |
 | **A story that stops and asks you** what happens next | Idea |

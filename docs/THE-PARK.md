@@ -34,12 +34,18 @@ These follow each other, and people remember them.
 2. **The Dev Arc** (New Year). Toby promises never to buy a new coin again, and makes one: a cat in a wizard hat, drawn in four minutes. Rug explains how to run away with the money. Toby presses
    "lock", because he thinks it is against thieves, and locks his own share for ten years. Everybody takes it for faith and buys. He has two million dollars and eats ketchup. When he tells the
    truth, nearly everybody leaves. He gets a job at Much Burger and pays Cheems back. Granny sold the next day, bought doge, and locked it for ten years, on purpose, for him.
+3. **Left or Right** (the middle of January). The park bets on anything now. Toby puts four shifts of burger money on Gary sneezing before nine, feeds him a mountain of pepper, and climbs into the
+   ceiling with the mill. Bork is up there too, with a tiny umbrella. The ceiling comes down, and Gary sneezes at one minute past nine. That night Gary tells Toby his secret. Then the machine asks which way
+   Doge will look, and he takes a nap, so everybody gets their money back.
 
 **So this is where everybody is now:**
 
 - **Toby** works at Much Burger. He has the doge that Doge gave him. His cat wizards are worth nothing and open in 2036.
 - **Granny** has doge locked until ten years from now. It is for Toby. He knows.
-- **Gary** paid Toby's rent. Neither of them has brought it up.
+- **Gary** paid Toby's rent. Neither of them has brought it up. In 1998 he sneezed on the phone, and that was the boring fund, the lake house and the book. **Only Toby knows.** Gary
+  still tells everybody it was research, and Toby will not give him away.
+- **There is a hole in the ceiling** over the dinner table. Somebody should do something about that.
+- **A duck** sits next to Doge sometimes. Rug paid it. It did not notice.
 - **Cheems** got his burger money back. He liked the cat.
 - **Bork** lost everything on snow, and then on a wizard. He has a new source.
 - **Doge** has ten million cat wizards somebody sent him, and no idea. He is looking at a bird.
@@ -59,7 +65,7 @@ and never checked the price. **When in doubt, the season is right.**
 ## Who they are to each other
 
 - **Toby and Granny** are the heart of the season. She always knows, and never says so until it no longer matters.
-- **Toby and Gary:** he wants Gary to be impressed. Gary was, at the burger counter, and did not say it.
+- **Toby and Gary:** he wants Gary to be impressed. Gary was, at the burger counter, and did not say it. Since the sneeze they are a little easier with each other.
 - **Doge and Floof:** she asks, he does not know, and both are fine with that.
 - **Bork and Rug** need each other. Bork believes, Rug has something to believe in. Rug is always the first to leave.
 - **Rug and everybody:** he turns up with "psst". He also sits on shoulders and in heads. He is less a criminal than a bad idea with a tie.

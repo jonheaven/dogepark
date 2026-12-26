@@ -164,12 +164,15 @@ wait 5
 - `elong`: Elong Mutt, a human, always long. An obvious parody, never real quotes
 - `brrr`: a penguin computer. Only a voice, and the picture in scene live
 - `parrot`: a jungle bird. Small, loud, repeats the last bad idea
+- `younggary`: Gary in 1998, far too much hair. Only for long ago
+- `broker`: a polite voice on the phone
+- `duck`: cannot be bought. Quacks at most
 
 Any new name becomes a new shibe with its own colours: `barry at 700`. A number makes a twin: `doge2 at 1200`.
 
 ## Faces: `doge smug`
 
-`calm` `happy` `glad` `sad` `cry` `shock` `blank` `smug` `angry` `worried` `sleepy` `hype` `asleep` `side` `suspicious` `confused` `deadpan` `gulp` `scream` `twitch` `hopeful` `teary` `proud` `love` `starry` `rich` `dizzy` `seething` `furious` `rage` `sobbing` `hollow` `cope` `mad` `crying` `scared` `shocked` `excited` `confident` `pissed` `raging` `despair` `dead` `bawling` `coping`
+`calm` `happy` `glad` `sad` `cry` `shock` `blank` `smug` `angry` `worried` `sleepy` `hype` `asleep` `side` `suspicious` `confused` `deadpan` `gulp` `scream` `twitch` `hopeful` `teary` `proud` `love` `starry` `rich` `dizzy` `seething` `furious` `rage` `sobbing` `hollow` `cope` `mad` `crying` `scared` `shocked` `excited` `confident` `pissed` `raging` `despair` `dead` `bawling` `coping` `tickle` `held`
 
 When it hurts, from holding on to the end: `cope`, `seething`, `furious`, `rage`, `hollow`, `sobbing`. `doge takes` is a double take, `doge peeks` a
 side look, `doge screams` a scream with the face.
@@ -207,7 +210,7 @@ side look, `doge screams` a scream with the face.
 | `doge rises 200 over 1` | off the ground |
 | `doge stays behind` | behind or in front of things |
 
-Paws: `down` `up` `wave` `type` `pat` `shrug` `hold`. Can hold: `phone` `coin` `fries` `burger` `coffee` `broom` `eggnog` `potatoes` `ketchup` `leash` `ball` `treat` `flower`. Can wear: `tie` `tag` `shades` `cap` `beanie` `helmet` `antennae` `apron` `uniform` `visor` `headset` `tophat` `hoodie` `tired` `hoodies` `blazer` `argyle` `glasses` `shawl` `bun` `scarf` `santa` `firstday` `bow` `dress` `cone` `rounds` (or `nothing`). `looks` takes a name, or left, right, up, down, away, us.
+Paws: `down` `up` `wave` `type` `pat` `shrug` `hold`. Can hold: `phone` `coin` `fries` `burger` `coffee` `broom` `eggnog` `potatoes` `ketchup` `leash` `ball` `treat` `flower` `peppermill` `spoon` `receiver` `dustpan` `fish`. Can wear: `tie` `tag` `shades` `cap` `beanie` `helmet` `antennae` `apron` `uniform` `visor` `headset` `tophat` `hoodie` `tired` `hoodies` `blazer` `argyle` `glasses` `shawl` `bun` `scarf` `santa` `firstday` `bow` `dress` `cone` `rounds` `itch` `ventcollar` `drumstick` `dusty` `bighair` `widetie` (or `nothing`). `looks` takes a name, or left, right, up, down, away, us.
 `plants flag` puts a flag down. Doors: only rocket and base.
 
 ## Places: `scene room night`
@@ -249,6 +252,8 @@ Only the words listed behind a place work there. Anywhere else, use an effect on
 - `school`: MUCH LEARN. Desks in rows
 - `highway`: a long road. The lines keep moving
 - `mall` (can add `night`): three shops and a sign that says still open
+- `ceiling` (can add `dark`): the house cut open: a vent on top, the dinner room under it. In the vent: `toby size .8` and `toby rises 387 over .01`. At the table: `size .6` and `rises -48`
+- `office98`: a brown office in 1998, for `paper old`: a desk with a phone, a fat computer
 
 ## Things: `prop NAME at X`
 
@@ -303,6 +308,19 @@ Settings go the same way: `prop sign says HODL`. A second one gets a number: `si
 - `citrus`: one green citrus on the ground, a quiet nod
 - `umbrella`: an umbrella
 - `ring`: a ring
+- `betbox`: the big betting machine, easy to read up close. Settings: `says LINE|LINE|LINE` · `yes 71` · `a LEFT` · `b RIGHT` (names for the two sides) · `clock 10` · `shows NAP??` (only that, big) · `off 1`
+- `betcard`: the same bet as a message on a phone, over the picture. Settings: `says LINE|LINE` · `won +$11`
+- `pepperhill`: potatoes under more and more pepper, for dinner. Settings: `much 0-1 over 2` · `spoon 1`
+- `pepperfall`: pepper in the air, until it is `gone`. Settings: `from 480` · `to 600` · `much 60` · `wide 40`
+- `mill`: a pepper mill in a paw, at any height: `prop mill at 1092 -512`
+- `brolly`: a tiny pink umbrella in a paw, at any height
+- `borkpaw`: Bork holds a nose shut
+- `raincloud`: one cloud that rains on one dog
+- `skyhole`: a hole in the ceiling, for dinner. Settings: `snow 1`
+- `wallclock`: a clock on the wall, for dinner at 1130. Settings: `says 8:59`
+- `rubble`: pieces of ceiling on the table, for dinner. Settings: `snow 1`
+- `garybook`: the book Gary wrote
+- `cloth`: a cloth with something under it
 
 ## The rest
 
@@ -334,10 +352,10 @@ Camera: `camera wide`, `camera close doge`, `camera medium doge`, `camera two do
 Chart: `chart 60` sets it, `chart -20` is a red candle, `chart +14` a green one (write the plus). For scenes monitor, screen and marsbase. `crash` only in monitor or screen.
 
 - **Music:** `theme` `gloom` `stroll` `hush` `godcandle` `party` `cozy` `tense` `sad` `hope` `night` `mars` `muzak` `carol` `silent`, `off`
-- **Sounds:** `boing` `pop` `thud` `slam` `whoosh` `coin` `rumble` `boom` `crickets` `scratch` `whimper` `sparkle` `drag` `typing` `squeak` `gulp` `gasp` `zoom` `horn` `door` `whistle` `smash` `glass` `heartbeat` `alarm` `sob` `launch` `airlock` `beep` `fryer` `error` `bell` `register` `sigh` `flush` `slot` `kaching` `buzz` `tick` `collar` `boof` `jingle` `kazoo`
+- **Sounds:** `boing` `pop` `thud` `slam` `whoosh` `coin` `rumble` `boom` `crickets` `scratch` `whimper` `sparkle` `drag` `typing` `squeak` `gulp` `gasp` `zoom` `horn` `door` `whistle` `smash` `glass` `heartbeat` `alarm` `sob` `launch` `airlock` `beep` `fryer` `error` `bell` `register` `sigh` `flush` `slot` `kaching` `buzz` `tick` `collar` `boof` `jingle` `kazoo` `achoo` `thou` `sniff` `quack` `ding` `grind`
 - **Long ago:** `paper old` makes everything rough, faded and folded, for something that happened years back. It stays until `paper normal`.
   Once in an episode is enough. `paper flat` takes the paper look away.
-- **Effects:** `night` `sunset` `memory` `fight` `confetti` `rain` `snow` `poof` `flash` `speed`. `effect rain` stays until `effect rain off`. `effect poof at 800 600` and `effect fight at 800 450 over 2` happen in one spot.
+- **Effects:** `night` `sunset` `memory` `fight` `confetti` `rain` `snow` `poof` `flash` `speed` `achoo`. `effect rain` stays until `effect rain off`. `effect poof at 800 600` and `effect fight at 800 450 over 2` happen in one spot.
 
 ## Making it good
 
