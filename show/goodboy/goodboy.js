@@ -58,28 +58,28 @@ queue.push(first);
 const more = () => { while (queue.length < 3) { if (!bag.length) bag.push(...all.filter((l) => l !== first || all.length < 2).sort(() => random() - .5)); queue.push(bag.pop()); } };
 
 // ---- His voice. The pack makes the lines of a script ahead of time, so it gets a script of what he will say next
-const id = (q) => `aloud ${who} ${q.sounds}`, ready = (q) => !q.sounds || !park.aloud || park.aloud.clips[id(q)], calm = ['in', 'out', 'again', 'good'].map((k) => said(k)[0]), pets = said('pet');
-let wanted = '', now, wide = 1600, set = '';
+const id = (q) => `aloud ${who} ${q.sounds}`, ready = (q) => !q.sounds || lost || park.aloud?.clips[id(q)], calm = ['in', 'out', 'again', 'good'].map((k) => said(k)[0]), pets = said('pet');
+let lost = 0, wanted = '', now, wide = 1600, set = '';
 function rehearse() {
   more(); const list = [now, ...(breathing ? calm : []), ...queue.slice(0, 2), ...(awake ? [pick(pets, (wake.pets || 0) >> 2), ...calm.slice(0, 2)] : [])].filter(Boolean).flatMap((l) => l.parts), text = `title good boy\n${set}wait 3600\n` + list.map((q) => (park.aloud && q.sounds ? `${id(q)}\n` : '') + `goodboy: ${q.w.join(' ')}`).join('\n');
   if (text === wanted) return; wanted = text; park.tell(text); park.aloud?.soon(0);
 }
-const voice = about('sound'); if (voice || globalThis.ChotuTTS) (globalThis.ChotuTTS ? Promise.resolve() : park.get(voice).then((t) => new Function(t)())).then(() => __ALOUD__()).then(() => { wanted = ''; if (set) rehearse(); }, () => {});
+const voice = about('sound'); lost = !voice && !globalThis.ChotuTTS; if (!lost) (globalThis.ChotuTTS ? Promise.resolve() : park.get(voice).then((t) => new Function(t)())).then(() => __ALOUD__()).then(() => { wanted = ''; if (set) rehearse(); }, () => { lost = 1; });
 
 const bar = D.createElement('div'), button = D.createElement('button');
 bar.setAttribute('aria-live', 'polite');
 bar.style.cssText = 'position:fixed;left:0;right:0;pointer-events:none;text-align:center;font:700 40px "Comic Sans MS","Comic Neue","Chalkboard SE",cursive;color:#ffd75e;-webkit-text-stroke:.22em #1b121b;paint-order:stroke fill;line-height:1.25;padding:0 5%;box-sizing:border-box;text-wrap:balance';
 button.textContent = 'breathe with me'; button.style.cssText = 'position:fixed;right:16px;top:16px;border:0;border-radius:99px;padding:.6em 1.1em;font:700 17px "Comic Sans MS","Comic Neue","Chalkboard SE",cursive;background:#fffbe8;color:#33222b;box-shadow:0 3px 0 #0003;cursor:pointer;display:none';
 
-// Says a line: every sentence starts when the one before it is over and its voice is there. After a while he goes on without it
-const patient = 7;
+// Says a line: every sentence starts when the one before it is over and its voice is there. He waits for his voice, and only goes on without it when it is not coming
+const patient = 60, thought = D.createElement('div'); thought.textContent = 'thinking what to say'; thought.style.cssText = 'position:fixed;left:0;right:0;bottom:14px;text-align:center;font:700 18px "Comic Sans MS","Comic Neue","Chalkboard SE",cursive;color:#fffbe8;text-shadow:0 2px 6px #000a;transition:opacity .4s;opacity:0;pointer-events:none';
 function say(l) {
   hush(); now = l; wanted = ''; rehearse(); bar.style.opacity = 1; bar.replaceChildren(...l.parts.flatMap((q) => q.w.map((w) => { const e = D.createElement('span'); e.textContent = w + ' '; e.style.cssText = 'transition:opacity .16s;opacity:0'; return e; })));
   speech = { l, i: -1, since: T, end: T, words: [...bar.children], n: 0, mouth: [] };
 }
 function sentence() {
   const s = speech, q = s.l.parts[s.i + 1]; if (T < s.end) return; if (!q) { speech = now = 0; quietSince = T; setTimeout(() => { if (!speech && s.words[0]?.parentNode === bar) bar.style.opacity = 0; }, 3200); if (!sentence.hello) { sentence.hello = 1; setTimeout(() => { if (!speech && T - (hand.pet ?? -9) > 1) next(); }, 1500); } return; }
-  if (!ready(q) && T - s.since < patient) return; const pcm = q.sounds && park.aloud?.clips[id(q)]; s.i++; s.t = T; s.mouth = []; let long = .4 + q.w.length * .28;
+  const slow = !ready(q) && T - s.since < patient; thought.style.opacity = +(slow && T - s.since > 1.2); if (slow) return; const pcm = q.sounds && park.aloud?.clips[id(q)]; s.i++; s.t = T; s.mouth = []; let long = .4 + q.w.length * .28;
   if (pcm && audio) {
     const b = audio.createBuffer(1, pcm.length, 24000), g = audio.createGain(), o = audio.createBufferSource(); b.getChannelData(0).set(pcm); o.buffer = b; o.playbackRate.value = +rate; g.gain.value = 1.25; o.connect(g).connect(audio.destination); o.start(); s.source = o; long = b.duration / rate;
     for (let i = 0; i < pcm.length; i += 960) { let v = 0; for (let k = i; k < i + 960 && k < pcm.length; k++) v += pcm[k] ** 2; s.mouth.push(clamp((v / 960) ** .5 * 6.5)); }
@@ -89,7 +89,7 @@ function sentence() {
   const size = (w) => w.length + (/[.?!]$/.test(w) ? 5 : /,$/.test(w) ? 3 : 1), sum = q.w.reduce((n, w) => n + size(w), 0); let n = 0;
   for (const w of q.w) { s.words[s.n++].at = T + n / sum * long * .96; n += size(w); } s.long = long; s.end = T + long + .12; s.since = s.end;
 }
-function hush() { try { speech?.source?.stop(); } catch { /* already over */ } speech = now = 0; }
+function hush() { thought.style.opacity = 0; try { speech?.source?.stop(); } catch { /* already over */ } speech = now = 0; }
 const next = (l) => { if (!speech && !breathing && awake) say(l || queue.shift()); };
 
 // The music plays under him and goes down while he speaks
@@ -148,4 +148,4 @@ function frame(ms) {
 const floor = Math.floor;
 function hint() { if (hint.on) return; hint.on = 1; bar.textContent = `${name} is asleep. pet him.`; bar.style.opacity = 1; }
 park.quiet = 1;
-park.ready = () => { D.body.append(bar, button); D.title = name; size(); requestAnimationFrame(frame); };
+park.ready = () => { D.body.append(bar, button, thought); D.title = name; size(); requestAnimationFrame(frame); };

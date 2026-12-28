@@ -57,7 +57,8 @@ var OURS = {
   woof: "wˈʊf",
   arf: "ˈɑɹf",
   lambo: "lˈæmbO",
-  lambos: "lˈæmbOz"
+  lambos: "lˈæmbOz",
+  ay: "ˈA"
 };
 var VOWELS = "AIOQWYaiuæɑɒɔəɛɜɪʊʌᵻᵊ";
 var isVowel = (c) => !!c && VOWELS.includes(c);
@@ -78,7 +79,7 @@ function spelled(word3, gb) {
   });
   return parts2.map((p, i) => i === parts2.length - 1 ? p.replace("ˌ", "ˈ") : p).join("");
 }
-var RULES = [
+var RULES = /* @__PURE__ */ [
   ["^kn|^gn", "n"],
   ["^wr", "ɹ"],
   ["^x", "z"],
@@ -221,7 +222,8 @@ function word(w, d, capitals = false) {
     for (const find of deep < 2 ? [known, (q) => q.length > 2 ? look(q, deep + 1) : void 0] : [known]) for (const [end, puts] of [["s", [""]], ["es", [""]], ["ies", ["y"]], ["ed", ["", "e"]], ["ied", ["y"]], ["ing", ["", "e"]], ["in'", ["", "e"]], ["er", ["", "e"]], ["ers", ["", "e"]], ["y", ["", "e"]], ["ly", [""]], ["ness", [""]], ["less", [""]], ["ish", ["", "e"]]]) {
       if (!x.endsWith(end) || x.length < end.length + 2) continue;
       const cut = x.slice(0, -end.length);
-      const stem = [...puts.map((p) => cut + p), .../([bdfgklmnprtvz])\1$/.test(cut) && /^(ed|ing|in'|er|ers|y|ish)$/.test(end) ? [cut.slice(0, -1)] : []].map(find).find(Boolean);
+      const order = /^(ed|ing|in'|er|ers)$/.test(end) && /(^|[^aeiou])[aeiouy][bcdfgklmnpstvz]$/.test(cut) ? [...puts].reverse() : puts;
+      const stem = [...order.map((p) => cut + p), .../([bdfgklmnprtvz])\1$/.test(cut) && /^(ed|ing|in'|er|ers|y|ish)$/.test(end) ? [cut.slice(0, -1)] : []].map(find).find(Boolean);
       if (!stem) continue;
       if (/s$/.test(end) && !/^(ers|ness|less)$/.test(end)) return withS(stem, gb);
       if (/ed$/.test(end)) return withEd(stem, gb);
@@ -249,16 +251,103 @@ function word(w, d, capitals = false) {
 }
 var isSounds = (t) => /[ˈˌəɪʊʌɑɔɛæɹʃʒʤʧŋðθɡɐ]/.test(t);
 var coreOf = (token) => token.normalize("NFC").replace(/[’‘`]/g, "'").replace(/^[^\p{L}\p{N}$Ð]+|[^\p{L}\p{N}%]+$/gu, (cut) => cut === "'" && /in'$/i.test(token) ? cut : "");
+var MONTHS = "january february march april may june july august september october november december".split(" ");
+var ordinal = (n) => spokenNumber(`${n}th`) ?? String(n);
+var SHORT = {
+  idk: "I D K",
+  imo: "I M O",
+  imho: "I M H O",
+  irl: "I R L",
+  ikr: "I K R",
+  lmao: "L mao",
+  jk: "just kidding",
+  nvm: "never mind",
+  omw: "on my way",
+  lmfao: "L M F ay O",
+  lfg: "L F G",
+  dyor: "D Y O R",
+  pfp: "P F P",
+  ath: "ay T H",
+  atl: "ay T L",
+  gg: "G G",
+  ez: "easy",
+  pls: "please",
+  plz: "please",
+  thx: "thanks",
+  ty: "thank you",
+  u: "you",
+  ur: "your",
+  rn: "right now",
+  bc: "because",
+  cuz: "cause",
+  ppl: "people",
+  b4: "before",
+  gr8: "great",
+  fr: "for real",
+  ngl: "N G L",
+  mcap: "market cap",
+  w: "win",
+  l: "L",
+  "e.g": "for example",
+  eg: "for example",
+  "i.e": "that is",
+  "w/": "with",
+  "w/o": "without",
+  "b/c": "because",
+  "=": "equals",
+  "==": "equals",
+  "!=": "is not",
+  "≠": "is not",
+  "->": "to",
+  "→": "to",
+  "<-": "from",
+  "<3": "love",
+  "&": "and",
+  "+": "plus",
+  "@": "at",
+  "~": "about",
+  "≈": "about",
+  "/": "or",
+  "×": "times",
+  "÷": "divided by"
+};
+var clockHour = (h) => numberWords(Number(h) % 24 === 0 && Number(h) !== 0 ? 0 : Number(h));
+var half = (m) => m === "00" ? "" : m[0] === "0" ? ` oh ${ONES[Number(m[1])]}` : ` ${numberWords(Number(m))}`;
+var letters = (w) => [...w.toUpperCase()].map((c) => c === "A" ? "ay" : c).join(" ");
+var meridiem = (x) => /^a/i.test(x) ? "ay em" : "pee em";
+var FRACTIONS = { "1/2": "one half", "1/3": "one third", "2/3": "two thirds", "1/4": "a quarter", "3/4": "three quarters", "24/7": "twenty four seven", "50/50": "fifty fifty" };
+function spokenToken(token, core, before = "", after = "") {
+  const bare = token.replace(/[.,!?;:…"')\]”]+$/, "").toLowerCase();
+  const prev = coreOf(before);
+  if (Object.hasOwn(SHORT, bare)) return SHORT[bare];
+  if (Object.hasOwn(SHORT, core.toLowerCase()) && /^[a-z]+$/i.test(core) && core.length > 1) return SHORT[core.toLowerCase()];
+  let m;
+  if (m = /^(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap])?\.?m?\.?$/i.exec(core)) return `${clockHour(m[1])}${half(m[2]) || (m[3] || /^[ap]\.?m\.?$/i.test(coreOf(after)) ? "" : " o'clock")}${m[3] ? ` ${meridiem(m[3])}` : ""}`;
+  if (m = /^(\d{1,2})([ap])\.?m\.?$/i.exec(core)) return `${numberWords(Number(m[1]))} ${meridiem(m[2])}`;
+  if ((m = /^([ap])\.?m\.?$/i.exec(core)) && /^\d{1,2}(:\d{2})?$/.test(prev)) return meridiem(m[1]);
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(core)) && Number(m[2]) >= 1 && Number(m[2]) <= 12) return `${MONTHS[Number(m[2]) - 1]} ${ordinal(Number(m[3]))} ${spokenNumber(m[1]) ?? m[1]}`;
+  if (m = /^(\d[\d,.]*)[-–](\d[\d,.]*)$/.exec(core)) return `${spokenNumber(m[1]) ?? m[1]} to ${spokenNumber(m[2]) ?? m[2]}`;
+  if (m = /^(\d+)\/(\d+)$/.exec(core)) return FRACTIONS[core] ?? `${spokenNumber(m[1])} ${["5", "10", "100"].includes(m[2]) ? "out of" : "over"} ${spokenNumber(m[2])}`;
+  if (/^[\p{L}\p{N}]+[=+][\p{L}\p{N}]+$/u.test(core)) return core.replace(/=/g, " equals ").replace(/\+/g, " plus ").replace(/\d[\d,.]*/g, (d) => spokenNumber(d) ?? d);
+  if (m = /^([-−~≈])(\d[\d,.]*%?)$/.exec(token.replace(/[.,!?;:]+$/, ""))) return `${m[1] === "~" || m[1] === "≈" ? "about" : "minus"} ${spokenNumber(m[2]) ?? m[2]}`;
+  if (m = /^(\d[\d,.]*)\+$/.exec(token.replace(/[.,!?;:]+$/, ""))) return `${spokenNumber(m[1]) ?? m[1]} plus`;
+  if (m = /^(\d[\d,.]*)(Ð|doge)$/i.exec(core)) return `${spokenNumber(m[1]) ?? m[1]} doge`;
+  if (m = /^([A-F])([+-])$/.exec(token.replace(/[.,!?;:]+$/, ""))) return `${letters(m[1])} ${m[2] === "+" ? "plus" : "minus"}`;
+  if (m = /^([a-z])(\d{1,3})$/i.exec(core)) return `${letters(m[1])} ${spokenNumber(m[2])}`;
+  if (/^([a-z]\.)+[a-z]\.?$/i.test(bare)) return letters(bare.replace(/\./g, ""));
+  return null;
+}
 function soundsOf(text, d, respell = {}) {
   const guessed = [];
-  const tokens = text.trim().split(/\s+/).map((raw) => {
+  const tokens = text.trim().split(/\s+/).map((raw, n, all) => {
     const token = raw.normalize("NFC").replace(/[’‘`]/g, "'");
     const end = /(\.{2,}|…|[.,!?;:]+)["')\]*”]*$/.exec(token)?.[1] ?? "";
-    const stop = /^(\.{2,}|…)$/.test(end) ? "..." : end.includes("?") ? "?" : end.includes("!") ? "!" : end.slice(0, 1);
+    const stop = /^(e\.g|i\.e|etc|vs|mr|mrs|dr|a\.m|p\.m)\.$/i.test(token) ? "" : /^(\.{2,}|…)$/.test(end) ? "..." : end.includes("?") ? "?" : end.includes("!") ? "!" : end.slice(0, 1);
     let core = coreOf(token);
     const swap = respell[core.toLowerCase()];
     if (swap && isSounds(swap)) return { words: [swap], stop };
     if (swap) core = swap;
+    else core = spokenToken(token, core, all[n - 1], all[n + 1]) ?? core;
     core = spokenNumber(core) ?? core.replace(/^\$(?=\p{L})/u, "").replace(/Ð(?=\p{L})/gu, "D").replace(/Ð/g, "doge");
     const words = core.normalize("NFD").replace(/\p{M}/gu, "").replace(/&/g, " and ").split(/[^A-Za-z']+/).filter((w) => /[a-z]/i.test(w));
     return { plain: words, words: words.map((w) => {
