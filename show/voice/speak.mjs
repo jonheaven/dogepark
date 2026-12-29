@@ -2,6 +2,8 @@
 // src/lib/library-kit/english.ts
 var british = (s) => s.replace(/ɜɹ/g, "ɜː").replace(/əɹ/g, "ə").replace(/ɑɹ/g, "ɑː").replace(/ɔɹ/g, "ɔː").replace(/ɑ(?!ː)/g, "ɒ").replace(/O/g, "Q").replace(/æ/g, "a").replace(/i/g, "iː").replace(/u/g, "uː").replace(/ᵻ/g, "ɪ");
 var OURS = {
+  at: "ˈæt",
+  // the list's plain "æt" has no stress and comes out mumbled
   doge: "dˈOʒ",
   dogecoin: "dˈOʒkˌYn",
   doginal: "dˈOʒənəl",
@@ -58,7 +60,32 @@ var OURS = {
   arf: "ˈɑɹf",
   lambo: "lˈæmbO",
   lambos: "lˈæmbOz",
-  ay: "ˈA"
+  ay: "ˈA",
+  // Found by scripts/chotu-words/audit.mjs and a sweep of crypto and doge slang
+  ceo: "sˌiˌiˈO",
+  haha: "hɑhˈɑ",
+  devs: "dˈɛvz",
+  mempool: "mˈɛmpˌul",
+  koinu: "kˈYnu",
+  koinus: "kˈYnuz",
+  gmi: "ʤˌiˌɛmˈI",
+  ser: "sˈɜɹ",
+  onchain: "ˈɑnʧˌAn",
+  utxo: "jˌutˌiˌɛksˈO",
+  utxos: "jˌutˌiˌɛksˈOz",
+  txid: "tˌiˌɛksˌIdˈi",
+  dyor: "dˌuˌjʊɹˈOn ɹəsˈɜɹʧ",
+  iykyk: "ˌɪf jˌu nˈO jˌu nˈO",
+  imo: "ˌIˌɛmˈO",
+  idk: "ˌIˌdiˈA",
+  smol: "smˈɔl",
+  defi: "dˈifI",
+  dao: "dˈW",
+  dapp: "dˈiˌæp",
+  dapps: "dˈiˌæps",
+  ord: "ˈɔɹd",
+  rugpull: "ɹˈʌɡpˌʊl",
+  rugged: "ɹˈʌɡd"
 };
 var VOWELS = "AIOQWYaiuæɑɒɔəɛɜɪʊʌᵻᵊ";
 var isVowel = (c) => !!c && VOWELS.includes(c);
@@ -219,16 +246,16 @@ function word(w, d, capitals = false) {
     if (direct) return direct;
     const own = /^(.+)'s?$/.exec(x) && (known(x.replace(/'s?$/, "")) ?? (deep < 2 ? look(x.replace(/'s?$/, ""), deep + 1) : void 0));
     if (own) return withS(own, gb);
-    for (const find of deep < 2 ? [known, (q) => q.length > 2 ? look(q, deep + 1) : void 0] : [known]) for (const [end, puts] of [["s", [""]], ["es", [""]], ["ies", ["y"]], ["ed", ["", "e"]], ["ied", ["y"]], ["ing", ["", "e"]], ["in'", ["", "e"]], ["er", ["", "e"]], ["ers", ["", "e"]], ["y", ["", "e"]], ["ly", [""]], ["ness", [""]], ["less", [""]], ["ish", ["", "e"]]]) {
+    for (const find of deep < 2 ? [known, (q) => q.length > 2 ? look(q, deep + 1) : void 0] : [known]) for (const [end, puts] of [["s", [""]], ["es", [""]], ["ies", ["y"]], ["ed", ["", "e"]], ["ied", ["y"]], ["ing", ["", "e"]], ["in'", ["", "e"]], ["er", ["", "e"]], ["ers", ["", "e"]], ["est", ["", "e"]], ["y", ["", "e"]], ["ly", [""]], ["ness", [""]], ["less", [""]], ["ish", ["", "e"]]]) {
       if (!x.endsWith(end) || x.length < end.length + 2) continue;
       const cut = x.slice(0, -end.length);
-      const order = /^(ed|ing|in'|er|ers)$/.test(end) && /(^|[^aeiou])[aeiouy][bcdfgklmnpstvz]$/.test(cut) ? [...puts].reverse() : puts;
-      const stem = [...order.map((p) => cut + p), .../([bdfgklmnprtvz])\1$/.test(cut) && /^(ed|ing|in'|er|ers|y|ish)$/.test(end) ? [cut.slice(0, -1)] : []].map(find).find(Boolean);
+      const order = /^(ed|ing|in'|er|ers|est)$/.test(end) && /(^|[^aeiou])[aeiouy][bcdfgklmnpstvz]$/.test(cut) ? [...puts].reverse() : puts;
+      const stem = [...order.map((p) => cut + p), .../([bdfgklmnprtvz])\1$/.test(cut) && /^(ed|ing|in'|er|ers|est|y|ish)$/.test(end) ? [cut.slice(0, -1)] : []].map(find).find(Boolean);
       if (!stem) continue;
       if (/s$/.test(end) && !/^(ers|ness|less)$/.test(end)) return withS(stem, gb);
       if (/ed$/.test(end)) return withEd(stem, gb);
       const open = gb && /(ə|ɔː|ɑː|ɜː)$/.test(stem) && /^r|r$|re$/.test(cut + (puts[1] ?? "")) ? `${stem}ɹ` : stem;
-      return open + (gb ? british : (q) => q)({ ing: "ɪŋ", "in'": "ɪn", er: "əɹ", ers: "əɹz", y: "i", ly: "li", ness: "nəs", less: "ləs", ish: "ɪʃ" }[end]);
+      return open + (gb ? british : (q) => q)({ ing: "ɪŋ", "in'": "ɪn", er: "əɹ", ers: "əɹz", est: "ᵻst", y: "i", ly: "li", ness: "nəs", less: "ləs", ish: "ɪʃ" }[end]);
     }
     return void 0;
   };
